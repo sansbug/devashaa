@@ -291,7 +291,7 @@ its source beside it:
     as the traditional support (`care: "life"`); nothing sold. Each reading goes under the area holding its
     house; 3rd, 6th, 8th and 12th go under "You", the 9th under wealth. **Mesh Lagn only so far** (the pilot);
     Guru in the 8th–10th is missing because that book page is missing from the scan. ⚠ The file is GENERATED
-    from the reading notes (`mesh_b*.jsonl` + `make_js.py` in the session scratchpad); the test pins no
+    from the reading notes (`tools/lagnaphal/mesh_b*.jsonl`; regenerate with `python -X utf8 tools/lagnaphal/make_js.py web/src/lagnaphal.js`); the test pins no
     citation, no fear words (EN + HI), the mantra on every life care, and the sentence style. ⚠ All 12 Lagn
     would be ~1.2 MB: load per Lagn on demand before adding more.
 - Daśā reading (`web/src/dashareading.js` + `DashaReading.jsx`, `node web/test_dashareading.mjs`):

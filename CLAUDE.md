@@ -282,6 +282,18 @@ its source beside it:
   Sārāvalī, Phaladīpikā, Jātaka Pārijāta, Horā Sāra or Raman's 300). The marriage area's source
   note says so whenever the 5th and 7th lords are linked; never state the rule as a text's.
   Built from buildLifeAreas + buildFindings only: no new doctrine here.
+  - **A reading for this placement** (`placement`, owner 2026-12-08): `web/src/lagnaphal.js` holds, per Lagn,
+    a reading for each planet in each house, read chart by chart from a modern Hindi book of the Bhrigu
+    tradition (the owner's PDF, Pt. Rajesh Dixit's *Bhrigu Samhita Phalit-Darpan*). Owner's rules: the book is
+    NOT cited (a modern rendering, not a classical text) and is never called "Bhrigu says"; the words are ours,
+    EN + HI. Fear is REGULATED, never removed: an illness becomes a caution for health or accidents
+    (`care: "health"`), a short life a caution to look after health and long life with the Mahamrityunjay mantra
+    as the traditional support (`care: "life"`); nothing sold. Each reading goes under the area holding its
+    house; 3rd, 6th, 8th and 12th go under "You", the 9th under wealth. **Mesh Lagn only so far** (the pilot);
+    Guru in the 8th–10th is missing because that book page is missing from the scan. ⚠ The file is GENERATED
+    from the reading notes (`mesh_b*.jsonl` + `make_js.py` in the session scratchpad); the test pins no
+    citation, no fear words (EN + HI), the mantra on every life care, and the sentence style. ⚠ All 12 Lagn
+    would be ~1.2 MB: load per Lagn on demand before adding more.
 - Daśā reading (`web/src/dashareading.js` + `DashaReading.jsx`, `node web/test_dashareading.mjs`):
   the simple view's "Your periods (daśā): now, next, and what it means" — how to read a
   daśā · the running main and sub-period · the next sub-period and the next main period (each:

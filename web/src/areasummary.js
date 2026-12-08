@@ -24,6 +24,7 @@ import { makeNamer } from './naming.js'
 import { HOUSE } from './walkthrough.js'
 import { buildLifeAreas } from './lifeareas.js'
 import { ageSentence } from './agewindow.js'
+import { LAGNA_PHAL } from './lagnaphal.js'
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
 const EN_ORD = (n) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`
@@ -52,7 +53,12 @@ export const KIND = {
   rendered: { en: 'A classical text, in our words', hi: 'शास्त्र, हमारे शब्दों में' },
   note: { en: 'A note on sources', hi: 'स्रोतों पर एक बात' },
   ours: { en: 'Our reading, not a text’s', hi: 'हमारी व्याख्या, किसी ग्रंथ की नहीं' },
+  placement: { en: 'A reading for this placement', hi: 'इस ग्रह-स्थिति का फल' },
 }
+/** Where a placement reading is told: the area that holds its house; the houses no area holds go with "You",
+ *  and the 9th (fortunes) with wealth, as for the dated verses. */
+const PLACE_AREA = { 1: 'self', 2: 'wealth', 3: 'self', 4: 'home', 5: 'children', 6: 'self', 7: 'marriage', 8: 'self', 9: 'wealth', 10: 'career', 11: 'wealth', 12: 'self' }
+const GRAHA_ORDER = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']
 /** Ours: what to do with an area whose lord leans against or is mixed. Plain steps, no remedy, nothing sold. */
 const GUIDE = {
   career: { en: 'Expect progress through steady work more than sudden leaps.', hi: 'तरक्की अचानक छलाँग से कम, लगातार काम से अधिक आने की उम्मीद रखें।' },
@@ -105,6 +111,19 @@ export function buildAreaSummary(chart, built, namer = makeNamer('common'), now 
     //    Bṛhat Jātaka, Chamatkāra), shown as the site renders them — not quoted, since the words are ours ──
     const rendered = A.passages.filter((t) => t.kind === 'rendering' && t.says)
     for (const t of rendered) paras.push({ kind: 'rendered', en: named(t.says), hi: named(t.says), cite: t.cite, source: t.source })
+
+    // ── placement: the reading for each planet's house for this Lagn (lagnaphal.js; owner 2026-12-08). In our
+    //    words, never cited, fear turned into care. A Lagn or a placement not yet read shows nothing. ──
+    const byLagn = LAGNA_PHAL[lagna]
+    if (byLagn) {
+      for (const k of GRAHA_ORDER) {
+        const p = g(k), e = p && byLagn[k] && byLagn[k][p.bhava]
+        if (!e || PLACE_AREA[p.bhava] !== A.key) continue
+        paras.push({ kind: 'placement', graha: k, house: p.bhava, care: e.care, ...both((l) => (l === 'hi'
+          ? `${nm(l, k)} आपके ${HI_ORD[p.bhava]} भाव में: ${e.hi}`
+          : `${nm(l, k)} in your ${EN_ORD(p.bhava)} house: ${e.en}`)) })
+      }
+    }
 
     // ── dated: a BPHS verse that names an age for a good event, and this chart meets its condition (owner,
     //    2026-11-26: "dated event is fine"). Quoted whole, with the clause met and the age in this native's dates.

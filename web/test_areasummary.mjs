@@ -12,7 +12,11 @@ const CHARTS = [
   ['1985-08-15', '06:30', 19.076, 72.8777, 'Asia/Kolkata'],
   ['1974-07-01', '02:00', 28.6519, 77.2315, 'Asia/Kolkata'],
   ['2001-03-21', '18:45', 51.5074, -0.1278, 'Europe/London'],
+  ['1990-04-14', '06:30', 28.6519, 77.2315, 'Asia/Kolkata'],  // Mesh Lagn: the placement readings (Chandra in the 8th: a "life" care)
 ]
+const FEAR = /\b(die|dies|death|dead|short[- ]lived|short life|early end|fatal|doom\w*|curse\w*|will fall ill|disease\w*)\b/i
+const FEAR_HI = /(मृत्यु|मौत|अल्पायु|अल्प आयु|मर |रोगी होगा|रोग होगा)/
+const MMJ = /महामृत्युंजय/g  // the mantra's own name contains मृत्यु
 let failed = 0
 const ok = (name, cond, why = '') => { if (!cond) failed++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${name}${cond ? '' : `  → ${why}`}`) }
 
@@ -45,6 +49,19 @@ for (const [date, time, latitude, longitude, timezone] of CHARTS) {
   if (date === '1960-08-15') ok('this chart shows BPHS 16.19 under children', S.find((A) => A.key === 'children').paras.some((p) => p.kind === 'dated' && /ch\.16 v\.19/.test(p.cite)))
   const notes = paras.filter((p) => p.kind === 'note')
   ok('a source note never claims BPHS teaches the love-marriage rule', notes.every((p) => /did not find that rule in BPHS/.test(p.en)))
+  // placement readings (lagnaphal.js; owner 2026-12-08): never cited, fear regulated, one per planet at most
+  const place = paras.filter((p) => p.kind === 'placement')
+  ok('placement readings carry no citation', place.every((p) => !p.cite && !p.source))
+  ok('placement readings do not frighten (EN and HI)', place.every((p) => !FEAR.test(p.en) && !FEAR_HI.test(p.hi.replace(MMJ, ""))), place.filter((p) => FEAR.test(p.en) || FEAR_HI.test(p.hi.replace(MMJ, ""))).map((p) => p.en).join(' | '))
+  ok('a "life" care points to the Mahamrityunjay mantra, sells nothing', place.filter((p) => p.care === 'life').every((p) => /Mahamrityunjay/.test(p.en) && /महामृत्युंजय/.test(p.hi) && !/\b(buy|book|pay|gem\w*|donat\w*|charity)\b/i.test(p.en)))
+  ok('each planet has at most one placement reading', new Set(place.map((p) => p.graha)).size === place.length)
+  // the placement readings are OUR words, so the site's sentence style holds (at most 25 words, no semicolon or dash)
+  const breaks = place.flatMap((p) => p.en.split(/(?<=[.?])\s+/)).filter((q) => q.split(/\s+/).length > 25 || /[;—–]/.test(q))
+  ok('placement readings keep the sentence style', !breaks.length, breaks.join(' | '))
+  if (c.lagna_rasi === 0) {
+    ok('a Mesh chart shows the placement reading of every planet but Guru in the 8th–10th', place.length === c.grahas.filter((g) => !(g.key === 'jupiter' && [8, 9, 10].includes(g.bhava))).length, place.length)
+    if (date === '1990-04-14') ok('Chandra in the 8th is told under "You", as a care for health and long life', S.find((A) => A.key === 'self').paras.some((p) => p.kind === 'placement' && p.graha === 'moon' && p.care === 'life'))
+  } else ok('no placement reading for a Lagn not yet read', place.length === 0, c.lagna_rasi)
   ok('no planet name is lower-cased in a factor line', paras.every((p) => !/[;:] (surya|chandra|mangal|budh|guru|shukr|shani|rahu|ketu)\b/.test(p.en)))
 }
 console.log(failed ? `\n${failed} FAILED` : '\nall passed')

@@ -3592,6 +3592,7 @@ a.topbar-signin { text-decoration: none; display: inline-block; }
 .as-dated { padding-left: 10px; border-left: 3px solid #2f8f6a; }
 .as-rendered { padding-left: 10px; border-left: 3px dotted #c9962b; }
 .as-note { padding-left: 10px; border-left: 3px solid #7a8fb0; font-size: 13.5px; }
+.as-placement { padding-left: 10px; border-left: 3px solid #b0679a; }
 .as-ours { padding-left: 10px; border-left: 3px solid var(--line, #bbb); font-style: italic; }
 .as-cite { color: var(--dim); font-style: normal; }
 @media print { .as-area { break-inside: avoid; } }

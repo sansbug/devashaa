@@ -2,10 +2,11 @@
  * "Summary, area by area" — the life areas as a few plain paragraphs (areasummary.js has the rules). Each
  * paragraph carries a small label saying what it is: from the chart, the text's own words, timing, or ours.
  */
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLang } from './LangContext.jsx'
 import { buildFindings } from './findings.js'
 import { buildAreaSummary, KIND } from './areasummary.js'
+import { loadLagnaPhal } from './lagnaphal/index.js'
 
 const FIRST = 3
 
@@ -14,9 +15,18 @@ export default function AreaSummary({ chart, namer, refs, report = false }) {
   const L = lang === 'hi' ? 'hi' : 'en'
   const W = (en, hi) => (L === 'hi' ? hi : en)
   const [all, setAll] = useState(false)
+  // this Lagn's placement readings, fetched on demand (one chunk per Lagn); the summary shows without them until then
+  const [phal, setPhal] = useState({ lagna: null, data: null })
+  const lagna = chart && chart.lagna_rasi
+  useEffect(() => {
+    let live = true
+    loadLagnaPhal(lagna).then((data) => { if (live) setPhal({ lagna, data }) }).catch(() => {})
+    return () => { live = false }
+  }, [lagna])
+  const data = phal.lagna === lagna ? phal.data : null
   const areas = useMemo(() => {
-    try { return buildAreaSummary(chart, buildFindings(chart, namer), namer) } catch { return null }
-  }, [chart, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
+    try { return buildAreaSummary(chart, buildFindings(chart, namer), namer, Date.now(), data) } catch { return null }
+  }, [chart, namer.style, data])  // eslint-disable-line react-hooks/exhaustive-deps
   if (!areas || !areas.length) return null
   const shown = all || report ? areas : areas.slice(0, FIRST)
 

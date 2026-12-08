@@ -4,6 +4,7 @@
 import { buildFindings, SENSITIVE } from './src/findings.js'
 import { buildAreaSummary, KIND, ORDER } from './src/areasummary.js'
 import { makeNamer } from './src/naming.js'
+import { loadLagnaPhal, LAGNA_READ } from './src/lagnaphal/index.js'
 
 const CHARTS = [
   ['1975-06-25', '23:45', 28.6519, 77.2315, 'Asia/Kolkata'],  // Kumbh Lagn, 7th lord in the 5th: the source note
@@ -18,14 +19,30 @@ const FEAR = /\b(die|dies|death|dead|short[- ]lived|short life|early end|fatal|d
 const FEAR_HI = /(मृत्यु|मौत|अल्पायु|अल्प आयु|मर |रोगी होगा|रोग होगा)/
 const MMJ = /महामृत्युंजय/g  // the mantra's own name contains मृत्यु
 let failed = 0
+// Placements the book's scan lacks (a page missing), by Lagn sign index: "graha house"
+const GAPS = { 0: ['jupiter 8', 'jupiter 9', 'jupiter 10'] }
+const GRAHAS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']
 const ok = (name, cond, why = '') => { if (!cond) failed++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${name}${cond ? '' : `  → ${why}`}`) }
+
+console.log('The readings by Lagn')
+for (const L of LAGNA_READ) {
+  const d = await loadLagnaPhal(L), gaps = GAPS[L] || []
+  const missing = GRAHAS.flatMap((k) => Array.from({ length: 12 }, (_, i) => `${k} ${i + 1}`)).filter((x) => { const [k, h] = x.split(' '); return !(d[k] && d[k][h]) })
+  ok(`Lagn ${L}: every planet in every house, but the known gaps`, missing.join() === gaps.join(), missing.join())
+  const all = Object.values(d).flatMap((hs) => Object.values(hs))
+  ok(`Lagn ${L}: every reading has both languages`, all.every((e) => e.en && e.hi))
+  ok(`Lagn ${L}: a "life" care always names the mantra`, all.filter((e) => e.care === 'life').every((e) => /Mahamrityunjay/.test(e.en) && /महामृत्युंजय/.test(e.hi)))
+  ok(`Lagn ${L}: no fear words`, all.every((e) => !FEAR.test(e.en) && !FEAR_HI.test(e.hi.replace(MMJ, ''))), all.filter((e) => FEAR.test(e.en) || FEAR_HI.test(e.hi.replace(MMJ, ''))).map((e) => e.en.slice(0, 80)).join(' | '))
+  const br = all.flatMap((e) => ('Surya in your 1st house: ' + e.en).split(/(?<=[.?])\s+/)).filter((q) => q.split(/\s+/).length > 25 || /[;—–]/.test(q))
+  ok(`Lagn ${L}: sentence style, with room for the "Graha in your Nth house:" lead`, !br.length, br.join(' | '))
+}
 
 for (const [date, time, latitude, longitude, timezone] of CHARTS) {
   const r = await fetch('http://127.0.0.1:5174/api/chart', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ date, time, latitude, longitude, timezone }) })
   const c = await r.json()
   const namer = makeNamer('common')
-  const S = buildAreaSummary(c, buildFindings(c, namer), namer)
+  const S = buildAreaSummary(c, buildFindings(c, namer), namer, Date.now(), await loadLagnaPhal(c.lagna_rasi))
   console.log(`\n${date} ${time}`)
   const paras = S.flatMap((A) => A.paras)
   ok('the areas come in the summary order', S.map((A) => A.key).join() === ORDER.join(), S.map((A) => A.key).join())
@@ -58,8 +75,9 @@ for (const [date, time, latitude, longitude, timezone] of CHARTS) {
   // the placement readings are OUR words, so the site's sentence style holds (at most 25 words, no semicolon or dash)
   const breaks = place.flatMap((p) => p.en.split(/(?<=[.?])\s+/)).filter((q) => q.split(/\s+/).length > 25 || /[;—–]/.test(q))
   ok('placement readings keep the sentence style', !breaks.length, breaks.join(' | '))
-  if (c.lagna_rasi === 0) {
-    ok('a Mesh chart shows the placement reading of every planet but Guru in the 8th–10th', place.length === c.grahas.filter((g) => !(g.key === 'jupiter' && [8, 9, 10].includes(g.bhava))).length, place.length)
+  if (LAGNA_READ.includes(c.lagna_rasi)) {
+    const gaps = GAPS[c.lagna_rasi] || []
+    ok('a read Lagn shows the placement reading of every planet but the known gaps', place.length === c.grahas.filter((g) => !gaps.includes(`${g.key} ${g.bhava}`)).length, place.length)
     if (date === '1990-04-14') ok('Chandra in the 8th is told under "You", as a care for health and long life', S.find((A) => A.key === 'self').paras.some((p) => p.kind === 'placement' && p.graha === 'moon' && p.care === 'life'))
   } else ok('no placement reading for a Lagn not yet read', place.length === 0, c.lagna_rasi)
   ok('no planet name is lower-cased in a factor line', paras.every((p) => !/[;:] (surya|chandra|mangal|budh|guru|shukr|shani|rahu|ketu)\b/.test(p.en)))

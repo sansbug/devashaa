@@ -24,7 +24,6 @@ import { makeNamer } from './naming.js'
 import { HOUSE } from './walkthrough.js'
 import { buildLifeAreas } from './lifeareas.js'
 import { ageSentence } from './agewindow.js'
-import { LAGNA_PHAL } from './lagnaphal.js'
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
 const EN_ORD = (n) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`
@@ -70,9 +69,10 @@ const GUIDE = {
 }
 
 /**
+ * @param phal  this chart's Lagn readings (lagnaphal/index.js loadLagnaPhal), or null: no placement paragraphs
  * @returns [{ key, label, paras: [{ kind, en, hi, cite? }] }] in ORDER
  */
-export function buildAreaSummary(chart, built, namer = makeNamer('common'), now = Date.now()) {
+export function buildAreaSummary(chart, built, namer = makeNamer('common'), now = Date.now(), phal = null) {
   const areas = buildLifeAreas(chart, built, namer, now)
   const N = { en: namer, hi: makeNamer('devanagari') }
   const nm = (l, k) => N[l].grahaKey(k)
@@ -112,9 +112,9 @@ export function buildAreaSummary(chart, built, namer = makeNamer('common'), now 
     const rendered = A.passages.filter((t) => t.kind === 'rendering' && t.says)
     for (const t of rendered) paras.push({ kind: 'rendered', en: named(t.says), hi: named(t.says), cite: t.cite, source: t.source })
 
-    // ── placement: the reading for each planet's house for this Lagn (lagnaphal.js; owner 2026-12-08). In our
+    // ── placement: the reading for each planet's house for this Lagn (lagnaphal/; owner 2026-12-08). In our
     //    words, never cited, fear turned into care. A Lagn or a placement not yet read shows nothing. ──
-    const byLagn = LAGNA_PHAL[lagna]
+    const byLagn = phal
     if (byLagn) {
       for (const k of GRAHA_ORDER) {
         const p = g(k), e = p && byLagn[k] && byLagn[k][p.bhava]

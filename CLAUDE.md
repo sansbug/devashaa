@@ -289,8 +289,11 @@ its source beside it:
     EN + HI. Fear is REGULATED, never removed: an illness becomes a caution for health or accidents
     (`care: "health"`), a short life a caution to look after health and long life with the Mahamrityunjay mantra
     as the traditional support (`care: "life"`); nothing sold. Each reading goes under the area holding its
-    house; 3rd, 6th, 8th and 12th go under "You", the 9th under wealth. **Mesh Lagn only so far** (the pilot);
-    Guru in the 8th–10th is missing because that book page is missing from the scan. ⚠ The file is GENERATED
+    house; 3rd, 6th, 8th and 12th go under "You", the 9th under wealth. **All twelve Lagn** (Mesh the pilot,
+    the rest 2026-12-08). Gaps: Mesh Guru in the 8th–10th and Meen Ketu in the 2nd–4th (those book pages are
+    missing or blank in the scan). The book's slips are fixed, not copied: a wrong aspect-house number is
+    corrected when the content fits the right house, a wrong lordship is dropped, and exalted/weak is added
+    from astronomy where the book omits it. ⚠ The file is GENERATED
     from the reading notes (`tools/lagnaphal/<sign>_b*.jsonl`; regenerate with `python -X utf8 tools/lagnaphal/make_js.py web/src/lagnaphal`); the test pins no
     citation, no fear words (EN + HI), the mantra on every life care, and the sentence style. Gaps the scan lacks are
     listed in the test's `GAPS`.

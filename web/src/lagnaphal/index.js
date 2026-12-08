@@ -11,10 +11,11 @@ const LOAD = {
   8: () => import('./dhanu.js'),  // dhanu
   9: () => import('./makar.js'),  // makar
   10: () => import('./kumbh.js'),  // kumbh
+  11: () => import('./meen.js'),  // meen
 }
 /** The Lagn sign index (0 = Mesh) -> its readings, or null when that Lagn has none yet. */
 export async function loadLagnaPhal(lagna) {
   const f = LOAD[lagna]
   return f ? (await f()).default : null
 }
-export const LAGNA_READ = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+export const LAGNA_READ = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]

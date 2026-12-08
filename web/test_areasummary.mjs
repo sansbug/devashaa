@@ -20,7 +20,7 @@ const FEAR_HI = /(मृत्यु|मौत|अल्पायु|अल्�
 const MMJ = /महामृत्युंजय/g  // the mantra's own name contains मृत्यु
 let failed = 0
 // Placements the book's scan lacks (a page missing), by Lagn sign index: "graha house"
-const GAPS = { 0: ['jupiter 8', 'jupiter 9', 'jupiter 10'] }
+const GAPS = { 0: ['jupiter 8', 'jupiter 9', 'jupiter 10'], 11: ['ketu 2', 'ketu 3', 'ketu 4'] }
 const GRAHAS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']
 const ok = (name, cond, why = '') => { if (!cond) failed++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${name}${cond ? '' : `  → ${why}`}`) }
 

@@ -42,6 +42,7 @@ for (const [date, time, latitude, longitude, timezone] of CHARTS) {
     ok(`${r.role} ${r.lord}: sentence style`, !all.flatMap(styleBreak).length, all.flatMap(styleBreak).join(' | '))
     ok(`${r.role} ${r.lord}: no fear words`, !all.some((s) => FEAR.test(s)))
     ok(`${r.role} ${r.lord}: Hindi for every line`, Y.steps.every((s) => s.line.hi && s.title.hi) && !!Y.short.hi)
+    ok(`${r.role} ${r.lord}: "firm support" only with no unfavourable or mixed check`, !/firm support/.test(Y.short.en) || /, 0 unfavourable\./.test(Y.short.en), Y.short.en)
     ok(`${r.role} ${r.lord}: the summary is labelled ours`, /^In short \(our reading\)/.test(Y.short.en) && /हमारा पढ़ना/.test(Y.short.hi))
     if (date === '1975-06-25' && r.role === 'maha') {
       console.log('   ' + [...Y.steps.map((s) => `[${s.key}] ${s.line.en}`), Y.short.en].join('\n   '))

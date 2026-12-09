@@ -138,7 +138,8 @@ export function makeLayers(chart, namer, hiNamer) {
     const fav = states.filter((s) => s === 'favourable').length, adv = states.filter((s) => s === 'adverse').length
     const mix = states.filter((s) => s === 'contested').length
     const n = states.length
-    const tone = fav && !adv ? 'good' : adv && !fav ? 'hard' : fav || adv ? 'mixed' : 'plain'
+    // firm only when nothing pulls the other way: a mixed check counts on both sides
+    const tone = fav && !adv && !mix ? 'good' : adv && !fav && !mix ? 'hard' : fav || adv || mix ? 'mixed' : 'plain'
     const lean = {
       good: { en: 'The period has firm support.', hi: 'इस दशा को ठोस सहारा है।' },
       hard: { en: 'Expect effort before results, and go steady.', hi: 'फल से पहले मेहनत की उम्मीद रखें, और धीरे-धीरे चलें।' },

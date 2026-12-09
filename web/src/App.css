@@ -3582,6 +3582,19 @@ a.topbar-signin { text-decoration: none; display: inline-block; }
 .dsr-row p { margin: 0 0 .2rem; }
 .dsr-verdict { color: var(--dim); font-size: .8rem; }
 .dsr-nak { font-size: .8rem; margin: .25rem 0 0; }
+/* A period, layer by layer (dashalayers.js) */
+.dly { margin: .4rem 0 .2rem; }
+.dly-steps { list-style: none; margin: 0; padding: 0; counter-reset: dly; }
+.dly-steps li { position: relative; padding: .3rem .4rem .3rem 1.9rem; border-left: 3px solid var(--line); margin: .25rem 0; border-radius: 6px; background: color-mix(in srgb, var(--line) 18%, transparent); font-size: .8rem; line-height: 1.45; }
+.dly-steps li::before { counter-increment: dly; content: counter(dly); position: absolute; left: .45rem; top: .32rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); font-size: .66rem; display: grid; place-items: center; font-weight: 600; }
+.dly-steps li b { display: block; font-size: .78rem; }
+.dly-steps li.dly-good { border-left-color: var(--dasha-fav); background: color-mix(in srgb, var(--dasha-fav) 9%, transparent); }
+.dly-steps li.dly-hard { border-left-color: var(--dasha-adv); background: color-mix(in srgb, var(--dasha-adv) 9%, transparent); }
+.dly-steps li.dly-mixed { border-left-color: #b8892b; background: color-mix(in srgb, #b8892b 10%, transparent); }
+.dly-short { margin: .35rem 0 0 !important; font-size: .82rem; font-weight: 600; }
+.dly-short.dly-good { color: var(--dasha-fav); }
+.dly-short.dly-hard { color: var(--dasha-adv); }
+.dly-chalit { margin: .6rem 0 0; font-size: .8rem; padding: .35rem .6rem; border-radius: 8px; border: 1px dashed var(--line); }
 /* Summary, area by area (AreaSummary.jsx) */
 .as-area + .as-area { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line, #e8e8e8); }
 .as-area h5 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }

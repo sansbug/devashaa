@@ -297,6 +297,14 @@ its source beside it:
     from the reading notes (`tools/lagnaphal/<sign>_b*.jsonl`; regenerate with `python -X utf8 tools/lagnaphal/make_js.py web/src/lagnaphal`); the test pins no
     citation, no fear words (EN + HI), the mantra on every life care, and the sentence style. Gaps the scan lacks are
     listed in the test's `GAPS`.
+- **A period, layer by layer** (owner 2026-12-08: "simplify … given his Dasha, Chalit and D1 along with other Ds";
+  `web/src/dashalayers.js`, `node web/test_dashalayers.mjs [port]`). Under each period row of the Daśā reading:
+  1 Chalit (Śrīpati, the owner's choice: `api/chalit.py`, `chart.chalit`; Porphyry trisection taken as house
+  MIDDLES, sandhis half-way; `api/test_chalit.py` pins it equal to Swiss Ephemeris b"S"), 2 D9 (+ Vargottam as a
+  fact), 3 up to two D charts for the houses the period brings forward, then "In short (our reading)" counting the
+  favourable / unfavourable / mixed checks. The D charts' topics are BPHS I ch.7 vv.1-5; matching a house to a D
+  chart (`HOUSE_D`; none for the 6th, 8th, 12th) and running ch.47 vv.5-6 inside a D chart
+  (`dasha.varga_verdicts`, app.py) are OURS and the card says so. The chart's own houses stay whole-sign.
 - Daśā reading (`web/src/dashareading.js` + `DashaReading.jsx`, `node web/test_dashareading.mjs`):
   the simple view's "Your periods (daśā): now, next, and what it means" — how to read a
   daśā · the running main and sub-period · the next sub-period and the next main period (each:

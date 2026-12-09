@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 import swisseph as swe
 
+import chalit as chalit_mod
 import nakshatra_attrs
 from vargas import VARGAS, all_vargas
 
@@ -246,6 +247,9 @@ class VedicChart:
     lagna_vargas: dict[str, int]
     grahas: list[Graha]
     warnings: list[str] = field(default_factory=list)
+    # Bhāva Chalit (Śrīpati): where each planet's house results fall by the Lagn's and MC's degrees.
+    # The chart's own houses stay whole-sign; see chalit.py.
+    chalit: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -375,6 +379,7 @@ def compute_chart(
         lagna_vargas=all_vargas(lagna_lon),
         grahas=grahas,
         warnings=warnings,
+        chalit=chalit_mod.chalit(lagna_lon, ascmc[1], [(g.key, g.longitude, g.bhava) for g in grahas]),
     )
 
 

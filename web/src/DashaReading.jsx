@@ -15,6 +15,26 @@ import { buildDashaReading } from './dashareading.js'
 import { SENSITIVE } from './findings.js'
 import { API } from './config.js'
 import { SUTTON, nakshatraTie, tieLine } from './planetmatrix.js'
+import { makeLayers, LAYERS_BASIS } from './dashalayers.js'
+import { makeNamer } from './naming.js'
+
+/** A period, layer by layer: Chalit, D9 and the area's D chart, then one line of ours (dashalayers.js). */
+function Layers({ Y, L }) {
+  if (!Y) return null
+  return (
+    <div className="dly">
+      <ol className="dly-steps">
+        {Y.steps.map((s) => (
+          <li key={s.key} className={`dly-${s.tone}`}>
+            <b>{s.title[L]}</b>
+            <span>{s.line[L]}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={`dly-short dly-${Y.tone}`}>{Y.short[L]}</p>
+    </div>
+  )
+}
 
 const sensitive = (s) => SENSITIVE.en.test(String(s || '')) || SENSITIVE.hi.test(String(s || ''))
 
@@ -71,6 +91,9 @@ export default function DashaReading({ chart, namer, refs, goFull, report = fals
   const R = useMemo(() => {
     try { return buildDashaReading(chart, namer) } catch { return null }
   }, [chart, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
+  const layers = useMemo(() => {
+    try { return makeLayers(chart, namer, makeNamer('devanagari')) } catch { return null }
+  }, [chart, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
 
   // the text's result lists for the running and the next sub-period
   const pairs = useMemo(() => (R ? R.rows.filter((r) => (r.role === 'antar' || r.role === 'nextAntar') && r.within).map((r) => ({ role: r.role, maha: r.within, antar: r.lord })) : []), [R])
@@ -103,6 +126,7 @@ export default function DashaReading({ chart, namer, refs, goFull, report = fals
       </div>
       <p>{r.brings[L]}</p>
       <p className="dsr-verdict">{r.verdict.line[L]}</p>
+      {layers && <Layers Y={layers(r.lord)} L={L} />}
       {nakshatraTie(r.lord, chart) && (
         <p className="dsr-nak">{tieLine(r.lord, nakshatraTie(r.lord, chart), (k) => namer.grahaKey(k), (x) => namer.nakshatra(x), L)}
           {' '}<small>({SUTTON.label[L]}{refs ? `: ${SUTTON.cite}` : ''})</small></p>
@@ -121,8 +145,17 @@ export default function DashaReading({ chart, namer, refs, goFull, report = fals
           <h6>{W('How to read a Dasha', 'दशा कैसे पढ़ें')}</h6>
           <p>{R.how[L][0]}</p>
           {(how || report) && R.how[L].slice(1).map((s, i) => <p key={i}>{s}</p>)}
+          {(how || report) && layers && <p>{LAYERS_BASIS[L]}</p>}
           {!report && <button type="button" className="sv-link" onClick={() => setHow((x) => !x)}>{how ? W('Show less', 'कम दिखाएँ') : W('How periods nest, and how one is judged', 'दशाएँ कैसे चलती हैं और कैसे आँकी जाती हैं')}</button>}
         </div>
+        {layers && chart.chalit && (chart.chalit.shifts || []).length > 0 && (
+          <p className="dly-chalit">
+            {W('By Chalit (Sripati), these planets give their results from a neighbouring house: ', 'चलित (श्रीपति) से ये ग्रह पास के भाव से फल देते हैं: ')}
+            {chart.chalit.shifts.map((s) => (L === 'hi'
+              ? `${makeNamer('devanagari').grahaKey(s.graha)} ${s.rasi_house} → ${s.chalit_house}`
+              : `${namer.grahaKey(s.graha)} ${s.rasi_house} → ${s.chalit_house}`)).join(' · ')}
+          </p>
+        )}
 
         <div className="dsr-grid">
           <div className="la-step">

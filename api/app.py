@@ -511,6 +511,12 @@ def chart():
         except Exception as e:  # noqa: BLE001
             payload["dasha"]["chara"] = {"error": f"Chara Daśā failed: {e}"}
         payload["dasha"]["verdicts"] = verdicts_for_chart(_pos, result.lagna_rasi)
+        # The same ch.47 vv.5-6 test, run inside the D charts the layered reading uses
+        # (web/src/dashalayers.js). Applying the verse to a D chart is OUR step: the page says so.
+        payload["dasha"]["varga_verdicts"] = {
+            v: verdicts_for_chart({g.key: g.vargas[v] for g in result.grahas}, result.lagna_vargas[v])
+            for v in ("D2", "D3", "D4", "D7", "D9", "D10", "D16")
+        }
         # Both reference frames. ch.52-60 state most antardaśā conditions as
         # houses counted from the LORD OF THE DAŚĀ rather than from the lagna,
         # and some state no frame at all — so both are supplied and neither is

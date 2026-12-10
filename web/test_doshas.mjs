@@ -1,6 +1,6 @@
 // The popular doshas: the words and the checks in src/doshas.js.
 // Run: node web/test_doshas.mjs [port]   (with the local API up it also checks the reference chart)
-import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dhaiyaDates, dayName } from './src/doshas.js'
+import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dhaiyaDates, dayName, shaniDasha } from './src/doshas.js'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -103,6 +103,17 @@ console.log('\nThe checks:')
   ok('Dhaiya dates: the retrograde break and our choice', /15 November 2011 to 16 May 2012/.test(dd.en.join(' ')) && /our choice/.test(dd.en.join(' ')))
   ok('Dhaiya dates: style', !styleBreak([dd.en, dd.hi]), styleBreak([dd.en, dd.hi]))
   ok('Dhaiya dates: no payload, no dates', dhaiyaDates(null) === null && dhaiyaDates({ error: 'x' }) === null)
+  // Shani Maha-Dasha from the chart's Vimsottari tree.
+  const withDasha = (mahas) => ({ ...mk(0, BASE), dasha: { default_year_days: 365.25, variants: { '365.25': { mahadashas: mahas } } } })
+  const SAT = { lord: 'saturn', start: '2024-02-09 14:54', end: '2043-02-09 08:54', is_current: true, sub: [{ lord: 'saturn', end: '2027-02-12 10:00', is_current: true }] }
+  const sr = one(withDasha([{ lord: 'jupiter', start: '2008-02-09 14:54', end: '2024-02-09 14:54', is_current: false }, SAT]), 'shanidasha')
+  ok('Shani Maha-Dasha: running, with dates and the sub-period', sr.status === 'met' && /runs from 9 February 2024 to 9 February 2043. It is running now/.test(sr.lines.en.join(' ')) && /sub-period is Shani’s, until 12 February 2027/.test(sr.lines.en.join(' ')), sr.lines.en.join(' '))
+  const fr = shaniDasha(withDasha([{ ...SAT, is_current: false, sub: [] }]), Date.parse('2000-01-01'))
+  ok('Shani Maha-Dasha: in the future', fr.status === 'not' && /begins on 9 February 2024/.test(fr.lines.en.join(' ')))
+  const pr = shaniDasha(withDasha([{ ...SAT, is_current: false, sub: [] }]), Date.parse('2050-01-01'))
+  ok('Shani Maha-Dasha: in the past', pr.status === 'not' && /ran from 9 February 2024 to 9 February 2043/.test(pr.lines.en.join(' ')))
+  ok('Shani Maha-Dasha: a shared chart without birth details is not checked', one(mk(0, BASE), 'shanidasha').status === 'unchecked')
+  ok('Shani Maha-Dasha: style', !styleBreak([sr.lines.en, sr.lines.hi, fr.lines.en, fr.lines.hi, pr.lines.en, pr.lines.hi]), styleBreak([sr.lines.en, sr.lines.hi]))
   ok('Nadi: needs two charts', one(mk(0, BASE), 'nadi').status === 'unchecked')
 }
 
@@ -124,6 +135,9 @@ try {
   ok('the reference chart: Dhaiya not running, dates of the 4th and 8th', dhd.status === 'not' && /2 0?00|2000/.test(dhd.dates?.en.join(' ')) && /2038/.test(dhd.dates?.en.join(' ')), dhd.dates?.en.join(' '))
   ok('the reference chart: Dhaiya dates style', !styleBreak([dhd.dates?.en, dhd.dates?.hi]), styleBreak([dhd.dates?.en, dhd.dates?.hi]))
   console.log('  ' + dhd.dates?.en.join(' ') + '\n  ' + dhd.dates?.hi.join(' '))
+  const shd = all.find((d) => d.id === 'shanidasha')
+  ok('the reference chart: Shani Maha-Dasha 9 February 2024 to 9 February 2043, running', shd.status === 'met' && /9 February 2024 to 9 February 2043/.test(shd.lines.en.join(' ')), shd.lines?.en.join(' '))
+  console.log('  ' + shd.lines.en.join(' ') + '\n  ' + shd.lines.hi.join(' '))
   ok('the reference chart: no Kaal Sarp', all.find((d) => d.id === 'kaalsarp').status === 'not')
 } catch (e) { console.log(`\n(local API not reachable on :${port}, reference chart skipped: ${e.message})`) }
 

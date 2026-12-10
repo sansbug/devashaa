@@ -238,11 +238,18 @@ const STATUS = {
   cancelled: { en: 'Pattern present, cancelled by its own rule', hi: 'योग है, पर अपने ही नियम से भंग' },
   unchecked: { en: 'Not checked', hi: 'जाँचा नहीं गया' },
 }
+// Sade Sati, Dhaiya and the Shani Maha-Dasha are periods of time, not patterns of the birth chart.
+const PERIOD = {
+  met: { en: 'Running now', hi: 'अभी चल रही है' },
+  not: { en: 'Not running now', hi: 'अभी नहीं चल रही' },
+}
 
 /** The popular doshas, each checked on the chart and labelled by its source tier. */
 function Doshas({ chart, transit, l, W }) {
   const all = doshChecks(chart, transit)
-  const n = (st) => all.filter((d) => d.status === st).length
+  const isPeriod = (d) => !!(d.transit || d.dasha)
+  const n = (st) => all.filter((d) => d.status === st && !isPeriod(d)).length
+  const running = all.filter((d) => d.status === 'met' && isPeriod(d)).length
   return (
     <section className="table-panel lk-panel">
       <h3>{W('Popular doshas, checked on your chart', 'प्रचलित दोष, आपकी कुंडली पर जाँचे हुए')}</h3>
@@ -251,6 +258,7 @@ function Doshas({ chart, transit, l, W }) {
         <div className={'lk-stat' + (n('met') ? ' warm' : '')}><b>{n('met')}</b><span>{W('patterns in your chart', 'आपकी कुंडली में योग')}</span></div>
         <div className="lk-stat"><b>{n('cancelled')}</b><span>{W('present but cancelled by their own rule', 'हैं, पर अपने नियम से भंग')}</span></div>
         <div className="lk-stat"><b>{n('not')}</b><span>{W('not in your chart', 'आपकी कुंडली में नहीं')}</span></div>
+        <div className="lk-stat"><b>{running}</b><span>{W('Shani periods running now', 'अभी चल रहे शनि के समय')}</span></div>
         <div className="lk-stat"><b>{all.filter((d) => d.tier === 'popular').length}</b><span>{W('with no source in our books', 'हमारे ग्रंथों में स्रोत नहीं')}</span></div>
       </div>
       <div className="rs-cards">
@@ -260,7 +268,7 @@ function Doshas({ chart, transit, l, W }) {
               <b>{d.name[l]}</b>
               <span className={'ds-tier ' + d.tier}>{TIER[d.tier][l]}</span>
             </header>
-            <p className="ds-status">{STATUS[d.status][l]}</p>
+            <p className="ds-status">{((d.transit || d.dasha) && PERIOD[d.status] ? PERIOD : STATUS)[d.status][l]}</p>
             <p><span className="rs-label">{W('Rule', 'नियम')}</span>{d.rule[l]}</p>
             {d.lines && <p className="lk-chart">{d.lines[l].join(' ')}</p>}
             {d.dates && <p className="lk-chart"><span className="rs-label">{W('Dates', 'तिथियाँ')}</span>{d.dates[l].join(' ')}</p>}

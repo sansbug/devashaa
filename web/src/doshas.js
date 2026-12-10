@@ -217,6 +217,16 @@ export const DOSHAS = [
     },
     cite: 'Komilla Sutton, The Essentials of Vedic Astrology, PDF p.163',
   },
+  {
+    id: 'shanidasha', tier: 'classical', dasha: (c) => shaniDasha(c),
+    name: { en: 'Shani Maha-Dasha', hi: 'शनि की महादशा' },
+    rule: { en: 'Shani’s main period in the Vimsottari Dasha. It lasts 19 years.', hi: 'विंशोत्तरी दशा में शनि की महादशा। यह 19 वर्ष चलती है।' },
+    note: {
+      en: 'It is a period of the Dasha, not a dosh. It is listed here because people often ask about it with Sade Sati. How it goes depends on Shani’s place in your chart. The Dasha reading shows that.',
+      hi: 'यह दशा का एक समय है, दोष नहीं। यह यहाँ इसलिए है क्योंकि लोग अक्सर साढ़ेसाती के साथ इसके बारे में पूछते हैं। इसका फल आपकी कुंडली में शनि की स्थिति पर निर्भर है। दशा का विवरण यह दिखाता है।',
+    },
+    cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
+  },
   sameSignDosh('guruchandal', 'jupiter', ['rahu', 'ketu'],
     { en: 'Guru-Chandal', hi: 'गुरु-चांडाल' },
     { en: 'Guru in the same Raashi as Rahu. Some astrologers add Ketu.', hi: 'गुरु और राहु एक ही राशि में। कुछ ज्योतिषी केतु भी जोड़ते हैं।' },
@@ -454,6 +464,47 @@ export function dhaiyaDates(dh) {
   return { en, hi }
 }
 
+/** The Vimsottari tree the rest of the site uses (findings.js dashaTree), without importing it. */
+function vimTree(chart) {
+  const dv = chart?.dasha?.variants
+  if (!dv) return null
+  const y = String(chart.dasha.default_year_days)
+  return dv[y] || dv[y.replace('.0', '')] || dv['360'] || Object.values(dv)[0] || null
+}
+
+/** Shani's Maha-Dasha dates from the chart's Vimsottari tree, with the running sub-period. */
+export function shaniDasha(chart, now = Date.now()) {
+  const mahas = vimTree(chart)?.mahadashas || []
+  if (!mahas.length) return null
+  const sat = mahas.filter((m) => m.lord === 'saturn')
+  const lines = { en: [], hi: [] }
+  const t = (iso) => Date.parse(String(iso).slice(0, 10))
+  let on = false
+  for (const m of sat) {
+    const a = { en: dayName(String(m.start).slice(0, 10), 'en'), hi: dayName(String(m.start).slice(0, 10), 'hi') }
+    const b = { en: dayName(String(m.end).slice(0, 10), 'en'), hi: dayName(String(m.end).slice(0, 10), 'hi') }
+    const running = m.is_current ?? (t(m.start) <= now && now < t(m.end))
+    if (running) {
+      on = true
+      lines.en.push(`Shani’s Maha-Dasha runs from ${a.en} to ${b.en}. It is running now.`)
+      lines.hi.push(`शनि की महादशा ${a.hi} से ${b.hi} तक है। यह अभी चल रही है।`)
+      const sub = (m.sub || []).find((x) => x.is_current)
+      if (sub) {
+        lines.en.push(`Its current sub-period is ${nm(sub.lord, 'en')}’s, until ${dayName(String(sub.end).slice(0, 10), 'en')}.`)
+        lines.hi.push(`इसमें अभी ${nm(sub.lord, 'hi')} की अंतर्दशा है, ${dayName(String(sub.end).slice(0, 10), 'hi')} तक।`)
+      }
+    } else if (t(m.end) <= now) {
+      lines.en.push(`Shani’s Maha-Dasha ran from ${a.en} to ${b.en}.`)
+      lines.hi.push(`शनि की महादशा ${a.hi} से ${b.hi} तक रही।`)
+    } else {
+      lines.en.push(`Shani’s Maha-Dasha begins on ${a.en} and runs to ${b.en}.`)
+      lines.hi.push(`शनि की महादशा ${a.hi} को शुरू होगी और ${b.hi} तक चलेगी।`)
+    }
+  }
+  if (!sat.length) return null
+  return { status: on ? 'met' : 'not', keys: ['saturn'], lines }
+}
+
 /** Every dosh with its result on this chart. `transit` is the /api/gochara payload, or null. */
 export function doshChecks(chart, transit) {
   const c0 = rsContext(chart)
@@ -462,6 +513,13 @@ export function doshChecks(chart, transit) {
   return DOSHAS.map((d) => {
     if (d.unchecked) return { ...d, status: 'unchecked' }
     if (d.engine) return { ...d, status: detected.has(d.engine) ? 'met' : 'not', lines: null }
+    if (d.dasha) {
+      const r = d.dasha(chart)
+      return r ? { ...d, ...r } : { ...d, status: 'unchecked', unchecked: {
+        en: 'It needs the birth details to date the Dasha. A chart shared without them cannot show it.',
+        hi: 'दशा की तिथियों के लिए जन्म-विवरण चाहिए। उनके बिना साझा की गई कुंडली इसे नहीं दिखा सकती।',
+      } }
+    }
     if (d.transit) {
       const r = d.transit(transit)
       return r ? { ...d, ...r } : { ...d, status: 'unchecked', unchecked: {

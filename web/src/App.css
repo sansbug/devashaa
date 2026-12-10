@@ -3756,3 +3756,36 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .pm-notes { margin: .2rem 0 0; padding-left: 1.1rem; font-size: .82rem; }
 .pm-notes li { margin: .18rem 0; line-height: 1.45; }
 @media print { .pm-table tr { break-inside: avoid; } }
+
+/* Yog and Rin tab (YogRinPanel.jsx) */
+.lk-panel h3 { margin-bottom: .4rem; }
+.lk-intro p { margin: .2rem 0; line-height: 1.55; }
+.lk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .6rem; margin: .8rem 0 .5rem; }
+.lk-stat { border: 1px solid var(--line); border-radius: 10px; padding: .6rem .75rem; background: var(--accent-soft); display: flex; flex-direction: column; gap: .15rem; }
+.lk-stat b { font-size: 1.5rem; color: var(--accent); }
+.lk-stat span { font-size: .78rem; color: var(--dim); }
+.lk-stat.warm { background: var(--err-bg); border-color: var(--err-line); }
+.lk-stat.warm b { color: var(--err-ink); }
+.lk-h { margin: 1rem 0 .4rem; font-size: .92rem; }
+.lk-absent { margin: .3rem 0; padding-left: 1.1rem; }
+.lk-absent li { margin: .15rem 0; }
+.lk-checks { display: flex; flex-direction: column; gap: .5rem; }
+.lk-check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; background: var(--sunken); }
+.lk-check p { margin: .1rem 0; }
+.lk-check.met { border-color: var(--err-line); background: var(--err-bg); }
+.lk-check.not { border-color: var(--ok-line); }
+.lk-mark { font-size: .72rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.lk-check.met .lk-mark { color: var(--err-ink); }
+.lk-check.not .lk-mark { color: var(--ok-ink); }
+.lk-chart { color: var(--ink); font-weight: var(--strong-weight, 600); }
+.lk-pg { font-size: .72rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lk-table { width: 100%; border-collapse: collapse; margin: .3rem 0 .4rem; font-size: .86rem; }
+.lk-table th { text-align: left; font-size: .74rem; color: var(--dim); font-weight: 600; padding: .35rem .5rem; border-bottom: 1px solid var(--line); background: var(--accent-soft); }
+.lk-table td { padding: .38rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lk-table tbody tr:nth-child(even) td { background: var(--sunken); }
+.lk-table .lk-p { text-align: right; width: 1%; white-space: nowrap; }
+.lk-table tr.lk-hit td { background: var(--err-bg); color: var(--err-ink); font-weight: 600; }
+.lk-flags td:first-child { font-weight: 600; }
+.lk-not { margin: .4rem 0; padding: .5rem .7rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.lk-general { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .84rem; color: var(--dim); }
+.lk-yognote { margin: 1rem 0 -.3rem; }

@@ -24,7 +24,8 @@ English/Hindi. Read `DEPLOY.md` for the hosting split and `docs/` for doctrine.
    rules." So: a text's dated event or age window, and the Daśā dates, MAY be shown
    (cited); chart-based guidance ("be careful with speculation": Rahu weak in a
    house of money) is allowed when it states its basis in the chart. Still out: any
-   remedy, gem, ritual or charity, and anything sold. Two sensitive readings — a
+   remedy, gem, ritual or charity we RECOMMEND, and anything sold. (The one exception
+   is the Yog & Rin tab's check-only list of what Lal Kitab 1952 contains: see below.) Two sensitive readings — a
    partner's fidelity, loss of a loved one — ship only as opt-in ♥ *care-signals*,
    never as verdicts. **Lifespan is never dated**, for the native or anyone else,
    past or future (no-fear; ask the owner before changing that). Dated verses that
@@ -68,6 +69,27 @@ for m in (T, A):
         if n.startswith('test_'): getattr(m, n)()
 print('ok')"
 ```
+
+## Yog & Rin tab (`YogRinPanel.jsx`, `lalkitab.js`)
+
+Owner, 2026-12-08: "remedies is not i want to sell but i want to always cross check what others
+recommending so that we can remain authentic". Chosen: **public, check-only**; Lal Kitab + the classical
+texts, Ravan Samhita labelled as a modern compilation (its Yogs are not mapped yet).
+- This is the ONE place the site names remedies, and only as **what Lal Kitab (1952) contains, with its
+  page**, so a reader can check advice they were given. Never "do this", never a fee, nothing sold. The
+  site-wide "No remedies" promise still stands: we prescribe none.
+- Source: Pt. Roop Chand Joshi, *Lal Kitab*, 1952 Urdu edition (archive.org scans), read page by page;
+  `docs/lalkitab-1952-notes.md` holds every paraphrase, page and uncertain reading (?). Paraphrase only,
+  never the book's text.
+- **The 1952 book has no chapter of nine rins.** Pitri-rin is named on pp.154, 159, 161, 830, 1099, 1153.
+  The tab checks the two conditions the book states (p.250 Guru's weak state, p.1099 Ketu 6 + Rahu 12) and
+  lists no rin the book does not state. p.1153 is a lifespan passage: never shown.
+- The Khairat-nama (pp.1086-1087) lists charities harmful for one placement each. Only the charity, the
+  placement and the page are shown. The book's stated results (children, death) are NOT carried at all.
+- Lal Kitab houses = the chart's whole-sign bhava. Exalted / debilitated are marked by SIGN; whether the
+  book reads them by house is not yet checked, and the page says so.
+- `node web/test_lalkitab.mjs [port]` pins: a page on every line, style, nothing prescribed or priced,
+  no fear words, no harm text in the charity list, all nine planets in both languages.
 
 ## Pūjā & Havan (`/pooja`)
 

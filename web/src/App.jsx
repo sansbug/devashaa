@@ -6,6 +6,7 @@ import MotionPanel from './MotionPanel.jsx'
 import ShadbalaPanel from './ShadbalaPanel.jsx'
 import BhavaPanel from './BhavaPanel.jsx'
 import YogaPanel from './YogaPanel.jsx'
+import YogRinPanel from './YogRinPanel.jsx'
 import ClassicalPanel from './ClassicalPanel.jsx'
 import PanchangHeatmap from './PanchangHeatmap.jsx'
 import MatrixPanel from './MatrixPanel.jsx'
@@ -1202,6 +1203,7 @@ export default function App() {
               ['overview', t('sec.overview', 'Overview')],
               ['strength', t('sec.strength', 'Strength')],
               ['bhava', t('sec.bhava', 'Bhāvas & Yogas')],
+              ['yogrin', t('sec.yogrin', 'Yog & Rin')],
               ['dasha', t('sec.dasha', 'Daśā')],
               ['varsha', t('sec.varsha', 'Varṣaphala')],
               ['classical', t('sec.classical', 'Classical')],
@@ -1255,6 +1257,8 @@ export default function App() {
           {sec === 'bhava' && chart.analysis && chart.analysis.yogas && !chart.analysis.yogas.error && (
             <YogaPanel data={chart.analysis.yogas} namer={namer} />
           )}
+
+          {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} />}
 
           {sec === 'classical' && chart.analysis && chart.analysis.classical && (
             <ClassicalPanel data={chart.analysis.classical} namer={namer} />

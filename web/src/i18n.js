@@ -74,6 +74,7 @@ const MANUAL = {
   'sec.overview': { en: 'Overview', hi: 'सारांश' },
   'sec.strength': { en: 'Strength', hi: 'बल' },
   'sec.bhava': { en: 'Bhaavs & Yogs', hi: 'भाव व योग' },
+  'sec.yogrin': { en: 'Yog & Rin', hi: 'योग व ऋण' },
   'wt.open': { en: '▶ Explain my chart', hi: '▶ मेरी कुंडली समझाएँ' },
   'sec.dasha': { en: 'Dasha', hi: 'दशा' },
   'sec.projection': { en: 'Projection', hi: 'प्रक्षेपण' },

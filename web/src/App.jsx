@@ -1258,7 +1258,7 @@ export default function App() {
             <YogaPanel data={chart.analysis.yogas} namer={namer} />
           )}
 
-          {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} />}
+          {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} transit={snap ? null : transit} />}
 
           {sec === 'classical' && chart.analysis && chart.analysis.classical && (
             <ClassicalPanel data={chart.analysis.classical} namer={namer} />

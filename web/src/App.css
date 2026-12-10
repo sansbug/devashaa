@@ -3805,3 +3805,17 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .rs-also { font-size: .7rem; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45rem; }
 .rs-more { margin: .6rem 0; }
 .rs-more summary { cursor: pointer; font-weight: 600; font-size: .88rem; padding: .3rem 0; }
+
+/* Popular doshas (YogRinPanel Doshas) */
+.rs-card.ds-met { border-left-color: var(--err-line); }
+.rs-card.ds-not { border-left-color: var(--line); }
+.rs-card.ds-unchecked { border-left-color: var(--line); opacity: .85; }
+.ds-status { font-weight: 600; }
+.rs-card.ds-met .ds-status { color: var(--err-ink); }
+.rs-card.ds-not .ds-status, .rs-card.ds-unchecked .ds-status { color: var(--dim); }
+.rs-card.ds-cancelled .ds-status { color: var(--accent); }
+.ds-tier { font-size: .7rem; border: 1px solid currentColor; border-radius: 999px; padding: 0 .45rem; margin-left: auto; }
+.ds-tier.classical { color: var(--accent); }
+.ds-tier.modern { color: var(--dim); }
+.ds-tier.popular { color: var(--err-ink); }
+.rs-card .src { font-size: .72rem; margin: 0; }

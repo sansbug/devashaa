@@ -2,6 +2,7 @@
  * The Yog and Rin tab (owner, 2026-12-08). Three parts:
  *   1. Yogs: the classical Yogs the chart forms (YogaPanel, each with its verse), then Ravan Samhita's Yogs
  *      checked on the chart (RavanYogs, words and checks in ravansamhita.js), labelled a modern compilation.
+ *      Then the popular doshas (Doshas, doshas.js): each checked, each labelled by where its rule comes from.
  *   2. Rin: what Lal Kitab (1952) says about pitri-rin, and the two conditions it states, checked on the chart.
  *   3. Check a remedy: the charities the book lists as harmful for a placement, the give/take rule, the book's
  *      remedy kinds for each planet with pages, and what the book does not contain.
@@ -15,10 +16,11 @@ import {
   giveTake, GIVE_TAKE, PLANETS, NINE, GENERAL, RED_FLAGS, YOG_NOTE, planetName,
 } from './lalkitab.js'
 import { rsYogs, RS_SOURCE, RS_NOTE, RS_LEFT_OUT } from './ravansamhita.js'
+import { doshChecks, DOSH_NOTE, TIER, SEARCHED } from './doshas.js'
 
 const Pg = ({ p, l }) => <span className="lk-pg">{l === 'hi' ? 'पृ.' : 'p.'}{p}</span>
 
-export default function YogRinPanel({ chart, namer }) {
+export default function YogRinPanel({ chart, namer, transit }) {
   const { lang } = useLang()
   const l = lang === 'hi' ? 'hi' : 'en'
   const W = (en, hi) => (l === 'hi' ? hi : en)
@@ -60,6 +62,7 @@ export default function YogRinPanel({ chart, namer }) {
         </>
       )}
       <RavanYogs chart={chart} l={l} W={W} />
+      <Doshas chart={chart} transit={transit} l={l} W={W} />
 
       {/* 2. Rin */}
       <section className="table-panel lk-panel">
@@ -225,6 +228,54 @@ function RavanYogs({ chart, l, W }) {
         <ul className="lk-general">{RS_LEFT_OUT[l].map((s) => <li key={s}>{s}</li>)}</ul>
       </details>
       <p className="src">{RS_SOURCE[l]}</p>
+    </section>
+  )
+}
+
+const STATUS = {
+  met: { en: 'In your chart', hi: 'आपकी कुंडली में' },
+  not: { en: 'Not in your chart', hi: 'आपकी कुंडली में नहीं' },
+  cancelled: { en: 'Pattern present, cancelled by its own rule', hi: 'योग है, पर अपने ही नियम से भंग' },
+  unchecked: { en: 'Not checked', hi: 'जाँचा नहीं गया' },
+}
+
+/** The popular doshas, each checked on the chart and labelled by its source tier. */
+function Doshas({ chart, transit, l, W }) {
+  const all = doshChecks(chart, transit)
+  const n = (st) => all.filter((d) => d.status === st).length
+  return (
+    <section className="table-panel lk-panel">
+      <h3>{W('Popular doshas, checked on your chart', 'प्रचलित दोष, आपकी कुंडली पर जाँचे हुए')}</h3>
+      <div className="lk-intro">{DOSH_NOTE[l].map((s) => <p key={s}>{s}</p>)}</div>
+      <div className="lk-stats">
+        <div className={'lk-stat' + (n('met') ? ' warm' : '')}><b>{n('met')}</b><span>{W('patterns in your chart', 'आपकी कुंडली में योग')}</span></div>
+        <div className="lk-stat"><b>{n('cancelled')}</b><span>{W('present but cancelled by their own rule', 'हैं, पर अपने नियम से भंग')}</span></div>
+        <div className="lk-stat"><b>{n('not')}</b><span>{W('not in your chart', 'आपकी कुंडली में नहीं')}</span></div>
+        <div className="lk-stat"><b>{all.filter((d) => d.tier === 'popular').length}</b><span>{W('with no source in our books', 'हमारे ग्रंथों में स्रोत नहीं')}</span></div>
+      </div>
+      <div className="rs-cards">
+        {all.map((d) => (
+          <article key={d.id} className={'rs-card ds-' + d.status}>
+            <header>
+              <b>{d.name[l]}</b>
+              <span className={'ds-tier ' + d.tier}>{TIER[d.tier][l]}</span>
+            </header>
+            <p className="ds-status">{STATUS[d.status][l]}</p>
+            <p><span className="rs-label">{W('Rule', 'नियम')}</span>{d.rule[l]}</p>
+            {d.lines && <p className="lk-chart">{d.lines[l].join(' ')}</p>}
+            {d.status === 'unchecked' && d.unchecked && <p className="lk-chart">{d.unchecked[l]}</p>}
+            <p className="rs-why">{d.note[l]}{d.extraNote ? ' ' + d.extraNote[l] : ''}</p>
+            {d.sensitive && (
+              <details className="rs-more">
+                <summary>{W('What the verse says (marriage)', 'श्लोक क्या कहता है (विवाह)')}</summary>
+                <p className="rs-why">{d.sensitive[l]}</p>
+              </details>
+            )}
+            {d.cite && <p className="src">{d.cite}</p>}
+          </article>
+        ))}
+      </div>
+      <p className="src">{SEARCHED[l]}</p>
     </section>
   )
 }

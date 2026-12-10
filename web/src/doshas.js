@@ -228,6 +228,16 @@ export const DOSHAS = [
     cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
   },
   {
+    id: 'gurudasha', tier: 'classical', dasha: (c) => mahaDasha(c, 'jupiter'),
+    name: { en: 'Guru Maha-Dasha', hi: 'गुरु की महादशा' },
+    rule: { en: 'Guru’s main period in the Vimsottari Dasha. It lasts 16 years.', hi: 'विंशोत्तरी दशा में गुरु की महादशा। यह 16 वर्ष चलती है।' },
+    note: {
+      en: 'It is a period of the Dasha, not a dosh. It is listed here because people often ask about it with Guru-Chandal. How it goes depends on Guru’s place in your chart. The Dasha reading shows that.',
+      hi: 'यह दशा का एक समय है, दोष नहीं। यह यहाँ इसलिए है क्योंकि लोग अक्सर गुरु-चांडाल के साथ इसके बारे में पूछते हैं। इसका फल आपकी कुंडली में गुरु की स्थिति पर निर्भर है। दशा का विवरण यह दिखाता है।',
+    },
+    cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
+  },
+  {
     id: 'rahudasha', tier: 'classical', dasha: (c) => mahaDasha(c, 'rahu'),
     name: { en: 'Rahu Maha-Dasha', hi: 'राहु की महादशा' },
     rule: { en: 'Rahu’s main period in the Vimsottari Dasha. It lasts 18 years.', hi: 'विंशोत्तरी दशा में राहु की महादशा। यह 18 वर्ष चलती है।' },

@@ -124,6 +124,11 @@ console.log('\nThe checks:')
   const kn = mahaDasha(withDasha([{ ...KET, is_current: true, sub: [{ lord: 'ketu', end: '2010-05-30 00:00', is_current: true }] }]), 'ketu')
   ok('Ketu Maha-Dasha: running, with its sub-period', kn.status === 'met' && /Ketu’s Maha-Dasha runs from/.test(kn.lines.en.join(' ')) && /sub-period is Ketu’s/.test(kn.lines.en.join(' ')))
   ok('Rahu and Ketu Maha-Dasha: style', !styleBreak([rr.lines.en, rr.lines.hi, kr.lines.en, kr.lines.hi, kn.lines.en, kn.lines.hi]), styleBreak([rr.lines.en, kr.lines.en, kn.lines.en]))
+  const JUP = { lord: 'jupiter', start: '2008-02-09 14:54', end: '2024-02-09 14:54', is_current: false, sub: [] }
+  const gr = one(withDasha([JUP, SAT]), 'gurudasha')
+  ok('Guru Maha-Dasha: in the past', gr.status === 'not' && /Guru’s Maha-Dasha ran from 9 February 2008 to 9 February 2024/.test(gr.lines.en.join(' ')) && /गुरु की महादशा/.test(gr.lines.hi.join(' ')), gr.lines.en.join(' '))
+  ok('Guru Maha-Dasha: style', !styleBreak([gr.lines.en, gr.lines.hi]), styleBreak([gr.lines.en, gr.lines.hi]))
+  ok('Guru Maha-Dasha: no birth details, not checked', one(mk(0, BASE), 'gurudasha').status === 'unchecked')
   ok('Rahu and Ketu Maha-Dasha: no birth details, not checked', one(mk(0, BASE), 'rahudasha').status === 'unchecked' && one(mk(0, BASE), 'ketudasha').status === 'unchecked')
   ok('Nadi: needs two charts', one(mk(0, BASE), 'nadi').status === 'unchecked')
 }
@@ -149,7 +154,7 @@ try {
   const shd = all.find((d) => d.id === 'shanidasha')
   ok('the reference chart: Shani Maha-Dasha 9 February 2024 to 9 February 2043, running', shd.status === 'met' && /9 February 2024 to 9 February 2043/.test(shd.lines.en.join(' ')), shd.lines?.en.join(' '))
   console.log('  ' + shd.lines.en.join(' ') + '\n  ' + shd.lines.hi.join(' '))
-  for (const id of ['rahudasha', 'ketudasha']) {
+  for (const id of ['gurudasha', 'rahudasha', 'ketudasha']) {
     const x = all.find((d) => d.id === id)
     ok(`the reference chart: ${x.name.en} dated, not running`, x.status === 'not' && x.lines?.en.length > 0, x.lines?.en.join(' '))
     console.log('  ' + x.lines.en.join(' ') + '\n  ' + x.lines.hi.join(' '))

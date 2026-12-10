@@ -305,10 +305,79 @@ function sadeSati(transit) {
   const on = n === 12 || n === 1 || n === 2
   const day = String(transit.transit_utc || '').slice(0, 10)
   const lines = { en: [], hi: [] }
-  lines.en.push(`On ${day}, Shani is ${EN_ORD(n)} from your birth Chandra.`)
-  lines.hi.push(`${day} को शनि आपके जन्म के चंद्र से ${HI_ORD[n]} स्थान पर है।`)
+  lines.en.push(`On ${dayName(day, 'en') || day}, Shani is ${EN_ORD(n)} from your birth Chandra.`)
+  lines.hi.push(`${dayName(day, 'hi') || day} को शनि आपके जन्म के चंद्र से ${HI_ORD[n]} स्थान पर है।`)
   if (on) { lines.en.push(`Sade Sati is running, in ${PHASE[n].en}.`); lines.hi.push(`साढ़ेसाती चल रही है, ${PHASE[n].hi} में।`) }
-  return { status: on ? 'met' : 'not', keys: [], lines }
+  const dates = sadeSatiDates(transit.sade_sati)
+  return { status: on ? 'met' : 'not', keys: [], lines, dates }
+}
+
+const MONTH = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+}
+/** '2020-01-24' → '24 January 2020' / '24 जनवरी 2020'. */
+export function dayName(iso, lang) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''))
+  if (!m) return null
+  return `${Number(m[3])} ${MONTH[lang][Number(m[2]) - 1]} ${m[1]}`
+}
+
+const PHASE_WORD = {
+  first: { en: 'first phase', hi: 'पहला चरण' },
+  middle: { en: 'middle phase', hi: 'मध्य चरण' },
+  last: { en: 'last phase', hi: 'अंतिम चरण' },
+}
+
+/**
+ * Start, end, phase and break dates from `sade_sati` in the /api/gochara payload
+ * (api/sadesati.py: Shani's sign changes by Swiss Ephemeris). Lines in EN + HI, or null.
+ */
+export function sadeSatiDates(ss) {
+  if (!ss || ss.error) return null
+  const en = []
+  const hi = []
+  const d = (iso, l) => dayName(iso, l)
+  const span = (w, l) => (w && w.start && w.end ? [d(w.start, l), d(w.end, l)] : null)
+  const cur = ss.current
+  if (cur) {
+    if (cur.start) { en.push(`This Sade Sati began on ${d(cur.start, 'en')}.`); hi.push(`यह साढ़ेसाती ${d(cur.start, 'hi')} को शुरू हुई।`) }
+    if (cur.end) { en.push(`It ends on ${d(cur.end, 'en')}.`); hi.push(`यह ${d(cur.end, 'hi')} को समाप्त होगी।`) }
+  }
+  const prev = span(ss.previous, 'en')
+  if (prev) {
+    const p = span(ss.previous, 'hi')
+    en.push(`The last Sade Sati ran from ${prev[0]} to ${prev[1]}.`)
+    hi.push(`पिछली साढ़ेसाती ${p[0]} से ${p[1]} तक रही।`)
+  }
+  const next = span(ss.next, 'en')
+  if (next) {
+    const p = span(ss.next, 'hi')
+    en.push(`The next Sade Sati runs from ${next[0]} to ${next[1]}.`)
+    hi.push(`अगली साढ़ेसाती ${p[0]} से ${p[1]} तक रहेगी।`)
+  }
+  // The phases and breaks of the running one, else of the next one.
+  const w = cur || ss.next
+  const which = cur ? { en: 'this', hi: 'इस' } : { en: 'the next', hi: 'अगली' }
+  if (w) {
+    const ph = (w.phases || []).filter((x) => x.from)
+    if (ph.length) {
+      en.push(`Phases of ${which.en} one: ${ph.map((x) => `${PHASE_WORD[x.phase].en} from ${d(x.from, 'en')}`).join(', ')}.`)
+      hi.push(`${which.hi} साढ़ेसाती के चरण: ${ph.map((x) => `${PHASE_WORD[x.phase].hi} ${d(x.from, 'hi')} से`).join(', ')}।`)
+    }
+    for (const b of w.breaks || []) {
+      en.push(`Shani moves back out of these three signs from ${d(b.from, 'en')} to ${d(b.to, 'en')}, while retrograde.`)
+      hi.push(`वक्री होकर शनि ${d(b.from, 'hi')} से ${d(b.to, 'hi')} तक इन तीन राशियों से बाहर रहता है।`)
+    }
+    if ((w.breaks || []).length) {
+      en.push('We count that short spell as part of the same Sade Sati. The books we hold do not say.')
+      hi.push('इस छोटे अंतराल को हम उसी साढ़ेसाती का भाग मानते हैं। हमारे पास की पुस्तकें इस पर कुछ नहीं कहतीं।')
+    }
+  }
+  if (!en.length) return null
+  en.push(`Dates are when Shani changes sign, by Swiss Ephemeris, in your birth time zone.`)
+  hi.push(`तिथियाँ शनि के राशि बदलने की हैं, स्विस एफ़ेमेरिस से, आपके जन्म के समय-क्षेत्र में।`)
+  return { en, hi }
 }
 
 /** Every dosh with its result on this chart. `transit` is the /api/gochara payload, or null. */

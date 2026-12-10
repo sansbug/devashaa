@@ -34,6 +34,7 @@ import varshaphal
 import muhurta as muhurta_mod
 import prose
 import gochara
+import sadesati
 import motion as motion_mod
 import nakshatra_attrs
 import nakshatra_techniques
@@ -849,6 +850,14 @@ def gochara_route():
         )
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Transit geometry failed: {e}"}), 500
+
+    # Sade Sati dates around the transit moment (facts: Shani's sign changes).
+    try:
+        result["sade_sati"] = sadesati.sade_sati(
+            result["reference"]["moon_rasi"], transit.jd_ut, tz_name,
+            birth_jd=natal.jd_ut)
+    except Exception as e:  # noqa: BLE001 — the dates are extra; never fail the transit
+        result["sade_sati"] = {"error": f"Sade Sati dates failed: {e}"}
 
     return jsonify(result)
 

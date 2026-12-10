@@ -1,6 +1,6 @@
 // The popular doshas: the words and the checks in src/doshas.js.
 // Run: node web/test_doshas.mjs [port]   (with the local API up it also checks the reference chart)
-import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks } from './src/doshas.js'
+import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dayName } from './src/doshas.js'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -74,6 +74,23 @@ console.log('\nThe checks:')
   ok('Sade Sati: Shani 12th from Chandra', one(mk(0, BASE), 'sadesati', { grahas: [{ key: 'saturn', house_from_moon: 12 }], transit_utc: '2026-12-09 10:00 UTC' }).status === 'met')
   ok('Sade Sati: Shani 3rd from Chandra is not', one(mk(0, BASE), 'sadesati', { grahas: [{ key: 'saturn', house_from_moon: 3 }], transit_utc: '2026-12-09' }).status === 'not')
   ok('Sade Sati: no birth details, not checked', one(mk(0, BASE), 'sadesati').status === 'unchecked')
+  // Sade Sati dates, from the shape api/sadesati.py returns.
+  const SS = {
+    previous: { start: '1990-12-15', end: '1998-04-17', phases: [], breaks: [] },
+    current: { start: '2020-01-24', end: '2028-02-23', phases: [{ phase: 'first', from: '2020-01-24' }, { phase: 'middle', from: '2022-04-29' }, { phase: 'last', from: '2025-03-29' }], breaks: [{ from: '2027-06-03', to: '2027-10-20' }] },
+    next: { start: '2049-03-06', end: '2057-04-07', phases: [{ phase: 'first', from: '2049-03-06' }], breaks: [] },
+  }
+  const sd = sadeSatiDates(SS)
+  ok('Sade Sati dates: start and end of the running one', /began on 24 January 2020/.test(sd.en.join(' ')) && /ends on 23 February 2028/.test(sd.en.join(' ')), sd.en.join(' '))
+  ok('Sade Sati dates: the last and the next', /ran from 15 December 1990 to 17 April 1998/.test(sd.en.join(' ')) && /runs from 6 March 2049 to 7 April 2057/.test(sd.en.join(' ')))
+  ok('Sade Sati dates: phases and the retrograde break, with our choice labelled', /middle phase from 29 April 2022/.test(sd.en.join(' ')) && /3 June 2027 to 20 October 2027/.test(sd.en.join(' ')) && /books we hold do not say/.test(sd.en.join(' ')))
+  ok('Sade Sati dates: Hindi months', /24 जनवरी 2020/.test(sd.hi.join(' ')) && !/[A-Za-z]/.test(sd.hi.join(' ').replace(/स्विस एफ़ेमेरिस/, '')))
+  ok('Sade Sati dates: style', !styleBreak([sd.en, sd.hi]), styleBreak([sd.en, sd.hi]))
+  const nx = sadeSatiDates({ current: null, previous: null, next: SS.next })
+  ok('Sade Sati dates: not running shows the next one\'s phases', /Phases of the next one/.test(nx.en.join(' ')) && !/began on/.test(nx.en.join(' ')))
+  ok('Sade Sati dates: no payload or an error, no dates', sadeSatiDates(null) === null && sadeSatiDates({ error: 'x' }) === null)
+  ok('Sade Sati dates ride on the card', !!one(mk(0, BASE), 'sadesati', { grahas: [{ key: 'saturn', house_from_moon: 1 }], transit_utc: '2026-12-09', sade_sati: SS }).dates)
+  ok('dayName', dayName('2025-03-29', 'en') === '29 March 2025' && dayName('bad', 'en') === null)
   ok('Nadi: needs two charts', one(mk(0, BASE), 'nadi').status === 'unchecked')
 }
 
@@ -87,6 +104,10 @@ try {
   for (const d of all) console.log(`  ${d.status.padEnd(9)} ${d.name.en}: ${d.lines ? d.lines.en.join(' ') : ''}`)
   ok('the reference chart: style', !styleBreak(all.map((d) => [d.lines?.en, d.lines?.hi])), styleBreak(all.map((d) => [d.lines?.en, d.lines?.hi])))
   ok('the reference chart: Mangal in the 9th, no Mangal dosh', all.find((d) => d.id === 'mangal').status === 'not')
+  const ssd = all.find((d) => d.id === 'sadesati')
+  ok('the reference chart: Sade Sati 24 January 2020 to 23 February 2028', /began on 24 January 2020/.test(ssd.dates?.en.join(' ')) && /ends on 23 February 2028/.test(ssd.dates?.en.join(' ')), ssd.dates?.en.join(' '))
+  ok('the reference chart: dates style', !styleBreak([ssd.dates?.en, ssd.dates?.hi]), styleBreak([ssd.dates?.en, ssd.dates?.hi]))
+  console.log('  ' + ssd.dates?.en.join(' ') + '\n  ' + ssd.dates?.hi.join(' '))
   ok('the reference chart: no Kaal Sarp', all.find((d) => d.id === 'kaalsarp').status === 'not')
 } catch (e) { console.log(`\n(local API not reachable on :${port}, reference chart skipped: ${e.message})`) }
 

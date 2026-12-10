@@ -263,6 +263,7 @@ function Doshas({ chart, transit, l, W }) {
             <p className="ds-status">{STATUS[d.status][l]}</p>
             <p><span className="rs-label">{W('Rule', 'नियम')}</span>{d.rule[l]}</p>
             {d.lines && <p className="lk-chart">{d.lines[l].join(' ')}</p>}
+            {d.dates && <p className="lk-chart"><span className="rs-label">{W('Dates', 'तिथियाँ')}</span>{d.dates[l].join(' ')}</p>}
             {d.status === 'unchecked' && d.unchecked && <p className="lk-chart">{d.unchecked[l]}</p>}
             <p className="rs-why">{d.note[l]}{d.extraNote ? ' ' + d.extraNote[l] : ''}</p>
             {d.sensitive && (

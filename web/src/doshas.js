@@ -227,6 +227,26 @@ export const DOSHAS = [
     },
     cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
   },
+  {
+    id: 'rahudasha', tier: 'classical', dasha: (c) => mahaDasha(c, 'rahu'),
+    name: { en: 'Rahu Maha-Dasha', hi: 'राहु की महादशा' },
+    rule: { en: 'Rahu’s main period in the Vimsottari Dasha. It lasts 18 years.', hi: 'विंशोत्तरी दशा में राहु की महादशा। यह 18 वर्ष चलती है।' },
+    note: {
+      en: 'It is a period of the Dasha, not a dosh. It is listed here because people often ask about it with Kaal Sarp. How it goes depends on Rahu’s place in your chart. The Dasha reading shows that.',
+      hi: 'यह दशा का एक समय है, दोष नहीं। यह यहाँ इसलिए है क्योंकि लोग अक्सर काल सर्प के साथ इसके बारे में पूछते हैं। इसका फल आपकी कुंडली में राहु की स्थिति पर निर्भर है। दशा का विवरण यह दिखाता है।',
+    },
+    cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
+  },
+  {
+    id: 'ketudasha', tier: 'classical', dasha: (c) => mahaDasha(c, 'ketu'),
+    name: { en: 'Ketu Maha-Dasha', hi: 'केतु की महादशा' },
+    rule: { en: 'Ketu’s main period in the Vimsottari Dasha. It lasts 7 years.', hi: 'विंशोत्तरी दशा में केतु की महादशा। यह 7 वर्ष चलती है।' },
+    note: {
+      en: 'It is a period of the Dasha, not a dosh. It is listed here because people often ask about it with Kaal Sarp. How it goes depends on Ketu’s place in your chart. The Dasha reading shows that.',
+      hi: 'यह दशा का एक समय है, दोष नहीं। यह यहाँ इसलिए है क्योंकि लोग अक्सर काल सर्प के साथ इसके बारे में पूछते हैं। इसका फल आपकी कुंडली में केतु की स्थिति पर निर्भर है। दशा का विवरण यह दिखाता है।',
+    },
+    cite: 'BPHS, tr. R. Santhanam, Vol II ch.46 vv.12-16',
+  },
   sameSignDosh('guruchandal', 'jupiter', ['rahu', 'ketu'],
     { en: 'Guru-Chandal', hi: 'गुरु-चांडाल' },
     { en: 'Guru in the same Raashi as Rahu. Some astrologers add Ketu.', hi: 'गुरु और राहु एक ही राशि में। कुछ ज्योतिषी केतु भी जोड़ते हैं।' },
@@ -474,9 +494,15 @@ function vimTree(chart) {
 
 /** Shani's Maha-Dasha dates from the chart's Vimsottari tree, with the running sub-period. */
 export function shaniDasha(chart, now = Date.now()) {
+  return mahaDasha(chart, 'saturn', now)
+}
+
+/** One planet's Maha-Dasha dates from the chart's Vimsottari tree, with the running sub-period. */
+export function mahaDasha(chart, lord, now = Date.now()) {
   const mahas = vimTree(chart)?.mahadashas || []
   if (!mahas.length) return null
-  const sat = mahas.filter((m) => m.lord === 'saturn')
+  const sat = mahas.filter((m) => m.lord === lord)
+  const P = { en: nm(lord, 'en'), hi: nm(lord, 'hi') }
   const lines = { en: [], hi: [] }
   const t = (iso) => Date.parse(String(iso).slice(0, 10))
   let on = false
@@ -486,23 +512,23 @@ export function shaniDasha(chart, now = Date.now()) {
     const running = m.is_current ?? (t(m.start) <= now && now < t(m.end))
     if (running) {
       on = true
-      lines.en.push(`Shani’s Maha-Dasha runs from ${a.en} to ${b.en}. It is running now.`)
-      lines.hi.push(`शनि की महादशा ${a.hi} से ${b.hi} तक है। यह अभी चल रही है।`)
+      lines.en.push(`${P.en}’s Maha-Dasha runs from ${a.en} to ${b.en}. It is running now.`)
+      lines.hi.push(`${P.hi} की महादशा ${a.hi} से ${b.hi} तक है। यह अभी चल रही है।`)
       const sub = (m.sub || []).find((x) => x.is_current)
       if (sub) {
         lines.en.push(`Its current sub-period is ${nm(sub.lord, 'en')}’s, until ${dayName(String(sub.end).slice(0, 10), 'en')}.`)
         lines.hi.push(`इसमें अभी ${nm(sub.lord, 'hi')} की अंतर्दशा है, ${dayName(String(sub.end).slice(0, 10), 'hi')} तक।`)
       }
     } else if (t(m.end) <= now) {
-      lines.en.push(`Shani’s Maha-Dasha ran from ${a.en} to ${b.en}.`)
-      lines.hi.push(`शनि की महादशा ${a.hi} से ${b.hi} तक रही।`)
+      lines.en.push(`${P.en}’s Maha-Dasha ran from ${a.en} to ${b.en}.`)
+      lines.hi.push(`${P.hi} की महादशा ${a.hi} से ${b.hi} तक रही।`)
     } else {
-      lines.en.push(`Shani’s Maha-Dasha begins on ${a.en} and runs to ${b.en}.`)
-      lines.hi.push(`शनि की महादशा ${a.hi} को शुरू होगी और ${b.hi} तक चलेगी।`)
+      lines.en.push(`${P.en}’s Maha-Dasha begins on ${a.en} and runs to ${b.en}.`)
+      lines.hi.push(`${P.hi} की महादशा ${a.hi} को शुरू होगी और ${b.hi} तक चलेगी।`)
     }
   }
   if (!sat.length) return null
-  return { status: on ? 'met' : 'not', keys: ['saturn'], lines }
+  return { status: on ? 'met' : 'not', keys: [lord], lines }
 }
 
 /** Every dosh with its result on this chart. `transit` is the /api/gochara payload, or null. */

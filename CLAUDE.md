@@ -80,7 +80,7 @@ texts, Ravan Samhita labelled as a modern compilation.
   poison lines dropped; hardships are cautions (`care`); a Yog the book leaves unclear, or that needs Mandi, sex
   or the lunar fortnight, is listed as not checked with the reason. Notes: `docs/ravansamhita-yog-notes.md`.
   `node web/test_ravansamhita.mjs [port]`. ⚠ The site's global `td { white-space: nowrap }`: `.lk-table` overrides it.
-- **Popular doshas** (`doshas.js`, owner 2026-12-09): Mangal, Kaal Sarp, Sade Sati, Dhaiya (Kantaka + Ashtama Shani, Sutton p.163), Shani Maha-Dasha (dates from `chart.dasha`; periods are labelled Running now / Not running now and counted apart from chart patterns), Guru-Chandal, Grahan, Pitru,
+- **Popular doshas** (`doshas.js`, owner 2026-12-09): Mangal, Kaal Sarp, Sade Sati, Dhaiya (Kantaka + Ashtama Shani, Sutton p.163), Shani, Rahu and Ketu Maha-Dashas (dates from `chart.dasha`; periods are labelled Running now / Not running now and counted apart from chart patterns), Guru-Chandal, Grahan, Pitru,
   Shrapit, Angarak, Vish, Kemadrum, Nadi, + Hora Sara's Chandala. Each card names its tier: classical / modern
   author / "No source in our books" (owner: a dosh with no source is still checked, labelled). Mangal dosh's
   result (spouse's loss) only behind a click. Sade Sati uses the `/api/gochara` payload App already fetches; its dates (start, end, phases, retrograde breaks; the last, running and next one) come from `api/sadesati.py` as `sade_sati` in that payload (Dhaiya's as `dhaiya`).

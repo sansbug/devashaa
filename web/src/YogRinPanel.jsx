@@ -238,7 +238,7 @@ const STATUS = {
   cancelled: { en: 'Pattern present, cancelled by its own rule', hi: 'योग है, पर अपने ही नियम से भंग' },
   unchecked: { en: 'Not checked', hi: 'जाँचा नहीं गया' },
 }
-// Sade Sati, Dhaiya and the Shani Maha-Dasha are periods of time, not patterns of the birth chart.
+// Sade Sati, Dhaiya and the Shani, Rahu and Ketu Maha-Dashas are periods of time, not patterns of the birth chart.
 const PERIOD = {
   met: { en: 'Running now', hi: 'अभी चल रही है' },
   not: { en: 'Not running now', hi: 'अभी नहीं चल रही' },
@@ -258,7 +258,7 @@ function Doshas({ chart, transit, l, W }) {
         <div className={'lk-stat' + (n('met') ? ' warm' : '')}><b>{n('met')}</b><span>{W('patterns in your chart', 'आपकी कुंडली में योग')}</span></div>
         <div className="lk-stat"><b>{n('cancelled')}</b><span>{W('present but cancelled by their own rule', 'हैं, पर अपने नियम से भंग')}</span></div>
         <div className="lk-stat"><b>{n('not')}</b><span>{W('not in your chart', 'आपकी कुंडली में नहीं')}</span></div>
-        <div className="lk-stat"><b>{running}</b><span>{W('Shani periods running now', 'अभी चल रहे शनि के समय')}</span></div>
+        <div className="lk-stat"><b>{running}</b><span>{W('Shani, Rahu and Ketu periods running now', 'अभी चल रहे शनि, राहु और केतु के समय')}</span></div>
         <div className="lk-stat"><b>{all.filter((d) => d.tier === 'popular').length}</b><span>{W('with no source in our books', 'हमारे ग्रंथों में स्रोत नहीं')}</span></div>
       </div>
       <div className="rs-cards">

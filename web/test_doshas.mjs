@@ -1,6 +1,6 @@
 // The popular doshas: the words and the checks in src/doshas.js.
 // Run: node web/test_doshas.mjs [port]   (with the local API up it also checks the reference chart)
-import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dhaiyaDates, dayName, shaniDasha } from './src/doshas.js'
+import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dhaiyaDates, dayName, shaniDasha, mahaDasha } from './src/doshas.js'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -114,6 +114,17 @@ console.log('\nThe checks:')
   ok('Shani Maha-Dasha: in the past', pr.status === 'not' && /ran from 9 February 2024 to 9 February 2043/.test(pr.lines.en.join(' ')))
   ok('Shani Maha-Dasha: a shared chart without birth details is not checked', one(mk(0, BASE), 'shanidasha').status === 'unchecked')
   ok('Shani Maha-Dasha: style', !styleBreak([sr.lines.en, sr.lines.hi, fr.lines.en, fr.lines.hi, pr.lines.en, pr.lines.hi]), styleBreak([sr.lines.en, sr.lines.hi]))
+  // Rahu and Ketu Maha-Dashas, the same way.
+  const RAH = { lord: 'rahu', start: '2043-02-09 08:54', end: '2061-02-09 08:54', is_current: false, sub: [] }
+  const KET = { lord: 'ketu', start: '2010-01-01 00:00', end: '2017-01-01 00:00', is_current: false, sub: [] }
+  const rr = one(withDasha([KET, SAT, RAH]), 'rahudasha')
+  ok('Rahu Maha-Dasha: in the future', rr.status === 'not' && /Rahu’s Maha-Dasha begins on 9 February 2043 and runs to 9 February 2061/.test(rr.lines.en.join(' ')) && /राहु की महादशा/.test(rr.lines.hi.join(' ')), rr.lines.en.join(' '))
+  const kr = one(withDasha([KET, SAT, RAH]), 'ketudasha')
+  ok('Ketu Maha-Dasha: in the past', kr.status === 'not' && /Ketu’s Maha-Dasha ran from 1 January 2010 to 1 January 2017/.test(kr.lines.en.join(' ')), kr.lines.en.join(' '))
+  const kn = mahaDasha(withDasha([{ ...KET, is_current: true, sub: [{ lord: 'ketu', end: '2010-05-30 00:00', is_current: true }] }]), 'ketu')
+  ok('Ketu Maha-Dasha: running, with its sub-period', kn.status === 'met' && /Ketu’s Maha-Dasha runs from/.test(kn.lines.en.join(' ')) && /sub-period is Ketu’s/.test(kn.lines.en.join(' ')))
+  ok('Rahu and Ketu Maha-Dasha: style', !styleBreak([rr.lines.en, rr.lines.hi, kr.lines.en, kr.lines.hi, kn.lines.en, kn.lines.hi]), styleBreak([rr.lines.en, kr.lines.en, kn.lines.en]))
+  ok('Rahu and Ketu Maha-Dasha: no birth details, not checked', one(mk(0, BASE), 'rahudasha').status === 'unchecked' && one(mk(0, BASE), 'ketudasha').status === 'unchecked')
   ok('Nadi: needs two charts', one(mk(0, BASE), 'nadi').status === 'unchecked')
 }
 
@@ -138,6 +149,11 @@ try {
   const shd = all.find((d) => d.id === 'shanidasha')
   ok('the reference chart: Shani Maha-Dasha 9 February 2024 to 9 February 2043, running', shd.status === 'met' && /9 February 2024 to 9 February 2043/.test(shd.lines.en.join(' ')), shd.lines?.en.join(' '))
   console.log('  ' + shd.lines.en.join(' ') + '\n  ' + shd.lines.hi.join(' '))
+  for (const id of ['rahudasha', 'ketudasha']) {
+    const x = all.find((d) => d.id === id)
+    ok(`the reference chart: ${x.name.en} dated, not running`, x.status === 'not' && x.lines?.en.length > 0, x.lines?.en.join(' '))
+    console.log('  ' + x.lines.en.join(' ') + '\n  ' + x.lines.hi.join(' '))
+  }
   ok('the reference chart: no Kaal Sarp', all.find((d) => d.id === 'kaalsarp').status === 'not')
 } catch (e) { console.log(`\n(local API not reachable on :${port}, reference chart skipped: ${e.message})`) }
 

@@ -3789,3 +3789,19 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .lk-not { margin: .4rem 0; padding: .5rem .7rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
 .lk-general { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .84rem; color: var(--dim); }
 .lk-yognote { margin: 1rem 0 -.3rem; }
+.lk-table td, .lk-table th { white-space: normal; }
+.lk-table td.lk-p { white-space: nowrap; }
+.rs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .6rem; margin: .6rem 0; }
+.rs-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: .6rem .75rem; background: var(--sunken); display: flex; flex-direction: column; gap: .3rem; }
+.rs-card.care { border-left-color: var(--err-line); background: var(--err-bg); }
+.rs-card header { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.rs-card header b { font-size: .95rem; }
+.rs-card header .lk-pg { margin-left: auto; }
+.rs-card p { margin: 0; font-size: .86rem; line-height: 1.5; }
+.rs-card .rs-eff { color: var(--accent); }
+.rs-card.care .rs-eff { color: var(--err-ink); }
+.rs-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); margin-right: .3rem; }
+.rs-why { margin-top: .3rem; font-size: .8rem; }
+.rs-also { font-size: .7rem; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45rem; }
+.rs-more { margin: .6rem 0; }
+.rs-more summary { cursor: pointer; font-weight: 600; font-size: .88rem; padding: .3rem 0; }

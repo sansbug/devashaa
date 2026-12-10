@@ -296,8 +296,8 @@ export const RED_FLAGS = [
 ]
 
 export const YOG_NOTE = {
-  en: 'The Yogs below come from the classical texts, each with its verse. Ravan Samhita’s Yogs are not mapped yet.',
-  hi: 'नीचे के योग शास्त्रीय ग्रंथों से हैं, हर योग अपने श्लोक के साथ। रावण संहिता के योग अभी नहीं जोड़े गए।',
+  en: 'The Yogs below come from the classical texts, each with its verse. Ravan Samhita’s Yogs follow on their own, as a modern compilation.',
+  hi: 'नीचे के योग शास्त्रीय ग्रंथों से हैं, हर योग अपने श्लोक के साथ। रावण संहिता के योग उसके बाद अलग से हैं, एक आधुनिक संकलन के रूप में।',
 }
 
 export const planetName = (k, l) => (NAME[k] ? NAME[k][l === 'hi' ? 'hi' : 'en'] : k)

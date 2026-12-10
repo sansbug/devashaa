@@ -74,7 +74,12 @@ print('ok')"
 
 Owner, 2026-12-08: "remedies is not i want to sell but i want to always cross check what others
 recommending so that we can remain authentic". Chosen: **public, check-only**; Lal Kitab + the classical
-texts, Ravan Samhita labelled as a modern compilation (its Yogs are not mapped yet).
+texts, Ravan Samhita labelled as a modern compilation.
+- **Ravan Samhita's Yogs** (`ravansamhita.js`, owner 2026-12-09): its chapter on the Yogs (PDF pp.864-891) as
+  chart checks, a section of its own after the classical Yogs. Paraphrase + PDF page only; lifespan, death and
+  poison lines dropped; hardships are cautions (`care`); a Yog the book leaves unclear, or that needs Mandi, sex
+  or the lunar fortnight, is listed as not checked with the reason. Notes: `docs/ravansamhita-yog-notes.md`.
+  `node web/test_ravansamhita.mjs [port]`. ⚠ The site's global `td { white-space: nowrap }`: `.lk-table` overrides it.
 - This is the ONE place the site names remedies, and only as **what Lal Kitab (1952) contains, with its
   page**, so a reader can check advice they were given. Never "do this", never a fee, nothing sold. The
   site-wide "No remedies" promise still stands: we prescribe none.

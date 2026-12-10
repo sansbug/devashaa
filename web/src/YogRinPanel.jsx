@@ -1,6 +1,7 @@
 /**
  * The Yog and Rin tab (owner, 2026-12-08). Three parts:
- *   1. Yogs: the classical Yogs the chart forms (YogaPanel, each with its verse).
+ *   1. Yogs: the classical Yogs the chart forms (YogaPanel, each with its verse), then Ravan Samhita's Yogs
+ *      checked on the chart (RavanYogs, words and checks in ravansamhita.js), labelled a modern compilation.
  *   2. Rin: what Lal Kitab (1952) says about pitri-rin, and the two conditions it states, checked on the chart.
  *   3. Check a remedy: the charities the book lists as harmful for a placement, the give/take rule, the book's
  *      remedy kinds for each planet with pages, and what the book does not contain.
@@ -13,6 +14,7 @@ import {
   LK_SOURCE, INTRO, RIN_FACTS, RIN_ABSENT, rinChecks, charityChecks, CHARITY_NOTE, CHARITY_PAGE,
   giveTake, GIVE_TAKE, PLANETS, NINE, GENERAL, RED_FLAGS, YOG_NOTE, planetName,
 } from './lalkitab.js'
+import { rsYogs, RS_SOURCE, RS_NOTE, RS_LEFT_OUT } from './ravansamhita.js'
 
 const Pg = ({ p, l }) => <span className="lk-pg">{l === 'hi' ? 'पृ.' : 'p.'}{p}</span>
 
@@ -57,6 +59,7 @@ export default function YogRinPanel({ chart, namer }) {
           <YogaPanel data={analysis.yogas} namer={namer} />
         </>
       )}
+      <RavanYogs chart={chart} l={l} W={W} />
 
       {/* 2. Rin */}
       <section className="table-panel lk-panel">
@@ -149,5 +152,79 @@ export default function YogRinPanel({ chart, namer }) {
       </section>
 
     </>
+  )
+}
+
+const yName = (y, l) => y.name[l] + (y.form ? ` (${y.form[l]})` : '')
+
+/** Ravan Samhita's Yogs on this chart: formed, partly checked, not formed, not checked. */
+function RavanYogs({ chart, l, W }) {
+  const all = rsYogs(chart)
+  const met = all.filter((y) => y.status === 'met')
+  const part = all.filter((y) => y.status === 'partial')
+  const not = all.filter((y) => y.status === 'not')
+  const unchecked = all.filter((y) => y.status === 'unchecked')
+  return (
+    <section className="table-panel lk-panel">
+      <h3>{W('Ravan Samhita’s Yogs, checked on your chart', 'रावण संहिता के योग, आपकी कुंडली पर जाँचे हुए')}</h3>
+      <div className="lk-intro">{RS_NOTE[l].map((s) => <p key={s}>{s}</p>)}</div>
+      <div className="lk-stats">
+        <div className="lk-stat"><b>{met.length}</b><span>{W('Yogs formed in your chart', 'आपकी कुंडली में बने योग')}</span></div>
+        <div className="lk-stat"><b>{part.length}</b><span>{W('partly met, the rest not checkable', 'आंशिक, बाकी जाँच योग्य नहीं')}</span></div>
+        <div className="lk-stat"><b>{met.length + part.length + not.length}</b><span>{W('conditions checked', 'शर्तें जाँची गईं')}</span></div>
+        <div className="lk-stat"><b>{unchecked.length}</b><span>{W('not checked here', 'यहाँ नहीं जाँचे गए')}</span></div>
+      </div>
+      {met.length > 0 && (
+        <div className="rs-cards">
+          {met.map((y) => (
+            <article key={y.id} className={'rs-card' + (y.care ? ' care' : '')}>
+              <header>
+                <b>{yName(y, l)}</b>
+                {y.inClassical && <span className="rs-also">{W('also in the classical list', 'शास्त्रीय सूची में भी')}</span>}
+                <Pg p={y.p} l={l} />
+              </header>
+              <p><span className="rs-label">{W('Condition', 'शर्त')}</span>{y.rule[l]}</p>
+              <p className="lk-chart">{y.chart[l]}{y.extra ? ' ' + y.extra[l] : ''}</p>
+              <p className="rs-eff"><span className="rs-label">{W('Result', 'फल')}</span>{y.effect[l]}</p>
+            </article>
+          ))}
+        </div>
+      )}
+      {part.length > 0 && (
+        <>
+          <h4 className="lk-h">{W('Partly met', 'आंशिक रूप से')}</h4>
+          <table className="lk-table">
+            <tbody>
+              {part.map((y) => (
+                <tr key={y.id}>
+                  <td><b>{yName(y, l)}</b></td>
+                  <td>{y.rule[l]} {y.partialNote[l]}<div className="lk-chart rs-why">{y.chart[l]}</div></td>
+                  <td className="lk-p"><Pg p={y.p} l={l} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+      <details className="rs-more">
+        <summary>{W(`Checked and not formed (${not.length})`, `जाँचे गए, पर नहीं बने (${not.length})`)}</summary>
+        <table className="lk-table">
+          <tbody>
+            {not.map((y) => <tr key={y.id}><td><b>{yName(y, l)}</b></td><td>{y.rule[l]}</td><td className="lk-p"><Pg p={y.p} l={l} /></td></tr>)}
+          </tbody>
+        </table>
+      </details>
+      <details className="rs-more">
+        <summary>{W(`Not checked here (${unchecked.length})`, `यहाँ नहीं जाँचे गए (${unchecked.length})`)}</summary>
+        <table className="lk-table">
+          <tbody>
+            {unchecked.map((y) => <tr key={y.id}><td><b>{yName(y, l)}</b></td><td>{y.rule[l]} {y.unchecked?.[l]}</td><td className="lk-p"><Pg p={y.p} l={l} /></td></tr>)}
+          </tbody>
+        </table>
+        <p className="rc-note">{W('Left out on purpose:', 'जान-बूझकर छोड़ा गया:')}</p>
+        <ul className="lk-general">{RS_LEFT_OUT[l].map((s) => <li key={s}>{s}</li>)}</ul>
+      </details>
+      <p className="src">{RS_SOURCE[l]}</p>
+    </section>
   )
 }

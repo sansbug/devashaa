@@ -1,6 +1,6 @@
 // The popular doshas: the words and the checks in src/doshas.js.
 // Run: node web/test_doshas.mjs [port]   (with the local API up it also checks the reference chart)
-import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dayName } from './src/doshas.js'
+import { DOSHAS, DOSH_NOTE, SEARCHED, TIER, doshChecks, sadeSatiDates, dhaiyaDates, dayName } from './src/doshas.js'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -91,6 +91,18 @@ console.log('\nThe checks:')
   ok('Sade Sati dates: no payload or an error, no dates', sadeSatiDates(null) === null && sadeSatiDates({ error: 'x' }) === null)
   ok('Sade Sati dates ride on the card', !!one(mk(0, BASE), 'sadesati', { grahas: [{ key: 'saturn', house_from_moon: 1 }], transit_utc: '2026-12-09', sade_sati: SS }).dates)
   ok('dayName', dayName('2025-03-29', 'en') === '29 March 2025' && dayName('bad', 'en') === null)
+  // Dhaiya: Shani 4th or 8th from Chandra.
+  const DHP = { fourth: { previous: { start: '2000-06-07', end: '2003-04-07', breaks: [] }, current: null, next: { start: '2029-08-08', end: '2032-05-31', breaks: [] } },
+    eighth: { previous: null, current: { start: '2009-09-10', end: '2012-08-04', breaks: [{ from: '2011-11-15', to: '2012-05-16' }] }, next: { start: '2038-10-22', end: '2041-09-26', breaks: [] } } }
+  ok('Dhaiya: Shani 4th from Chandra', one(mk(0, BASE), 'dhaiya', { grahas: [{ key: 'saturn', house_from_moon: 4 }], transit_utc: '2026-12-09' }).status === 'met')
+  ok('Dhaiya: Shani 8th from Chandra', /Ashtama/.test(one(mk(0, BASE), 'dhaiya', { grahas: [{ key: 'saturn', house_from_moon: 8 }], transit_utc: '2026-12-09' }).lines.en.join(' ')))
+  ok('Dhaiya: Shani 12th is Sade Sati, not Dhaiya', one(mk(0, BASE), 'dhaiya', { grahas: [{ key: 'saturn', house_from_moon: 12 }], transit_utc: '2026-12-09' }).status === 'not')
+  ok('Dhaiya: no birth details, not checked', one(mk(0, BASE), 'dhaiya').status === 'unchecked')
+  const dd = dhaiyaDates(DHP)
+  ok('Dhaiya dates: last, running and next, for the 4th and the 8th', /4th from Chandra: the last ran from 7 June 2000 to 7 April 2003/.test(dd.en.join(' ')) && /runs from 8 August 2029 to 31 May 2032/.test(dd.en.join(' ')) && /8th from Chandra: this one began on 10 September 2009 and ends on 4 August 2012/.test(dd.en.join(' ')), dd.en.join(' '))
+  ok('Dhaiya dates: the retrograde break and our choice', /15 November 2011 to 16 May 2012/.test(dd.en.join(' ')) && /our choice/.test(dd.en.join(' ')))
+  ok('Dhaiya dates: style', !styleBreak([dd.en, dd.hi]), styleBreak([dd.en, dd.hi]))
+  ok('Dhaiya dates: no payload, no dates', dhaiyaDates(null) === null && dhaiyaDates({ error: 'x' }) === null)
   ok('Nadi: needs two charts', one(mk(0, BASE), 'nadi').status === 'unchecked')
 }
 
@@ -108,6 +120,10 @@ try {
   ok('the reference chart: Sade Sati 24 January 2020 to 23 February 2028', /began on 24 January 2020/.test(ssd.dates?.en.join(' ')) && /ends on 23 February 2028/.test(ssd.dates?.en.join(' ')), ssd.dates?.en.join(' '))
   ok('the reference chart: dates style', !styleBreak([ssd.dates?.en, ssd.dates?.hi]), styleBreak([ssd.dates?.en, ssd.dates?.hi]))
   console.log('  ' + ssd.dates?.en.join(' ') + '\n  ' + ssd.dates?.hi.join(' '))
+  const dhd = all.find((d) => d.id === 'dhaiya')
+  ok('the reference chart: Dhaiya not running, dates of the 4th and 8th', dhd.status === 'not' && /2 0?00|2000/.test(dhd.dates?.en.join(' ')) && /2038/.test(dhd.dates?.en.join(' ')), dhd.dates?.en.join(' '))
+  ok('the reference chart: Dhaiya dates style', !styleBreak([dhd.dates?.en, dhd.dates?.hi]), styleBreak([dhd.dates?.en, dhd.dates?.hi]))
+  console.log('  ' + dhd.dates?.en.join(' ') + '\n  ' + dhd.dates?.hi.join(' '))
   ok('the reference chart: no Kaal Sarp', all.find((d) => d.id === 'kaalsarp').status === 'not')
 } catch (e) { console.log(`\n(local API not reachable on :${port}, reference chart skipped: ${e.message})`) }
 

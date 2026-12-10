@@ -1,4 +1,7 @@
-"""Sade Sati dates: when Shani enters and leaves the three signs around the natal Moon.
+"""Sade Sati and Dhaiya dates: when Shani enters and leaves the signs counted from the natal Moon.
+
+Dhaiya (Kantaka Shani, the 4th; Ashtama Shani, the 8th): Komilla Sutton, PDF p.163. See ``dhaiya``.
+
 
 Sade Sati is Shani's transit through the 12th, 1st and 2nd sign counted from the
 natal Moon's sign (Komilla Sutton, *The Essentials of Vedic Astrology*, PDF pp.162-163,
@@ -92,21 +95,16 @@ def _phase(moon_rasi: int, sign: int) -> str | None:
     return {11: "first", 0: "middle", 1: "last"}.get(off)
 
 
-def sade_sati(moon_rasi: int, ref_jd: float, tz: str, birth_jd: float | None = None,
-              back_years: float = 40.0, ahead_years: float = 40.0) -> dict:
-    """The last, the running and the next Sade Sati around ``ref_jd``.
+def _windows(moon_rasi: int, offsets: tuple, ref_jd: float, tz: str, birth_jd: float | None,
+             jd0: float, changes: list, phase_fn=None) -> dict:
+    """The last, running and next window with Shani in the signs ``offsets`` from the Moon."""
+    zone = {(moon_rasi + o) % 12 for o in offsets}
 
-    With ``birth_jd``, a last Sade Sati that ended before the birth is not returned.
-    """
-    _configure_thread()
-    jd0, jd1 = ref_jd - back_years * YEAR, ref_jd + ahead_years * YEAR
-    zone = {(moon_rasi + o) % 12 for o in ZONE}
-
-    # Spells of time inside the three signs.
+    # Spells of time inside the zone.
     spells: list[list] = []          # [start_jd|None, end_jd|None, [(jd, sign), ...]]
     s0 = _sign(jd0)
     cur = [None, None, [(jd0, s0)]] if s0 in zone else None
-    for t, a, b in sign_changes(jd0, jd1):
+    for t, a, b in changes:
         if a not in zone and b in zone:
             cur = [t, None, [(t, b)]]
         elif a in zone and b in zone and cur is not None:
@@ -133,41 +131,86 @@ def sade_sati(moon_rasi: int, ref_jd: float, tz: str, birth_jd: float | None = N
 
     out = []
     for w in windows:
-        phases = {}
-        for jd, s in w["_moves"]:
-            p = _phase(moon_rasi, s)
-            if p and p not in phases:
-                phases[p] = jd
         # A window cut by the scan's edge has no true start or end: leave them out.
         start = w["_start"]
         end = w["_end"]
         status = ("running" if (start is None or start <= ref_jd) and (end is None or ref_jd < end)
                   else "past" if end is not None and end <= ref_jd else "future")
-        out.append({
+        item = {
             "_end": end,
             "start": _date(start, tz) if start is not None else None,
             "end": _date(end, tz) if end is not None else None,
             "status": status,
-            "phases": [{"phase": p, "from": _date(jd, tz) if jd != jd0 else None}
-                       for p, jd in sorted(phases.items(), key=lambda kv: kv[1])],
             "breaks": [{"from": _date(a, tz), "to": _date(b, tz)} for a, b in w["_breaks"]],
-        })
+        }
+        if phase_fn:
+            phases = {}
+            for jd, sg in w["_moves"]:
+                ph = phase_fn(sg)
+                if ph and ph not in phases:
+                    phases[ph] = jd
+            item["phases"] = [{"phase": ph, "from": _date(jd, tz) if jd != jd0 else None}
+                              for ph, jd in sorted(phases.items(), key=lambda kv: kv[1])]
+        out.append(item)
 
     past = [w for w in out if w["status"] == "past"
             and (birth_jd is None or w["_end"] > birth_jd)]
     for w in out:
         w.pop("_end")
-    running = next((w for w in out if w["status"] == "running"), None)
-    future = [w for w in out if w["status"] == "future"]
+    return {
+        "previous": past[-1] if past else None,
+        "current": next((w for w in out if w["status"] == "running"), None),
+        "next": next((w for w in out if w["status"] == "future"), None),
+    }
+
+
+def _scan(ref_jd: float, back_years: float, ahead_years: float):
+    _configure_thread()
+    jd0, jd1 = ref_jd - back_years * YEAR, ref_jd + ahead_years * YEAR
+    return jd0, sign_changes(jd0, jd1)
+
+
+def sade_sati(moon_rasi: int, ref_jd: float, tz: str, birth_jd: float | None = None,
+              back_years: float = 40.0, ahead_years: float = 40.0, scan=None) -> dict:
+    """The last, the running and the next Sade Sati around ``ref_jd``.
+
+    With ``birth_jd``, a last Sade Sati that ended before the birth is not returned.
+    """
+    jd0, changes = scan or _scan(ref_jd, back_years, ahead_years)
+    w = _windows(moon_rasi, ZONE, ref_jd, tz, birth_jd, jd0, changes,
+                 phase_fn=lambda sg: _phase(moon_rasi, sg))
     return {
         "moon_rasi": moon_rasi,
         "reference_date": _date(ref_jd, tz),
         "timezone": tz,
-        "previous": past[-1] if past else None,
-        "current": running,
-        "next": future[0] if future else None,
+        **w,
         "merge_gap_days": MERGE_GAP_DAYS,
         "note": ("Dates are Shani's sign changes by Swiss Ephemeris (Lahiri), as local "
                  "dates in the birth time zone. A short step back out while retrograde is "
                  "kept inside the same Sade Sati and listed as a break."),
     }
+
+
+def dhaiya(moon_rasi: int, ref_jd: float, tz: str, birth_jd: float | None = None,
+           back_years: float = 40.0, ahead_years: float = 40.0, scan=None) -> dict:
+    """Dhaiya: Shani in the 4th (Kantaka Shani) or the 8th (Ashtama Shani) sign from the Moon.
+
+    Komilla Sutton names both, about two and a half years each (PDF p.163). The word
+    "Dhaiya" is the popular Hindi name; no book we hold uses it.
+    """
+    jd0, changes = scan or _scan(ref_jd, back_years, ahead_years)
+    return {
+        "moon_rasi": moon_rasi,
+        "reference_date": _date(ref_jd, tz),
+        "timezone": tz,
+        "fourth": _windows(moon_rasi, (3,), ref_jd, tz, birth_jd, jd0, changes),
+        "eighth": _windows(moon_rasi, (7,), ref_jd, tz, birth_jd, jd0, changes),
+        "merge_gap_days": MERGE_GAP_DAYS,
+    }
+
+
+def shani_periods(moon_rasi: int, ref_jd: float, tz: str, birth_jd: float | None = None) -> dict:
+    """Sade Sati and Dhaiya from one scan of Shani's sign changes."""
+    scan = _scan(ref_jd, 40.0, 40.0)
+    return {"sade_sati": sade_sati(moon_rasi, ref_jd, tz, birth_jd, scan=scan),
+            "dhaiya": dhaiya(moon_rasi, ref_jd, tz, birth_jd, scan=scan)}

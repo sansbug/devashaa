@@ -190,7 +190,7 @@ export const DOSHAS = [
     test: kaalSarp,
   },
   {
-    id: 'sadesati', tier: 'modern', transit: true,
+    id: 'sadesati', tier: 'modern', transit: (t) => sadeSati(t),
     name: { en: 'Sade Sati', hi: 'साढ़ेसाती' },
     rule: { en: 'Shani, as it moves now, is in the 12th, 1st or 2nd Raashi from your birth Chandra.', hi: 'शनि अभी गोचर में आपके जन्म के चंद्र से बारहवीं, पहली या दूसरी राशि में हो।' },
     note: {
@@ -202,6 +202,20 @@ export const DOSHAS = [
       hi: 'कोमिला सटन इसे बदलाव का समय मानती हैं जिसमें धैर्य चाहिए। वे लिखती हैं कि इससे डरना नहीं चाहिए।',
     },
     cite: 'Komilla Sutton, The Essentials of Vedic Astrology, PDF pp.162-163 and 218',
+  },
+  {
+    id: 'dhaiya', tier: 'modern', transit: (t) => dhaiyaCheck(t),
+    name: { en: 'Dhaiya (Kantaka and Ashtama Shani)', hi: 'ढैया (कंटक और अष्टम शनि)' },
+    rule: { en: 'Shani, as it moves now, is in the 4th or 8th Raashi from your birth Chandra.', hi: 'शनि अभी गोचर में आपके जन्म के चंद्र से चौथी या आठवीं राशि में हो।' },
+    note: {
+      en: 'Komilla Sutton names both: Kantaka Shani in the 4th and Ashtama Shani in the 8th. Each lasts about two and a half years. Dhaiya is the popular Hindi name. No book we hold uses that word.',
+      hi: 'कोमिला सटन दोनों का नाम लेती हैं: चौथी राशि में कंटक शनि और आठवीं में अष्टम शनि। हर एक लगभग ढाई वर्ष चलता है। ढैया इसका प्रचलित हिंदी नाम है। हमारे पास की किसी पुस्तक में यह शब्द नहीं है।',
+    },
+    extraNote: {
+      en: 'She ties each to the matters of its house. Read it as a caution, not a verdict. BPHS does not name it.',
+      hi: 'वे हर एक को उसके भाव के विषयों से जोड़ती हैं। इसे सावधानी के रूप में पढ़ें, निर्णय के रूप में नहीं। बृहत् पाराशर होरा शास्त्र में इसका नाम नहीं है।',
+    },
+    cite: 'Komilla Sutton, The Essentials of Vedic Astrology, PDF p.163',
   },
   sameSignDosh('guruchandal', 'jupiter', ['rahu', 'ketu'],
     { en: 'Guru-Chandal', hi: 'गुरु-चांडाल' },
@@ -380,6 +394,66 @@ export function sadeSatiDates(ss) {
   return { en, hi }
 }
 
+const DH = {
+  fourth: { n: 4, en: 'Kantaka Shani, 4th from Chandra', hi: 'कंटक शनि, चंद्र से चौथी राशि' },
+  eighth: { n: 8, en: 'Ashtama Shani, 8th from Chandra', hi: 'अष्टम शनि, चंद्र से आठवीं राशि' },
+}
+
+/** Dhaiya from the transit payload: Shani 4th or 8th from the birth Chandra, with dates. */
+function dhaiyaCheck(transit) {
+  const s = transit?.grahas?.find((x) => x.key === 'saturn')
+  if (!s || !s.house_from_moon) return null
+  const n = s.house_from_moon
+  const on = n === 4 || n === 8
+  const day = String(transit.transit_utc || '').slice(0, 10)
+  const lines = { en: [], hi: [] }
+  lines.en.push(`On ${dayName(day, 'en') || day}, Shani is ${EN_ORD(n)} from your birth Chandra.`)
+  lines.hi.push(`${dayName(day, 'hi') || day} को शनि आपके जन्म के चंद्र से ${HI_ORD[n]} स्थान पर है।`)
+  if (on) {
+    const k = n === 4 ? 'fourth' : 'eighth'
+    lines.en.push(`Dhaiya is running: ${DH[k].en}.`)
+    lines.hi.push(`ढैया चल रही है: ${DH[k].hi}।`)
+  }
+  return { status: on ? 'met' : 'not', keys: [], lines, dates: dhaiyaDates(transit.dhaiya) }
+}
+
+/** Dates of the 4th and the 8th: the running one, the last and the next. EN + HI lines, or null. */
+export function dhaiyaDates(dh) {
+  if (!dh || dh.error) return null
+  const en = []
+  const hi = []
+  const d = (iso, l) => dayName(iso, l)
+  for (const k of ['fourth', 'eighth']) {
+    const w = dh[k]
+    if (!w) continue
+    const cur = w.current
+    if (cur && cur.start && cur.end) {
+      en.push(`${DH[k].en}: this one began on ${d(cur.start, 'en')} and ends on ${d(cur.end, 'en')}.`)
+      hi.push(`${DH[k].hi}: यह ${d(cur.start, 'hi')} को शुरू हुई और ${d(cur.end, 'hi')} को समाप्त होगी।`)
+      for (const b of cur.breaks || []) {
+        en.push(`Shani moves back out of that sign from ${d(b.from, 'en')} to ${d(b.to, 'en')}, while retrograde.`)
+        hi.push(`वक्री होकर शनि ${d(b.from, 'hi')} से ${d(b.to, 'hi')} तक उस राशि से बाहर रहता है।`)
+      }
+    }
+    const p = w.previous && w.previous.start && w.previous.end ? w.previous : null
+    const nx = w.next && w.next.start && w.next.end ? w.next : null
+    if (p) {
+      en.push(`${DH[k].en}: the last ran from ${d(p.start, 'en')} to ${d(p.end, 'en')}.`)
+      hi.push(`${DH[k].hi}: पिछली ${d(p.start, 'hi')} से ${d(p.end, 'hi')} तक रही।`)
+    }
+    if (nx) {
+      en.push(`The next one runs from ${d(nx.start, 'en')} to ${d(nx.end, 'en')}.`)
+      hi.push(`अगली ${d(nx.start, 'hi')} से ${d(nx.end, 'hi')} तक रहेगी।`)
+    }
+  }
+  if (!en.length) return null
+  en.push('A few months when Shani turns back out of the sign are counted inside the period. That is our choice. The books we hold do not say.')
+  hi.push('शनि के वक्री होकर कुछ महीने उस राशि से बाहर रहने का समय उसी अवधि में गिना गया है। यह हमारा निर्णय है। हमारे पास की पुस्तकें इस पर कुछ नहीं कहतीं।')
+  en.push('Dates are when Shani changes sign, by Swiss Ephemeris, in your birth time zone.')
+  hi.push('तिथियाँ शनि के राशि बदलने की हैं, स्विस एफ़ेमेरिस से, आपके जन्म के समय-क्षेत्र में।')
+  return { en, hi }
+}
+
 /** Every dosh with its result on this chart. `transit` is the /api/gochara payload, or null. */
 export function doshChecks(chart, transit) {
   const c0 = rsContext(chart)
@@ -389,7 +463,7 @@ export function doshChecks(chart, transit) {
     if (d.unchecked) return { ...d, status: 'unchecked' }
     if (d.engine) return { ...d, status: detected.has(d.engine) ? 'met' : 'not', lines: null }
     if (d.transit) {
-      const r = sadeSati(transit)
+      const r = d.transit(transit)
       return r ? { ...d, ...r } : { ...d, status: 'unchecked', unchecked: {
         en: 'It needs the birth details to place Shani today. A chart shared without them cannot show it.',
         hi: 'आज शनि की स्थिति के लिए जन्म-विवरण चाहिए। उनके बिना साझा की गई कुंडली इसे नहीं दिखा सकती।',

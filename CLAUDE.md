@@ -80,10 +80,10 @@ texts, Ravan Samhita labelled as a modern compilation.
   poison lines dropped; hardships are cautions (`care`); a Yog the book leaves unclear, or that needs Mandi, sex
   or the lunar fortnight, is listed as not checked with the reason. Notes: `docs/ravansamhita-yog-notes.md`.
   `node web/test_ravansamhita.mjs [port]`. ⚠ The site's global `td { white-space: nowrap }`: `.lk-table` overrides it.
-- **Popular doshas** (`doshas.js`, owner 2026-12-09): Mangal, Kaal Sarp, Sade Sati, Guru-Chandal, Grahan, Pitru,
+- **Popular doshas** (`doshas.js`, owner 2026-12-09): Mangal, Kaal Sarp, Sade Sati, Dhaiya (Kantaka + Ashtama Shani, Sutton p.163), Guru-Chandal, Grahan, Pitru,
   Shrapit, Angarak, Vish, Kemadrum, Nadi, + Hora Sara's Chandala. Each card names its tier: classical / modern
   author / "No source in our books" (owner: a dosh with no source is still checked, labelled). Mangal dosh's
-  result (spouse's loss) only behind a click. Sade Sati uses the `/api/gochara` payload App already fetches; its dates (start, end, phases, retrograde breaks; the last, running and next one) come from `api/sadesati.py` as `sade_sati` in that payload.
+  result (spouse's loss) only behind a click. Sade Sati uses the `/api/gochara` payload App already fetches; its dates (start, end, phases, retrograde breaks; the last, running and next one) come from `api/sadesati.py` as `sade_sati` in that payload (Dhaiya's as `dhaiya`).
   Sources and the search record: `docs/dosh-sources.md`. `node web/test_doshas.mjs [port]`.
 - This is the ONE place the site names remedies, and only as **what Lal Kitab (1952) contains, with its
   page**, so a reader can check advice they were given. Never "do this", never a fee, nothing sold. The

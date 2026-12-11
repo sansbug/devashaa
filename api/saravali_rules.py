@@ -168,7 +168,7 @@ IN_SIGN = {
         },
         9: {  # Capricorn
             "citation": 'Sārāvalī 23.65',
-            "gist": 'Sārāvalī reads the native as a singer and poet, distinguished and famous, fond of truth and charity, but irascible, amorous, shameless, unkind, very miserly and not very enthusiastic; averse to cold, with a stout body, beautiful eyes yet a lean frame, round thighs, and a long neck and ears. (Sārāvalī 23.65)',
+            "gist": 'Sārāvalī reads the native as a singer and poet, distinguished and famous, fond of truth and charity and not easily angered, yet amorous, shameless, unkind, very miserly and not very enthusiastic; averse to cold, with a stout body, beautiful eyes yet a lean frame, round thighs, and a long neck and ears. (Sārāvalī 23.65)',
             "adaptation": {"classes": [], "action": 'clean',
                             "note": 'No policy-flagged clauses; singer/poet kept as neutral vocations and the character words (irascible, miserly, unkind) carry no policy class.'},
             "confidence": 'corroborated',
@@ -354,7 +354,7 @@ IN_SIGN = {
         },
         11: {  # Pisces
             "citation": 'Sārāvalī 26.23-24',
-            "gist": "Sārāvalī assigns Mercury in Pisces a well-conducted, pure and generally fortunate nature — the text reads the native as virtuous yet wanting in formal religion, living abroad, skilled at stitching, versed in the scriptures and fine arts though not in profane learning, and adept at turning others' resources to his own use, while (in the text's dated telling) childless and poor.",
+            "gist": "Sārāvalī assigns Mercury in Pisces a well-conducted, pure and generally fortunate nature — the text reads the native as virtuous yet wanting in formal religion, living abroad, skilled at stitching, without worldly learning or acquaintance with the scriptures and the fine arts, and adept at turning others' resources to his own use, while (in the text's dated telling) childless and poor.",
             "adaptation": {"classes": ['gender', 'health', 'occupation'], "action": 'refuse',
                             "note": "The 'chaste spouse' chastity verdict is refused and omitted; 'proficient at appropriating others' wealth' is rendered as an acquisitive-livelihood theme with the moral-status label dropped; stitching is kept as a trade; issueless, poor and devoid-of-wealth are kept as the text's dated stated effects."},
             "confidence": 'corroborated',
@@ -363,7 +363,7 @@ IN_SIGN = {
     'jupiter': {
         0: {  # Aries
             "citation": 'Sārāvalī 27.1-2',
-            "gist": 'Saravali reads the native as argumentative in disposition, and holds that through his own efforts he wins precious stones and ornaments. The text assigns him strength, offspring and wealth, so that his gains flow from his own exertion rather than inheritance.',
+            "gist": 'Saravali reads the native as argumentative in disposition, and holds that through his own efforts he wins precious stones and ornaments. The text assigns him strength, offspring and wealth, an eminent and well-known profession and a splendid bearing. It also gives him many enemies, heavy expenses and an injured body, and has him hand out fierce and harsh punishments (the bodily note is kept as the text\'s dated view, not fate or medical advice).',
             "adaptation": {"classes": ['gender'], "action": 'neutralise',
                             "note": "'Argumentative' is a clean character word and ships plainly. 'Endowed with sons' is rendered progeny-neutral as offspring per section-5 (c). The precious-stones/ornaments-by-effort and strength/wealth clauses are clean and kept faithfully."},
             "confidence": 'corroborated',

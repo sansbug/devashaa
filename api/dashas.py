@@ -48,6 +48,9 @@ class DashaSystem:
     # book worked example for self-validation: (janma_nak 1-27, expected lord key)
     example: tuple[int, str] | None = None
     applicability: str = ""
+    # True when the verse counts FROM the janma nakshatra TO the reference one
+    # (Dvadasottari, ch.46 vv.27-28: "Count from Janma Nakshatra to Revati").
+    count_to_ref: bool = False
 
     @property
     def total_years(self) -> int:
@@ -72,7 +75,10 @@ class DashaSystem:
         Count nakṣatras from ref to janma (inclusive of the origin's slot) and
         take modulo N. idx0 = (janma − ref) mod 27, then mod N.
         """
-        delta = (janma_nak - self.ref_nakshatra) % 27
+        if self.count_to_ref:
+            delta = (self.ref_nakshatra - janma_nak) % 27
+        else:
+            delta = (janma_nak - self.ref_nakshatra) % 27
         return self.order()[delta % self.n]
 
 
@@ -108,7 +114,8 @@ SYSTEMS: dict[str, DashaSystem] = {
         ref_nakshatra=NAK["revati"],
         citation="BPHS Vol II ch.46 vv.27-28",
         example=None,   # no numeric example given in text
-        applicability="When the Lagna falls in a specific horā (see ch.46).",
+        applicability="When the Lagna is in a navāṁśa of Shukr.",
+        count_to_ref=True,
     ),
     "panchottari": DashaSystem(
         key="panchottari", name="Pañcottarī",

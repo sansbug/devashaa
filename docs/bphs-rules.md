@@ -175,7 +175,7 @@ those that reproduce it, and `/api/dasha` refuses the rest.
 |---|---|---|---|---|---|
 | Viṁśottarī | 120 | 9 | Aśvinī | vv.12-16 | Mṛgaśira→Mars ✓ |
 | Ṣoḍaśottarī | 116 | 8 | Puṣya | vv.24-26 | Rohiṇī→Venus ✓ (balance 15y2m3d to the day) |
-| Dvādaśottarī | 112 | 8 | Revatī | vv.27-28 | (none) |
+| Dvādaśottarī | 112 | 8 | Revatī (counted FROM the janma nakṣatra TO Revatī, as the verse says) | vv.27-28 | (none) |
 | Pañcottarī | 105 | 7 | Anurādhā | vv.29-31 | (none) |
 | Śatābdikā | 100 | 7 | Revatī | vv.32-34 | Mṛgaśira→Mars ✓ |
 | Dvisaptati-sama | 72 | 8 | Mūla | vv.37-39 | (none) |

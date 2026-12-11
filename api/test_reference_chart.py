@@ -269,6 +269,22 @@ def test_shadbala_documented_forks():
     assert drik < 0, "Saturn dṛk changed sign — the aspect netting convention moved"
 
 
+def test_dvadasottari_counts_from_janma_to_revati():
+    """BPHS Vol II ch.46 vv.27-28: "Count from Janma Nakshatra to Revati.
+    Divide this number by 8." — the one nakṣatra daśā whose count runs FROM
+    the birth star TO the reference star. Uttara Āṣāḍhā → Revatī is 7, the
+    7th lord in the verse's order (Sun, Jupiter, Ketu, Mercury, Rahu, Mars,
+    Saturn, Moon) is Saturn. Counting the other way gives Mars, which is what
+    this engine printed until 2026-12-11."""
+    import dashas
+    s = dashas.SYSTEMS["dwadasottari"]
+    _eq("Dvādaśottarī lord, Moon in Uttara Āṣāḍhā", s.starting_lord(dashas.NAK["uashadha"]), "saturn")
+    _eq("Dvādaśottarī lord, Moon in Revatī (count 1)", s.starting_lord(dashas.NAK["revati"]), "sun")
+    _eq("Dvādaśottarī lord, Moon in Aśvinī (count 27 → remainder 3)", s.starting_lord(dashas.NAK["ashwini"]), "ketu")
+    # the other systems still count from the reference star to the birth star
+    _eq("Ṣoḍaśottarī example unchanged (Rohiṇī → Venus)", dashas.SYSTEMS["shodasottari"].starting_lord(4), "venus")
+
+
 def main():
     import sys
     names = [n for n in globals() if n.startswith("test_")]

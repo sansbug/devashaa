@@ -5449,9 +5449,9 @@ MATRIX = {
                  'ocr_flag': '"keudra"=kendra, "ilth"=11th, "tiom"=from, '
                              '"shri,res"=shrines. Note the explicit TIMING '
                              'restriction to the commencement of the antardasa.'},
-                {'predicate': 'be weak, and be in the 6th, the 6th[sic] or the '
+                {'predicate': 'be weak, and be in the 6th, the 8th or the '
                               '12th',
-                 'houses': '6,8?,12',
+                 'houses': '6,8,12',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'from the lord of the Dasa (Mcrcury)',
                  'polarity': 'adverse',
@@ -7003,7 +7003,7 @@ MATRIX = {
                             'Brahmins, visit to holy places, gain of a village, '
                             'devotion to deities and Brahmins, happiness from '
                             'wife, children and grand children, availability of '
-                            "sweetish preparations daily — 'will be Cerived'",
+                            "sweetish preparations daily — 'will be derived'",
                  'source': 'sloka',
                  'quote': 'if Jupiter be in his sign of exaltation, in his own '
                           "sign' ir his own Navamsa or exalted Navamsa",
@@ -7394,9 +7394,9 @@ MATRIX = {
                  'polarity': 'favourable',
                  'polarity_word': 'Auspicious',
                  'results': "same list as vv.30-33, plus: 'Good results like Raja "
-                            'Vogu,-f"ntn"ence of the king and gain-of wealth and '
-                            'reputation, *iff be realised particularly on '
-                            "wednesday in the month of MercurY.'",
+                            'yoga, beneficence of the king and gain of wealth and '
+                            'reputation, will be realised particularly on '
+                            "wednesday in the month of Mercury.'",
                  'source': 'sloka',
                  'quote': "in kendra or in the Stn anA be endowed with strength'",
                  'pdf_page': '179',
@@ -7603,7 +7603,7 @@ MATRIX = {
                  'results': 'Effects like acquisition of a kingdom (attainment of '
                             'a high position in government), enthusiasm, cordial '
                             'relations with the king (government), happiness from '
-                            'wife and children and increase in properi.1,, will be '
+                            'wife and children and increase in property, will be '
                             'derived',
                  'source': 'sloka',
                  'quote': 'if Rahu be in Cancer, Scorpio, Virgo or Sagittarius',
@@ -8930,12 +8930,12 @@ MATRIX = {
                  'frame_quote': '',
                  'polarity': 'none',
                  'polarity_word': '',
-                 'results': 'acquidtion of a kingdom (attainment of a high '
-                            "positibn in government), happiness from rl'ife and "
+                 'results': 'acquisition of a kingdom (attainment of a high '
+                            'position in government), happiness from wife and '
                             'children, acquisition of conveyances like elephants, '
                             'gain of clothes, attainment of the position of a '
-                            'connmander. of the armyby the beneficence of the '
-                            "king, acquisition'cf cattle, villages and land etc., "
+                            'commander of the army by the beneficence of the '
+                            'king, acquisition of cattle, villages and land etc., '
                             'will be derived',
                  'source': 'sloka',
                  'quote': 'l-3. Effects like acquidtion of a kingdom ... will be '

@@ -417,6 +417,13 @@ def ledger(payload: dict, transit_grahas=None, show_sensitive=False) -> dict:
         rows.append(_r("sub-planet x bhaav", source="bphs", tier="sloka",
                        citation=m.get("citation"), text=m.get("text"), bhaav=m.get("house"),
                        extra={"point": m.get("key"), "why": (m.get("why") or {}).get("en")}, **S))
+    # the twelve states (ch.45 vv.40-155; shayanadi.py)
+    _sh = (a.get("shayanadi") or {}).get("effects") or {}
+    for m in (_sh.get("matches") or []) + (_sh.get("general") or []):
+        rows.append(_r("graha x avastha", source="bphs", tier="sloka",
+                       citation=m.get("citation"), text=m.get("text"),
+                       extra={"graha": m.get("key"), "state": m.get("state"),
+                              "why": (m.get("why") or {}).get("en")}, **S))
     for m in (a.get("dhana_bhava") or {}).get("matches") or []:
         for c in m.get("clauses") or []:
             rows.append(_r("bhaav condition", source="bphs", tier="sloka",

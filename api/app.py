@@ -49,6 +49,7 @@ import festivals as festivals_mod
 import rao_pointers
 import shadbala_context
 import upagraha
+import shayanadi
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -470,6 +471,14 @@ def chart():
             payload["analysis"]["upagrahas"] = upagraha.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["upagrahas"] = {"error": f"Sub-planet calculation failed: {e}"}
+
+    # Shayanadi avasthas (BPHS ch.45 vv.30-155; shayanadi.py): the twelve states and the
+    # verse for each planet's state. They need the birth moment (the ghati) too.
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["shayanadi"] = shayanadi.for_chart(result)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["shayanadi"] = {"error": f"Shayanadi calculation failed: {e}"}
 
     # Navāṁśa (D9) analysis — tier `modern` (C. S. Patel). Computed from the same
     # longitudes; vargottama / pushkara / the 64th navāṁśa / bhāva-sūchaka. Kept

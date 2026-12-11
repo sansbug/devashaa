@@ -3586,5 +3586,61 @@ export const CHROME = {
   "up.note.pranapada": {
     "en": "Pranapada moves one sign in six minutes of birth time. Check the birth time before you rely on its house.",
     "hi": "प्राणपद जन्म-समय के छह मिनट में एक राशि बदल देता है। इसके भाव पर भरोसा करने से पहले जन्म-समय जाँच लें।"
+  },
+  "sh.title": {
+    "en": "The twelve states (Shayanadi avastha)",
+    "hi": "बारह अवस्थाएँ (शयनादि अवस्था)"
+  },
+  "sh.lead": {
+    "en": "Each planet is in one of twelve states at birth. The state comes from the planet's Nakshatr and Navamsa, the birth Nakshatr, the ghati of birth and the Lagn.",
+    "hi": "जन्म के समय हर ग्रह बारह में से एक अवस्था में होता है। अवस्था ग्रह के नक्षत्र और नवांश, जन्म-नक्षत्र, जन्म की घटी और लग्न से निकलती है।"
+  },
+  "sh.col.planet": {
+    "en": "Planet",
+    "hi": "ग्रह"
+  },
+  "sh.col.state": {
+    "en": "State",
+    "hi": "अवस्था"
+  },
+  "sh.col.number": {
+    "en": "Number",
+    "hi": "क्रम"
+  },
+  "sh.says": {
+    "en": "What the classical text says",
+    "hi": "शास्त्र क्या कहता है"
+  },
+  "sh.general": {
+    "en": "General verses that this chart meets",
+    "hi": "सामान्य श्लोक जो इस कुंडली पर लागू हैं"
+  },
+  "sh.uncertainTag": {
+    "en": "uncertain",
+    "hi": "अनिश्चित"
+  },
+  "sh.withheld.one": {
+    "en": "{n} passage is not shown. It speaks of private conduct or of a loss in the family.",
+    "hi": "{n} श्लोक नहीं दिखाया गया है। वह निजी आचरण या परिवार में हानि के बारे में है।"
+  },
+  "sh.withheld.many": {
+    "en": "{n} passages are not shown. They speak of private conduct or of a loss in the family.",
+    "hi": "{n} श्लोक नहीं दिखाए गए हैं। वे निजी आचरण या परिवार में हानि के बारे में हैं।"
+  },
+  "sh.caution.title": {
+    "en": "How the sage asks you to use these",
+    "hi": "ऋषि इनका उपयोग कैसे करने को कहते हैं"
+  },
+  "sh.note.whole": {
+    "en": "Each passage is shown whole. Read its own conditions, such as a house or a fortnight, against your chart.",
+    "hi": "हर श्लोक पूरा दिखाया गया है। उसकी अपनी शर्तें, जैसे भाव या पक्ष, अपनी कुंडली से मिलाकर पढ़ें।"
+  },
+  "sh.note.ghati": {
+    "en": "The ghati changes every 24 minutes of birth time. A different ghati changes every planet's state.",
+    "hi": "जन्म-समय के हर 24 मिनट पर घटी बदलती है। घटी बदलने से हर ग्रह की अवस्था बदल जाती है।"
+  },
+  "sh.note.sub": {
+    "en": "The text also gives a sub-state that grades each result. It needs the first syllable of the birth name. This site does not ask for it.",
+    "hi": "शास्त्र एक उप-अवस्था भी बताता है जो हर फल की मात्रा तय करती है। उसके लिए जन्म-नाम का पहला अक्षर चाहिए। यह साइट उसे नहीं पूछती।"
   }
 }

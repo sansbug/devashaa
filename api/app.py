@@ -48,6 +48,7 @@ import panchang_score
 import festivals as festivals_mod
 import rao_pointers
 import shadbala_context
+import upagraha
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -460,6 +461,15 @@ def chart():
                                       shadbala=_sb_verdict, lang=lang)
     except Exception as e:  # noqa: BLE001
         payload["analysis"] = {"error": f"Analysis failed: {e}"}
+
+    # Sub-planets (Dhooma's group, Gulika's group, Pranapada): BPHS ch.3 vv.61-74 for
+    # the places, ch.25 for their house results (see upagraha.py). They need the birth
+    # moment, so they are computed here and ride inside `analysis` without any clock time.
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["upagrahas"] = upagraha.for_chart(result)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["upagrahas"] = {"error": f"Sub-planet calculation failed: {e}"}
 
     # Navāṁśa (D9) analysis — tier `modern` (C. S. Patel). Computed from the same
     # longitudes; vargottama / pushkara / the 64th navāṁśa / bhāva-sūchaka. Kept

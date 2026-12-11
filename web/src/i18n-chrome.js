@@ -3518,5 +3518,73 @@ export const CHROME = {
   "sw.dn.note": {
     "en": "A Dasha is a span of time, not a place. The rings mark where its lords sit. This is when each period ends (hover for the time left).",
     "hi": "दशा समय की अवधि है, स्थान नहीं। वलय दर्शाते हैं कि उसके स्वामी कहाँ बैठे हैं। यह बताता है कि प्रत्येक अवधि कब समाप्त होती है (शेष समय के लिए कर्सर ले जाएँ)।"
+  },
+  "up.title": {
+    "en": "Sub-planets (Upagraha)",
+    "hi": "उपग्रह"
+  },
+  "up.lead": {
+    "en": "These points are calculated from Surya's place and from the time of birth. They are not bodies in the sky.",
+    "hi": "ये बिंदु सूर्य की स्थिति और जन्म के समय से निकाले जाते हैं। ये आकाश के पिंड नहीं हैं।"
+  },
+  "up.col.point": {
+    "en": "Point",
+    "hi": "बिंदु"
+  },
+  "up.col.place": {
+    "en": "Place",
+    "hi": "स्थिति"
+  },
+  "up.col.house": {
+    "en": "House",
+    "hi": "भाव"
+  },
+  "up.group.dhooma": {
+    "en": "From Surya's place",
+    "hi": "सूर्य की स्थिति से"
+  },
+  "up.group.gulika": {
+    "en": "From the eight parts of the day or night",
+    "hi": "दिन या रात के आठ भागों से"
+  },
+  "up.group.pranapada": {
+    "en": "From the time since sunrise",
+    "hi": "सूर्योदय से बीते समय से"
+  },
+  "up.says": {
+    "en": "What the classical text says",
+    "hi": "शास्त्र क्या कहता है"
+  },
+  "up.uncertainTag": {
+    "en": "uncertain",
+    "hi": "अनिश्चित"
+  },
+  "up.alt": {
+    "en": "House {a} by one sunrise and house {b} by the other.",
+    "hi": "एक सूर्योदय से भाव {a} और दूसरे से भाव {b}।"
+  },
+  "up.withheld.one": {
+    "en": "{n} passage is not shown. It speaks of a lifespan or of private conduct.",
+    "hi": "{n} श्लोक नहीं दिखाया गया है। वह आयु या निजी आचरण के बारे में है।"
+  },
+  "up.withheld.many": {
+    "en": "{n} passages are not shown. They speak of a lifespan or of private conduct.",
+    "hi": "{n} श्लोक नहीं दिखाए गए हैं। वे आयु या निजी आचरण के बारे में हैं।"
+  },
+  "up.caution.title": {
+    "en": "How the sage asks you to use these",
+    "hi": "ऋषि इनका उपयोग कैसे करने को कहते हैं"
+  },
+  "up.note.sunrise": {
+    "en": "Sunrise is taken as the centre of the Sun's disc with refraction. That choice is ours. Another program can differ by a degree or two.",
+    "hi": "सूर्योदय सूर्य-बिंब के केंद्र से, अपवर्तन सहित, लिया गया है। यह चुनाव हमारा है। दूसरे सॉफ़्टवेयर में एक-दो अंश का अंतर हो सकता है।"
+  },
+  "up.note.noresults": {
+    "en": "Kala, Mrityu, Ardhaprahara and Yamaghantaka have no house results in this chapter. Their places are facts of the chart only.",
+    "hi": "काल, मृत्यु, अर्धप्रहर और यमघंटक के भाव-फल इस अध्याय में नहीं हैं। इनकी स्थिति केवल कुंडली का तथ्य है।"
+  },
+  "up.note.pranapada": {
+    "en": "Pranapada moves one sign in six minutes of birth time. Check the birth time before you rely on its house.",
+    "hi": "प्राणपद जन्म-समय के छह मिनट में एक राशि बदल देता है। इसके भाव पर भरोसा करने से पहले जन्म-समय जाँच लें।"
   }
 }

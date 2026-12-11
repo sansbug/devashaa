@@ -11,6 +11,7 @@ import ClassicalPanel from './ClassicalPanel.jsx'
 import PanchangHeatmap from './PanchangHeatmap.jsx'
 import MatrixPanel from './MatrixPanel.jsx'
 import PlanetMatrix from './PlanetMatrix.jsx'
+import UpagrahaPanel from './UpagrahaPanel.jsx'
 import ExplainPanel from './ExplainPanel.jsx'
 import ReadingGuide, { NAVAMSA_STEP } from './ReadingGuide.jsx'
 import DashaTree from './DashaTree.jsx'
@@ -1256,6 +1257,10 @@ export default function App() {
 
           {sec === 'bhava' && chart.analysis && chart.analysis.yogas && !chart.analysis.yogas.error && (
             <YogaPanel data={chart.analysis.yogas} namer={namer} />
+          )}
+
+          {sec === 'bhava' && chart.analysis && chart.analysis.upagrahas && !chart.analysis.upagrahas.error && (
+            <UpagrahaPanel data={chart.analysis.upagrahas} namer={namer} />
           )}
 
           {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} transit={snap ? null : transit} />}

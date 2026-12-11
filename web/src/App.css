@@ -3819,3 +3819,11 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .ds-tier.modern { color: var(--dim); }
 .ds-tier.popular { color: var(--err-ink); }
 .rs-card .src { font-size: .72rem; margin: 0; }
+
+/* Sub-planets panel (UpagrahaPanel.jsx) */
+.up-table .up-group th { text-transform: none; letter-spacing: 0; font-size: .78rem; color: var(--accent); padding-top: .7rem; }
+.up-unc { color: var(--dim); font-size: .78rem; }
+.up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.up-why { margin: 0 0 .25rem; font-weight: var(--strong-weight, 600); font-size: .9rem; }
+.up-text { margin: 0 0 .3rem; padding: .1rem 0 .1rem .8rem; border-left: 3px solid var(--line); font-size: .92rem; white-space: normal; }
+.up-note { margin: .7rem 0 0; font-size: .82rem; color: var(--dim); }

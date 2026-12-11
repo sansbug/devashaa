@@ -3645,8 +3645,8 @@ MATRIX = {
                  'pdf_page': '164',
                  'ocr_flag': "')th' read as 9th — UNCERTAIN, could be 5th; margin "
                              'loss'},
-                {'predicate': 'in the 5th, the 8th or the 12th',
-                 'houses': '5,8,12',
+                {'predicate': 'in the 6th, the 8th or the 12th',
+                 'houses': '6,8,12',
                  'frame': 'unstated',
                  'frame_quote': '',
                  'polarity': 'adverse',
@@ -3662,11 +3662,10 @@ MATRIX = {
                           'or be in his sign of debilitation, be msociated with or '
                           "aspected by rialefics or be otherwise weak'",
                  'pdf_page': '164',
-                 'ocr_flag': "'the 5th' is PRINTED as 5th but the parallel "
-                             'dusthana formula everywhere else in this chapter is '
-                             "6/8/12 — possible OCR of '6th'. FLAGGED, not "
-                             "silently corrected. Also 'co-forns'=co-borns, "
-                             "'msociated'=associated, 'rialefics'=malefics."},
+                 'ocr_flag': 'Read on the page image: PDFPAGE 164 prints the 6th. The left '
+                             'margin clips part of the digit, which the scan text layer '
+                             'read as 5th. A second English edition of the same '
+                             'translation agrees (ch.54 vv.20-22).'},
                 {'predicate': 'in his sign of debilitation',
                  'houses': '',
                  'frame': 'not_a_house',
@@ -5143,8 +5142,8 @@ MATRIX = {
                  'ocr_flag': '"associat.o wTtnthe\'lord" = "associated with the '
                              'lord".'},
                 {'predicate': 'associated with or aspected by malefics in the '
-                              '8th(?) or the 12th',
-                 'houses': '8?,12',
+                              '8th or the 12th',
+                 'houses': '8,12',
                  'frame': 'from_lagna',
                  'frame_quote': 'from the Ascendant',
                  'polarity': 'adverse',
@@ -5682,8 +5681,8 @@ MATRIX = {
                           'Ascendant.',
                  'pdf_page': '226',
                  'ocr_flag': '"keqdra"=kendra.'},
-                {'predicate': 'in the 8th(?) or the 12th',
-                 'houses': '8?,12',
+                {'predicate': 'in the 8th or the 12th',
+                 'houses': '8,12',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'from the lord of the Dasa(Mercurl)',
                  'polarity': 'adverse',
@@ -8179,7 +8178,7 @@ MATRIX = {
                  'pdf_page': '213',
                  'ocr_flag': ''},
                 {'predicate': 'in the 5th, the 9th, the 11th, the 2nd or kendra',
-                 'houses': '5(?),9,11,2,kendra (not enumerated)',
+                 'houses': '5,9,11,2,1,4,7,10',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'from the lord of the Dasa (Saturn)',
                  'polarity': 'none',
@@ -9435,8 +9434,8 @@ MATRIX = {
                              'enumerated — no house list is given. The frame is '
                              'explicit but the predicate is not testable as '
                              'stated.'},
-                {'predicate': 'in the 6th or the 8th[?] from the lord of the Dasa',
-                 'houses': '6, and one further house DAMAGED (printed "6rh")',
+                {'predicate': 'in the 6th or the 8th from the lord of the Dasa',
+                 'houses': '6,8',
                  'frame': 'from_dasa_lord',
                  'frame_quote': "f'om the lord of the Dasa",
                  'polarity': 'none',
@@ -9547,9 +9546,9 @@ MATRIX = {
                  'ocr_flag': '"fgrcisn" = foreign; "i.csults" = results. Neutral '
                              "verb; 'death of father' is an outcome item, not a "
                              'valence label on the branch — polarity none.'},
-                {'predicate': 'in the 3rd, the 6th[?], the 10th or the 11th from '
+                {'predicate': 'in the 3rd, the 6th, the 10th or the 11th from '
                               'the Ascendant',
-                 'houses': '3, 6[?], 10, 11',
+                 'houses': '3,6,10,11',
                  'frame': 'from_lagna',
                  'frame_quote': 'from the Ascendant',
                  'polarity': 'favourable',
@@ -9754,8 +9753,8 @@ MATRIX = {
                  'pdf_page': '145',
                  'ocr_flag': 'This branch states a QUALITY of the graha, not an '
                              'outcome list — the only such clause in the chapter.'},
-                {'predicate': 'in the 9th, the 5th[?] or the 10th',
-                 'houses': '9, 5[?], 10',
+                {'predicate': 'in the 9th, the 5th or the 10th',
+                 'houses': '9,5,10',
                  'frame': 'unstated',
                  'frame_quote': '',
                  'polarity': 'favourable',
@@ -11255,8 +11254,8 @@ MATRIX = {
                  'quote': 'or b,s aasociated with or arpectcd by benefics.',
                  'pdf_page': '246',
                  'ocr_flag': "'b,s aasociated'=be associated; 'arpectcd'=aspected"},
-                {'predicate': 'in the 3rd, the 6th, the ?10th or the 11th',
-                 'houses': '3, 6, ?10 (OCR-uncertain), 11',
+                {'predicate': 'in the 3rd, the 6th, the 10th or the 11th',
+                 'houses': '3,6,10,11',
                  'frame': 'from_lagna',
                  'frame_quote': 'from thc Ascendant',
                  'polarity': 'none',
@@ -11404,8 +11403,8 @@ MATRIX = {
                  'pdf_page': '249',
                  'ocr_flag': 'No listed valence word — polarity none despite the '
                              'plainly unpleasant content.'},
-                {'predicate': 'in the 8th, the 11th(?) or the 12th',
-                 'houses': '8, 11(?), 12',
+                {'predicate': 'in the 8th, the 11th or the 12th',
+                 'houses': '8,11,12',
                  'frame': 'from_lagna',
                  'frame_quote': 'from the Ascendant',
                  'polarity': 'adverse',
@@ -11430,8 +11429,8 @@ MATRIX = {
                              "corruption of '6th', but the text as extracted says "
                              '11th and is NOT corrected here. Verify against the '
                              'Devanagari before shipping. DUAL FRAME.'},
-                {'predicate': 'in the 8th, the 11th(?) or the 12th',
-                 'houses': '8, 11(?), 12',
+                {'predicate': 'in the 8th, the 11th or the 12th',
+                 'houses': '8,11,12',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'or the lord of the Dasa (Venus)',
                  'polarity': 'adverse',

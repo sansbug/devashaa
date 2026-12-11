@@ -52,6 +52,7 @@ import upagraha
 import shayanadi
 import special_lagna
 import bhava_bala
+import lajjitadi
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -488,6 +489,13 @@ def chart():
             payload["analysis"]["special_lagnas"] = special_lagna.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["special_lagnas"] = {"error": f"Special Lagn calculation failed: {e}"}
+
+    # Deeptadi and Lajjitadi states: BPHS ch.45 vv.7-29 (lajjitadi.py).
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["lajjitadi"] = lajjitadi.for_chart(result)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["lajjitadi"] = {"error": f"Lajjitadi calculation failed: {e}"}
 
     # Bhava Bala, the strength of each house: BPHS ch.27 vv.26-31 (bhava_bala.py).
     if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:

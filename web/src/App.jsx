@@ -15,6 +15,7 @@ import UpagrahaPanel from './UpagrahaPanel.jsx'
 import ShayanadiPanel from './ShayanadiPanel.jsx'
 import SpecialLagnaPanel from './SpecialLagnaPanel.jsx'
 import BhavaBalaPanel from './BhavaBalaPanel.jsx'
+import LajjitadiPanel from './LajjitadiPanel.jsx'
 import ExplainPanel from './ExplainPanel.jsx'
 import ReadingGuide, { NAVAMSA_STEP } from './ReadingGuide.jsx'
 import DashaTree from './DashaTree.jsx'
@@ -1267,6 +1268,9 @@ export default function App() {
           )}
           {sec === 'bhava' && chart.analysis && chart.analysis.shayanadi && !chart.analysis.shayanadi.error && (
             <ShayanadiPanel data={chart.analysis.shayanadi} namer={namer} />
+          )}
+          {sec === 'bhava' && chart.analysis && chart.analysis.lajjitadi && !chart.analysis.lajjitadi.error && (
+            <LajjitadiPanel data={chart.analysis.lajjitadi} namer={namer} />
           )}
           {sec === 'bhava' && chart.analysis && chart.analysis.special_lagnas && !chart.analysis.special_lagnas.error && (
             <SpecialLagnaPanel data={chart.analysis.special_lagnas} namer={namer} />

@@ -3818,5 +3818,193 @@ export const CHROME = {
   "bb.note.moved": {
     "en": "{g} is counted in house {a} by sign. By the Chalit chart it sits in house {b}.",
     "hi": "{g} राशि के अनुसार भाव {a} में गिना गया है। चलित कुंडली में वह भाव {b} में है।"
+  },
+  "lz.title": {
+    "en": "Moods of the planets (Lajjitadi and Deeptadi)",
+    "hi": "ग्रहों की अवस्थाएँ (लज्जितादि और दीप्तादि)"
+  },
+  "lz.lead": {
+    "en": "These are two more sets of states. A planet can meet more than one, so each one it meets is listed with the reason.",
+    "hi": "ये अवस्थाओं के दो और समूह हैं। एक ग्रह एक से अधिक अवस्था में हो सकता है, इसलिए हर अवस्था कारण के साथ दी गई है।"
+  },
+  "lz.lajjitadi.title": {
+    "en": "The six Lajjitadi states",
+    "hi": "छह लज्जितादि अवस्थाएँ"
+  },
+  "lz.deeptadi.title": {
+    "en": "The Deeptadi states",
+    "hi": "दीप्तादि अवस्थाएँ"
+  },
+  "lz.effects.title": {
+    "en": "What the classical text says for these states",
+    "hi": "इन अवस्थाओं के लिए शास्त्र क्या कहता है"
+  },
+  "lz.caution.title": {
+    "en": "How to weigh them",
+    "hi": "इन्हें कैसे तौलें"
+  },
+  "lz.col.planet": {
+    "en": "Planet",
+    "hi": "ग्रह"
+  },
+  "lz.col.house": {
+    "en": "House",
+    "hi": "भाव"
+  },
+  "lz.col.states": {
+    "en": "States and why",
+    "hi": "अवस्थाएँ और कारण"
+  },
+  "lz.none": {
+    "en": "None of the states applies",
+    "hi": "कोई अवस्था लागू नहीं"
+  },
+  "lz.state.deepta": {
+    "en": "Deepta",
+    "hi": "दीप्त"
+  },
+  "lz.state.swastha": {
+    "en": "Swastha",
+    "hi": "स्वस्थ"
+  },
+  "lz.state.pramudita": {
+    "en": "Pramudita",
+    "hi": "प्रमुदित"
+  },
+  "lz.state.santa": {
+    "en": "Shanta",
+    "hi": "शांत"
+  },
+  "lz.state.deena": {
+    "en": "Deena",
+    "hi": "दीन"
+  },
+  "lz.state.vikala": {
+    "en": "Vikala",
+    "hi": "विकल"
+  },
+  "lz.state.khala": {
+    "en": "Khala",
+    "hi": "खल"
+  },
+  "lz.state.lajjita": {
+    "en": "Lajjita",
+    "hi": "लज्जित"
+  },
+  "lz.state.garvita": {
+    "en": "Garvita",
+    "hi": "गर्वित"
+  },
+  "lz.state.kshudita": {
+    "en": "Kshudhita",
+    "hi": "क्षुधित"
+  },
+  "lz.state.trushita": {
+    "en": "Trushita",
+    "hi": "तृषित"
+  },
+  "lz.state.mudita": {
+    "en": "Mudita",
+    "hi": "मुदित"
+  },
+  "lz.state.kshobhita": {
+    "en": "Kshobhita",
+    "hi": "क्षोभित"
+  },
+  "lz.why.exalt": {
+    "en": "in its sign of exaltation",
+    "hi": "अपनी उच्च राशि में"
+  },
+  "lz.why.mooltrikon": {
+    "en": "in its Mul-Trikon",
+    "hi": "अपने मूल-त्रिकोण में"
+  },
+  "lz.why.own_sign": {
+    "en": "in its own sign",
+    "hi": "अपनी राशि में"
+  },
+  "lz.why.thick_friend_sign": {
+    "en": "in a close friend's sign",
+    "hi": "अधिमित्र की राशि में"
+  },
+  "lz.why.friend_sign": {
+    "en": "in a friend's sign",
+    "hi": "मित्र की राशि में"
+  },
+  "lz.why.neutral_sign": {
+    "en": "in a neutral's sign",
+    "hi": "सम की राशि में"
+  },
+  "lz.why.enemy_sign": {
+    "en": "in an enemy's sign",
+    "hi": "शत्रु की राशि में"
+  },
+  "lz.why.with_malefic": {
+    "en": "with the malefic {g}",
+    "hi": "पाप ग्रह {g} के साथ"
+  },
+  "lz.why.fifth_with": {
+    "en": "in the 5th house with {g}",
+    "hi": "पंचम भाव में {g} के साथ"
+  },
+  "lz.why.with_enemy": {
+    "en": "with its enemy {g}",
+    "hi": "अपने शत्रु {g} के साथ"
+  },
+  "lz.why.aspect_enemy": {
+    "en": "aspected by its enemy {g}",
+    "hi": "अपने शत्रु {g} की दृष्टि में"
+  },
+  "lz.why.with_saturn": {
+    "en": "with Shani",
+    "hi": "शनि के साथ"
+  },
+  "lz.why.watery_malefic": {
+    "en": "in a watery sign, aspected by the malefic {g} and by no benefic",
+    "hi": "जल राशि में, पाप ग्रह {g} की दृष्टि में, किसी शुभ ग्रह की दृष्टि नहीं"
+  },
+  "lz.why.with_benefic": {
+    "en": "with the benefic {g}",
+    "hi": "शुभ ग्रह {g} के साथ"
+  },
+  "lz.why.aspect_benefic": {
+    "en": "aspected by the benefic {g}",
+    "hi": "शुभ ग्रह {g} की दृष्टि में"
+  },
+  "lz.why.with_jupiter": {
+    "en": "with Guru",
+    "hi": "गुरु के साथ"
+  },
+  "lz.why.sun_with_malefic": {
+    "en": "with Surya and the malefic {g}",
+    "hi": "सूर्य और पाप ग्रह {g} के साथ"
+  },
+  "lz.why.sun_aspect_malefic": {
+    "en": "with Surya, aspected by the malefic {g}",
+    "hi": "सूर्य के साथ, पाप ग्रह {g} की दृष्टि में"
+  },
+  "lz.why.sun_aspect_enemy": {
+    "en": "with Surya, aspected by its enemy {g}",
+    "hi": "सूर्य के साथ, अपने शत्रु {g} की दृष्टि में"
+  },
+  "lz.note.withheld": {
+    "en": "{n} more verses apply to this chart. They speak of a loss in the family or of private conduct, so they are not quoted here.",
+    "hi": "इस कुंडली पर {n} और श्लोक लागू होते हैं। वे परिवार में हानि या निजी आचरण की बात करते हैं, इसलिए यहाँ उद्धृत नहीं हैं।"
+  },
+  "lz.note.all": {
+    "en": "The conditions overlap and no state is ranked above another. So no single state is picked for a planet.",
+    "hi": "शर्तें एक-दूसरे से मिलती हैं और किसी अवस्था को ऊपर नहीं रखा गया है। इसलिए ग्रह के लिए कोई एक अवस्था नहीं चुनी गई।"
+  },
+  "lz.note.kopa": {
+    "en": "Kopa and Dukkhita are not checked. No distance from Surya is given for Kopa, and this translation gives Dukkhita no cause.",
+    "hi": "कोप और दुःखित की जाँच नहीं की गई। कोप के लिए सूर्य से कोई दूरी नहीं दी गई है, और यह अनुवाद दुःखित का कारण नहीं देता।"
+  },
+  "lz.note.terms": {
+    "en": "With means in the same sign. Aspected means a full aspect by sign. Friend and enemy are the five-fold relation in this chart.",
+    "hi": "साथ का अर्थ है एक ही राशि में। दृष्टि का अर्थ है राशि से पूर्ण दृष्टि। मित्र और शत्रु इस कुंडली का पंचधा संबंध हैं।"
+  },
+  "lz.note.nodes": {
+    "en": "Rahu and Ketu get no state here. No friendships are given for them.",
+    "hi": "राहु और केतु को यहाँ कोई अवस्था नहीं मिलती। उनकी मित्रता नहीं दी गई है।"
   }
 }

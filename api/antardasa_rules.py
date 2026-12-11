@@ -7259,15 +7259,15 @@ MATRIX = {
  'remedy': 'The remedial measure to obtain relief from the above evil effects is '
            'giving a goat in charity. (PDFPAGE 181)'},
     ('rahu', 'mars'): {'verses': '76-83',
- 'conditions': [{'predicate': 'in the [HOUSE LOST TO OCR], the 5th, the 9th, or a '
+ 'conditions': [{'predicate': 'in the 11th, the 5th, the 9th, or a '
                               'kendra',
-                 'houses': '?,5,9,1,4,7,10',
+                 'houses': '11,5,9,1,4,7,10',
                  'frame': 'from_lagna',
                  'frame_quote': 'from the Ascendant',
                  'polarity': 'none',
                  'polarity_word': '',
                  'results': 'recovery of lost kingdom (reinstatement in a high '
-                            'position in government) and lost wealth, prosperity '
+                            'position in government) and lost wealth, property '
                             'at home and increase in agricultural production, gain '
                             'of wealth, blessings by the household deity, '
                             'happiness from children, enjoyment of good food — '
@@ -7276,10 +7276,14 @@ MATRIX = {
                  'quote': '{,ntardasa of Mars in the Dasa of Rahu if Mars be in '
                           'the , the 5th, the 9th or kendra from the Ascendant, be',
                  'pdf_page': '186',
-                 'ocr_flag': 'SEVERE: PDFPAGE 186 is left-margin-truncated on '
-                             'every English line. The FIRST house number is '
-                             "entirely missing ('in the , the 5th'). Not guessed. "
-                             'Re-OCR required before this ships.'},
+                 'ocr_flag': "Supplied, not read from the Santhanam page: "
+                             "every scan cuts this page edge. The word is "
+                             "taken from a second English edition of the same "
+                             "translation (the classics text shipped with "
+                             "Parashara's Light 9), ch.55 vv.76-77 1/2, which "
+                             "reads the 11th. PDFPAGE 186 is cut at the left "
+                             "margin on every English line. 'property at "
+                             "home': the page shows the ending 'perty'."},
                 {'predicate': 'aspected by benefics, or in his sign of exaltation, '
                               'or in his own sign',
                  'houses': '',
@@ -7295,14 +7299,14 @@ MATRIX = {
                  'ocr_flag': "SEVERE left-truncation: 'cted by henefics' = "
                              "'[aspe]cted by benefics'; 'or in his sign' = 'or in "
                              "his [own] sign'."},
-                {'predicate': 'in a kendra, the 5th, [HOUSE LOST TO OCR], the 3rd '
+                {'predicate': 'in a kendra, the 5th, the 9th, the 3rd '
                               'or the 11th',
-                 'houses': '1,4,7,10,5,?,3,11',
+                 'houses': '1,4,7,10,5,9,3,11',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'from the lord of the Dasa (Rahu)',
                  'polarity': 'none',
                  'polarity_word': '',
-                 'results': 'acquisition of red coloured garments, jewels, '
+                 'results': 'acquisition of red coloured garments, journeys, '
                             'audience with the king (meetings with high officials '
                             'of government), well being of children and employer, '
                             'attainment of the position of commander of the army, '
@@ -7312,18 +7316,22 @@ MATRIX = {
                           '5th / th, the 3rd or the llth from the lord of the Dasa '
                           '(Rahu).',
                  'pdf_page': '186',
-                 'ocr_flag': "SEVERE: the line break leaves an orphan 'th' — a "
-                             "lost ordinal between '5th' and 'the 3rd' (plausibly "
-                             '9th by the pattern of sibling cells, but '
-                             'UNVERIFIABLE from this text). Not guessed.'},
-                {'predicate': 'in the 6th, the 8th or the [HOUSE LOST TO OCR], '
+                 'ocr_flag': "Supplied, not read from the Santhanam page: "
+                             "every scan cuts this page edge. The word is "
+                             "taken from a second English edition of the same "
+                             "translation (the classics text shipped with "
+                             "Parashara's Light 9), ch.55 vv.78-79 1/2, which "
+                             "reads the 9th. The page shows only the ending "
+                             "'th'. 'journeys': the page shows the ending "
+                             "'neys'."},
+                {'predicate': 'in the 6th, the 8th or the 12th, '
                               'aspected by malefics',
-                 'houses': '6,8,?',
+                 'houses': '6,8,12',
                  'frame': 'from_dasa_lord',
                  'frame_quote': 'from the lord of the Dasa (Rairu)',
                  'polarity': 'adverse',
                  'polarity_word': 'danger',
-                 'results': 'Distress to wife, children and co-borns, tor[?] '
+                 'results': 'Distress to wife, children and co-borns, loss of '
                             'position, antagonistic relations with children, wife '
                             'and [other] close relations, danger from thieves, '
                             'wounds and pain in the body',
@@ -7332,13 +7340,15 @@ MATRIX = {
                           'or the / from the lord of the Dasa (Rairu) aspected by '
                           'malefics.',
                  'pdf_page': '187',
-                 'ocr_flag': 'SEVERE: the third house is lost at the line break '
-                             "('the 8th or the ___ from the lord'). 12th by "
-                             'pattern, but the text as extracted does not say it. '
-                             "'Rairu'=Rahu. Result string also truncated ('tor "
-                             "position' = probably 'torture'/'loss of position' — "
-                             "unrecoverable). 'danger' is ITEM-level. CONJUNCTIVE "
-                             'with the malefic aspect.'},
+                 'ocr_flag': "Supplied, not read from the Santhanam page: "
+                             "every scan cuts this page edge. The word is "
+                             "taken from a second English edition of the same "
+                             "translation (the classics text shipped with "
+                             "Parashara's Light 9), ch.55 vv.80-82, which "
+                             "reads the 12th and 'loss of position'. PDFPAGE "
+                             "187 is cut at the right margin; the page shows "
+                             "'lo' before the cut. 'danger' is ITEM-level. "
+                             "CONJUNCTIVE with the malefic aspect."},
                 {'predicate': 'lord of the 2nd or the 7th',
                  'houses': '2,7',
                  'frame': 'unstated',

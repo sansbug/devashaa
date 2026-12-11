@@ -3706,5 +3706,37 @@ export const CHROME = {
   "sl.note.sunrise": {
     "en": "Sunrise is taken as the centre of the Sun's disc with refraction. That choice is ours. Another program can differ by a few degrees.",
     "hi": "सूर्योदय सूर्य-बिंब के केंद्र से, अपवर्तन सहित, लिया गया है। यह चुनाव हमारा है। दूसरे सॉफ़्टवेयर में कुछ अंश का अंतर हो सकता है।"
+  },
+  "signalstack.schemes.scheme": {
+    "en": "Charts counted",
+    "hi": "गिने गए वर्ग"
+  },
+  "signalstack.schemes.points": {
+    "en": "Points of 20",
+    "hi": "20 में से अंक"
+  },
+  "signalstack.schemes.effect": {
+    "en": "What the verse says",
+    "hi": "श्लोक क्या कहता है"
+  },
+  "signalstack.schemes.shadvarga": {
+    "en": "6 charts (Shadvarga)",
+    "hi": "6 वर्ग (षड्वर्ग)"
+  },
+  "signalstack.schemes.saptavarga": {
+    "en": "7 charts (Saptavarga)",
+    "hi": "7 वर्ग (सप्तवर्ग)"
+  },
+  "signalstack.schemes.dasavarga": {
+    "en": "10 charts (Dashavarga)",
+    "hi": "10 वर्ग (दशवर्ग)"
+  },
+  "signalstack.schemes.shodasavarga": {
+    "en": "16 charts (Shodashavarga)",
+    "hi": "16 वर्ग (षोडशवर्ग)"
+  },
+  "signalstack.schemes.saptanote": {
+    "en": "The 7-chart weights follow the table printed in this edition. Other editions weigh the Navamsa and the Saptamsa differently.",
+    "hi": "7 वर्ग के भार इस संस्करण में छपी तालिका के अनुसार हैं। दूसरे संस्करण नवांश और सप्तांश को अलग भार देते हैं।"
   }
 }

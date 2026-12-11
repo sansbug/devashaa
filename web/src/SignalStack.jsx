@@ -102,6 +102,28 @@ function Row({ sig }) {
         )}
       </div>
       {sig.label && <p className="sig-label">{sig.label}</p>}
+      {Array.isArray(sig.detail?.schemes) && sig.detail.schemes.length > 1 && (
+        // The same strength counted over 6, 7, 10 and 16 charts (ch.7 vv.17-25).
+        // Four numbers side by side, never added together.
+        <table className="sig-working sig-schemes">
+          <thead>
+            <tr><th>{t('signalstack.schemes.scheme')}</th><th className="num">{t('signalstack.schemes.points')}</th>
+                <th>{t('signalstack.schemes.effect')}</th></tr>
+          </thead>
+          <tbody>
+            {sig.detail.schemes.map((r) => (
+              <tr key={r.scheme}>
+                <td>{t(`signalstack.schemes.${r.scheme}`)}</td>
+                <td className="num">{pretty(r.points)}</td>
+                <td>{r.effect}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {(sig.detail?.schemes || []).filter((r) => r.note).map((r) => (
+        <p className="sig-label" key={r.scheme}>{t('signalstack.schemes.saptanote')}</p>
+      ))}
       {sig.flags.map((f, i) => <Flag key={i} text={f} />)}
       {open && sig.detail?.rows && (
         // Viṁśopaka's own working, laid out the way the book prints it on p.99 —

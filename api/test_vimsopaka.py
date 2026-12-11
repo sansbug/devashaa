@@ -444,5 +444,28 @@ except ValueError:
     check("unknown scheme raises", True)
 
 
+
+
+# --- 2026-12-11: the page image of the table on printed p.97 -----------------
+print("\nThe Saptha Varga column as the page image prints it (p.97):")
+from vimsopaka import SAPTAVARGA_PAGE_IMAGE
+_w = swaviswa("saptavarga", SAPTAVARGA_PAGE_IMAGE["reading"])
+check("Rasi 5, Hora 2, Drekkana 3, Navamsa 2.5, Dvadasamsa 4.5, Trimsamsa 2, Saptamsa 1",
+      [_w[k] for k in ("D1", "D2", "D3", "D9", "D12", "D30", "D7")] == [5.0, 2.0, 3.0, 2.5, 4.5, 2.0, 1.0])
+import analysis as _an
+_pos = {"sun": 0, "moon": 3, "mars": 0, "mercury": 5, "jupiter": 8, "venus": 6, "saturn": 10}
+_cp = {g: {"longitude": r * 30.0 + 5.0, "rasi": r,
+           "vargas": {k: r for k in SCHEMES["shodasavarga"]}} for g, r in _pos.items()}
+_sig = _an._vimsopaka_signal("mars", _cp["mars"]["vargas"], {g: p["rasi"] for g, p in _cp.items()})
+_sch = _sig["detail"]["schemes"]
+check("the signal carries all four schemes, 6 / 7 / 10 / 16 charts",
+      [s["count"] for s in _sch] == [6, 7, 10, 16])
+check("a planet in its own sign in every chart scores 20 in every scheme",
+      all(near(s["points"], 20.0) for s in _sch), str([s["points"] for s in _sch]))
+check("the headline value is still the Shadvarga one", near(_sig["value"], _sch[0]["points"]))
+check("only the 7-chart row carries the edition note", [bool(s.get("note")) for s in _sch] == [False, True, False, False])
+
+
+
 print("\n" + ("ALL PASS" if not fails else f"FAILURES ({len(fails)}): {fails}"))
 sys.exit(1 if fails else 0)

@@ -109,7 +109,32 @@ def _vimsopaka_signal(graha, varga_signs, rasi_positions):
                            reason=f"no compound relationship available in {key}")
         rungs[key] = rung
 
+    # The other three schemes (vv.17-25), each on the same ladder. The headline
+    # value stays the Shadvarga one. Saptavarga follows the table on printed p.97,
+    # read from the page image (vimsopaka.SAPTAVARGA_PAGE_IMAGE).
+    schemes = []
+    for scheme in ("shadvarga", "saptavarga", "dasavarga", "shodasavarga"):
+        r2, ok = dict(rungs), True
+        for key in vim.SCHEMES[scheme]:
+            if key in r2:
+                continue
+            sign = varga_signs.get(key)
+            rung = None if sign is None else rel.dispositor_relation(graha, sign, rasi_positions)
+            if rung is None:
+                ok = False
+                break
+            r2[key] = rung
+        if not ok:
+            continue
+        reading = vim.SAPTAVARGA_PAGE_IMAGE["reading"] if scheme == "saptavarga" else None
+        o2 = vim.vimsopaka(scheme, {k: r2[k] for k in vim.SCHEMES[scheme]}, saptavarga_reading=reading)
+        row = {"scheme": scheme, "count": len(vim.SCHEMES[scheme]), "points": round(o2["points"], 4),
+               "effect": (o2.get("verdict") or {}).get("effect"), "rows": o2["rows"]}
+        if scheme == "saptavarga":
+            row["note"] = vim.SAPTAVARGA_PAGE_IMAGE["note"]
+        schemes.append(row)
     out = vim.vimsopaka("shadvarga", rungs)
+    out["schemes"] = schemes
     v = out["points"]
     # Two banding schemes come back. `verdict` is the ŚLOKA's own (vv.26-27) and
     # is what we label with — its words carry a citation. `grade` (Poorna,

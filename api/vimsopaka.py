@@ -322,6 +322,21 @@ SAPTAVARGA_READING_EVIDENCE: dict[str, str] = {
     ),
 }
 
+# 2026-12-11: THE PAGE IMAGE SETTLES IT FOR THIS EDITION. The table on Vol I
+# printed p.97 (PDF p.96), read from the scanned page itself and not from its
+# text layer, prints the Saptha Varga column as: Rasi 5.0, Hora 2.0, Drekkana
+# 3.0, Navamsa 2.5, Dvadasamsa 4.5, Trimsamsa 2.0, Saptamsa 1.0, Total 20.0.
+# That is the "sloka_order" reading. The API below still refuses an unnamed
+# reading, so a caller states which one it used. Callers that follow the
+# registered edition pass SAPTAVARGA_PAGE_IMAGE["reading"]. Other editions
+# and later authors put 2.5 on Saptamsa and 4.5 on Navamsa ("ascending_divisor").
+SAPTAVARGA_PAGE_IMAGE = {
+    "reading": "sloka_order",
+    "citation": "R. Santhanam's table, BPHS Vol I printed p.97",
+    "note": ("The 7-chart weights follow the table printed in this edition (p.97): "
+             "Navamsa 2.5 and Dvadasamsa 4.5. Other editions give Saptamsa 2.5 and Navamsa 4.5."),
+}
+
 SCHEMES: dict[str, tuple[str, ...]] = {
     "shadvarga": SHADVARGA,
     "saptavarga": SAPTAVARGA,

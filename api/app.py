@@ -50,6 +50,7 @@ import rao_pointers
 import shadbala_context
 import upagraha
 import shayanadi
+import special_lagna
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -479,6 +480,13 @@ def chart():
             payload["analysis"]["shayanadi"] = shayanadi.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["shayanadi"] = {"error": f"Shayanadi calculation failed: {e}"}
+
+    # Special Lagns (Bhava, Hora, Ghati): BPHS ch.5 vv.1-9 (special_lagna.py).
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["special_lagnas"] = special_lagna.for_chart(result)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["special_lagnas"] = {"error": f"Special Lagn calculation failed: {e}"}
 
     # Navāṁśa (D9) analysis — tier `modern` (C. S. Patel). Computed from the same
     # longitudes; vargottama / pushkara / the 64th navāṁśa / bhāva-sūchaka. Kept

@@ -3642,5 +3642,69 @@ export const CHROME = {
   "sh.note.sub": {
     "en": "The text also gives a sub-state that grades each result. It needs the first syllable of the birth name. This site does not ask for it.",
     "hi": "शास्त्र एक उप-अवस्था भी बताता है जो हर फल की मात्रा तय करती है। उसके लिए जन्म-नाम का पहला अक्षर चाहिए। यह साइट उसे नहीं पूछती।"
+  },
+  "sl.title": {
+    "en": "Special Lagns (Bhava, Hora, Ghati)",
+    "hi": "विशेष लग्न (भाव, होरा, घटी)"
+  },
+  "sl.lead": {
+    "en": "These three points start at Surya's place at sunrise. Each moves at its own fixed speed until the birth.",
+    "hi": "ये तीन बिंदु सूर्योदय के समय सूर्य की स्थिति से शुरू होते हैं। हर एक जन्म तक अपनी तय गति से चलता है।"
+  },
+  "sl.col.point": {
+    "en": "Lagn",
+    "hi": "लग्न"
+  },
+  "sl.col.place": {
+    "en": "Place",
+    "hi": "स्थिति"
+  },
+  "sl.col.speed": {
+    "en": "Speed",
+    "hi": "गति"
+  },
+  "sl.col.planet": {
+    "en": "Planet",
+    "hi": "ग्रह"
+  },
+  "sl.col.lagna": {
+    "en": "Lagn",
+    "hi": "लग्न"
+  },
+  "sl.or": {
+    "en": "or",
+    "hi": "या"
+  },
+  "sl.speed.bhava": {
+    "en": "One Raashi in 2 hours",
+    "hi": "2 घंटे में एक राशि"
+  },
+  "sl.speed.hora": {
+    "en": "One Raashi in 1 hour",
+    "hi": "1 घंटे में एक राशि"
+  },
+  "sl.speed.ghati": {
+    "en": "One Raashi in 24 minutes",
+    "hi": "24 मिनट में एक राशि"
+  },
+  "sl.houses": {
+    "en": "Each planet's house, counted from each Lagn",
+    "hi": "हर लग्न से गिना गया हर ग्रह का भाव"
+  },
+  "sl.use.title": {
+    "en": "How the sage asks you to use these",
+    "hi": "ऋषि इनका उपयोग कैसे करने को कहते हैं"
+  },
+  "sl.note.noresult": {
+    "en": "This chapter states no result for these Lagns. The table gives the house counts only.",
+    "hi": "यह अध्याय इन लग्नों का कोई फल नहीं बताता। तालिका में केवल भाव की गिनती है।"
+  },
+  "sl.note.time": {
+    "en": "Ghati Lagn changes Raashi every 24 minutes of birth time. Check the birth time before you rely on it.",
+    "hi": "घटी लग्न जन्म-समय के हर 24 मिनट पर राशि बदलता है। इस पर भरोसा करने से पहले जन्म-समय जाँच लें।"
+  },
+  "sl.note.sunrise": {
+    "en": "Sunrise is taken as the centre of the Sun's disc with refraction. That choice is ours. Another program can differ by a few degrees.",
+    "hi": "सूर्योदय सूर्य-बिंब के केंद्र से, अपवर्तन सहित, लिया गया है। यह चुनाव हमारा है। दूसरे सॉफ़्टवेयर में कुछ अंश का अंतर हो सकता है।"
   }
 }

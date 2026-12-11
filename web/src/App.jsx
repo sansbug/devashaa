@@ -14,6 +14,7 @@ import PlanetMatrix from './PlanetMatrix.jsx'
 import UpagrahaPanel from './UpagrahaPanel.jsx'
 import ShayanadiPanel from './ShayanadiPanel.jsx'
 import SpecialLagnaPanel from './SpecialLagnaPanel.jsx'
+import BhavaBalaPanel from './BhavaBalaPanel.jsx'
 import ExplainPanel from './ExplainPanel.jsx'
 import ReadingGuide, { NAVAMSA_STEP } from './ReadingGuide.jsx'
 import DashaTree from './DashaTree.jsx'
@@ -1269,6 +1270,9 @@ export default function App() {
           )}
           {sec === 'bhava' && chart.analysis && chart.analysis.special_lagnas && !chart.analysis.special_lagnas.error && (
             <SpecialLagnaPanel data={chart.analysis.special_lagnas} namer={namer} />
+          )}
+          {sec === 'bhava' && chart.analysis && chart.analysis.bhava_bala && !chart.analysis.bhava_bala.error && (
+            <BhavaBalaPanel data={chart.analysis.bhava_bala} namer={namer} />
           )}
 
           {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} transit={snap ? null : transit} />}

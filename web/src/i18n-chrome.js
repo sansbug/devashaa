@@ -3738,5 +3738,85 @@ export const CHROME = {
   "signalstack.schemes.saptanote": {
     "en": "The 7-chart weights follow the table printed in this edition. Other editions weigh the Navamsa and the Saptamsa differently.",
     "hi": "7 वर्ग के भार इस संस्करण में छपी तालिका के अनुसार हैं। दूसरे संस्करण नवांश और सप्तांश को अलग भार देते हैं।"
+  },
+  "bb.title": {
+    "en": "Strength of each house (Bhava Bala)",
+    "hi": "हर भाव का बल (भाव बल)"
+  },
+  "bb.lead": {
+    "en": "The strength of a house has five parts. Each part is shown beside the sum.",
+    "hi": "भाव के बल के पाँच भाग हैं। हर भाग जोड़ के साथ दिखाया गया है।"
+  },
+  "bb.col.house": {
+    "en": "House",
+    "hi": "भाव"
+  },
+  "bb.col.sign": {
+    "en": "Sign",
+    "hi": "राशि"
+  },
+  "bb.col.lord": {
+    "en": "Lord",
+    "hi": "स्वामी"
+  },
+  "bb.col.lordstrength": {
+    "en": "Lord's strength",
+    "hi": "स्वामी का बल"
+  },
+  "bb.col.direction": {
+    "en": "Direction",
+    "hi": "दिशा"
+  },
+  "bb.col.aspects": {
+    "en": "Aspects",
+    "hi": "दृष्टि"
+  },
+  "bb.col.occupants": {
+    "en": "Planets in it",
+    "hi": "भाव में ग्रह"
+  },
+  "bb.col.daynight": {
+    "en": "Day or night",
+    "hi": "दिन या रात"
+  },
+  "bb.col.total": {
+    "en": "Sum",
+    "hi": "जोड़"
+  },
+  "bb.col.rupa": {
+    "en": "In rupa",
+    "hi": "रूप में"
+  },
+  "bb.note.unit": {
+    "en": "The numbers are in virupa. Sixty virupa make one rupa.",
+    "hi": "अंक विरूप में हैं। साठ विरूप का एक रूप होता है।"
+  },
+  "bb.note.parts": {
+    "en": "Guru or Budh in a house adds one rupa. Shani, Mangal or Surya in it takes one rupa away.",
+    "hi": "भाव में गुरु या बुध एक रूप जोड़ते हैं। शनि, मंगल या सूर्य एक रूप घटाते हैं।"
+  },
+  "bb.note.noverdict": {
+    "en": "The text gives a house no pass mark. So this table calls no house strong or weak.",
+    "hi": "ग्रंथ भाव के लिए कोई न्यूनतम अंक नहीं देता। इसलिए यह तालिका किसी भाव को बली या निर्बल नहीं कहती।"
+  },
+  "bb.note.middles": {
+    "en": "The middle of each house is the Shripati one. The lord's strength is its six-fold strength shown on this site.",
+    "hi": "हर भाव का मध्य श्रीपति पद्धति का है। स्वामी का बल इसी साइट पर दिखाया गया षड्बल है।"
+  },
+  "bb.note.twilight": {
+    "en": "The verse also adds strength for a birth at twilight. It gives twilight no length, so that part is not applied.",
+    "hi": "श्लोक संध्या के जन्म पर भी बल जोड़ता है। वह संध्या की अवधि नहीं बताता, इसलिए वह भाग नहीं जोड़ा गया।"
+  },
+  "bb.note.uncertain": {
+    "en": "This birth is within minutes of sunrise or sunset. The day or night part is left out.",
+    "hi": "यह जन्म सूर्योदय या सूर्यास्त के कुछ मिनट के भीतर है। दिन या रात का भाग छोड़ दिया गया है।"
+  },
+  "bb.note.scorpio": {
+    "en": "This edition does not say how Vrishchik rises. A house in Vrishchik gets no day or night part.",
+    "hi": "यह संस्करण नहीं बताता कि वृश्चिक कैसे उदय होती है। वृश्चिक के भाव को दिन या रात का भाग नहीं मिलता।"
+  },
+  "bb.note.moved": {
+    "en": "{g} is counted in house {a} by sign. By the Chalit chart it sits in house {b}.",
+    "hi": "{g} राशि के अनुसार भाव {a} में गिना गया है। चलित कुंडली में वह भाव {b} में है।"
   }
 }

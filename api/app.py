@@ -51,6 +51,7 @@ import shadbala_context
 import upagraha
 import shayanadi
 import special_lagna
+import bhava_bala
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -487,6 +488,13 @@ def chart():
             payload["analysis"]["special_lagnas"] = special_lagna.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["special_lagnas"] = {"error": f"Special Lagn calculation failed: {e}"}
+
+    # Bhava Bala, the strength of each house: BPHS ch.27 vv.26-31 (bhava_bala.py).
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["bhava_bala"] = bhava_bala.for_chart(result, _sb_verdict)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["bhava_bala"] = {"error": f"Bhava Bala calculation failed: {e}"}
 
     # Navāṁśa (D9) analysis — tier `modern` (C. S. Patel). Computed from the same
     # longitudes; vargottama / pushkara / the 64th navāṁśa / bhāva-sūchaka. Kept

@@ -4218,5 +4218,21 @@ export const CHROME = {
   "drg.other": {
     "en": "Some programs give each sign the years of Chara Dasha instead. Some also list a movable sign's aspected signs in the opposite order.",
     "hi": "कुछ सॉफ़्टवेयर इसकी जगह हर राशि को चर दशा के वर्ष देते हैं। कुछ चर राशि की दृष्ट राशियों को उलटे क्रम में भी रखते हैं।"
+  },
+  "padaedge.lead": {
+    "en": "These sit within one arc-minute of the line between two padas. Another program can show the other pada.",
+    "hi": "ये दो चरणों के बीच की रेखा से एक कला के भीतर हैं। दूसरा सॉफ़्टवेयर दूसरा चरण दिखा सकता है।"
+  },
+  "padaedge.same": {
+    "en": "pada {pada} here, pada {across} across the line.",
+    "hi": "यहाँ चरण {pada}, रेखा के पार चरण {across}।"
+  },
+  "padaedge.next": {
+    "en": "pada {pada} here, pada {across} of the next Nakshatr across the line.",
+    "hi": "यहाँ चरण {pada}, रेखा के पार अगले नक्षत्र का चरण {across}।"
+  },
+  "padaedge.previous": {
+    "en": "pada {pada} here, pada {across} of the Nakshatr before across the line.",
+    "hi": "यहाँ चरण {pada}, रेखा के पार पिछले नक्षत्र का चरण {across}।"
   }
 }

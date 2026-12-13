@@ -16,6 +16,7 @@ import { useLang } from './LangContext.jsx'
 import { Bubble } from './DashaGlyphs.jsx'
 import { BhavaHoverCard } from './RasiChart.jsx'
 import { lordPlacement } from './LordMark.jsx'
+import { padaEdge } from './padaedge.js'
 
 /** Written out, never as ¼ ½ ¾ — the vulgar-fraction glyphs draw their
  *  numerals at half height, and ¼ vs ¾ is the one thing a reader must tell apart. */
@@ -162,6 +163,24 @@ function PositionsCard({ ordered, lagna, namer, onHoverSign }) {
           </>
         )}
       </table>
+      {(() => {
+        // A planet within one arc-minute of a pada line: another program can show the other pada.
+        const edges = ordered.map((x) => ({ x, e: padaEdge(x.longitude) })).filter((r) => r.e)
+        if (!edges.length) return null
+        return (
+          <div className="dk-note" id="rg-padaedge">
+            <p className="up-note">{t('padaedge.lead')}</p>
+            <ul className="up-note">
+              {edges.map(({ x, e }) => (
+                <li key={x.key}>
+                  <strong>{namer.graha(x)}</strong>{': '}
+                  {t(`padaedge.${e.nakshatra}`).replace('{pada}', e.pada).replace('{across}', e.across)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      })()}
       <p className="dk-note dk-nak-key">
         <span className="dk-nak good">{t('deck.nak.good', 'Soft, light, fixed or mutable')}</span>
         {' · '}<span className="dk-nak mixed">{t('deck.nak.mixed', 'Mixed')}</span>

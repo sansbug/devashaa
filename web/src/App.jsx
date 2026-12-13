@@ -665,7 +665,8 @@ export default function App() {
   const slowCast = useSlow(busy)
   // The landing page: nothing cast, nothing loading.
   const landing = !chart && !busy
-  const formHidden = simple && !formOpen && !error && (chart || busy)
+  // Once a chart is cast, the birth form folds away (both views). The name opens it again.
+  const formHidden = !formOpen && !error && (chart || busy)
   // In the simple view no analysis section is open.
   const sec = simple ? null : section
   const simpleStyle = style === 'south' ? 'south' : 'north'
@@ -909,7 +910,16 @@ export default function App() {
           {!simple && (
           <section className="meta" id="rg-positions">
             <div className="meta-head">
-              <h2>{chart.name || t('sv.chart', 'Your chart')}</h2>
+              <h2>
+                {snap ? (chart.name || t('sv.chart', 'Your chart')) : (
+                  <button type="button" className="meta-name" aria-expanded={formOpen}
+                          title={t('form.edit', 'Show the birth details')}
+                          onClick={() => setFormOpen((o) => !o)}>
+                    {chart.name || t('sv.chart', 'Your chart')}
+                    <span className="meta-name-caret" aria-hidden="true">{formOpen ? '▴' : '▾'}</span>
+                  </button>
+                )}
+              </h2>
               {snap && <div className="rg-open-wrap">{watchButton}<ModeSwitch mode={mode} setMode={setMode} /></div>}
               {!snap && (
               <div className="rg-open-wrap">

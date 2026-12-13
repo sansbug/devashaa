@@ -101,6 +101,7 @@ const MANUAL = {
   'sv.ref.show': { en: 'Browse the 12 Raashis and 27 Nakshatrs', hi: '12 राशियाँ और 27 नक्षत्र देखें' },
   'sv.ref.hide': { en: 'Hide the reference', hi: 'संदर्भ छिपाएँ' },
   'sv.new': { en: 'New chart', hi: 'नई कुंडली' },
+  'form.edit': { en: 'Show the birth details', hi: 'जन्म-विवरण दिखाएँ' },
   'sv.north': { en: 'North', hi: 'उत्तर' },
   'sv.south': { en: 'South', hi: 'दक्षिण' },
   'sv.sum.title': { en: 'Your personal chart summary', hi: 'आपकी कुंडली का सार' },

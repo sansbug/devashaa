@@ -14,6 +14,10 @@
    hairline rules: no wash behind the page, no glow, no gradients. The hairline
    (--line) is decorative here, so the charts — where a rule IS the data — get a
    darker one of their own (see the Clean overrides at the end of this file). */
+/* Tile borders (owner 2026-12-13: darker, so each tile stands out). Mixed from the theme's own
+   ink and line, so every theme gets a darker edge of its own colour. */
+:root { --tile-line: color-mix(in srgb, var(--ink) 38%, var(--line)); }
+
 :root,
 :root[data-theme='clean'] {
   color-scheme: light;
@@ -347,7 +351,7 @@ header { text-align: center; margin-bottom: 2rem; }
 /* --- form --- */
 .birth-form {
   display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  align-items: end; background: var(--panel); border: 1px solid var(--line);
+  align-items: end; background: var(--panel); border: 1px solid var(--tile-line);
   border-radius: 10px; padding: 1.1rem 1.25rem 1.5rem;
   box-shadow: var(--glow, none);
 }
@@ -401,19 +405,22 @@ header { text-align: center; margin-bottom: 2rem; }
 }
 
 /* --- result --- */
-.result { margin-top: 2rem; display: grid; gap: 1.5rem; }
+.result { margin-top: .35rem; display: grid; gap: .35rem; }
 /* Grid items default to min-width:auto, so a wide table stretches its section and
    scrolls the whole PAGE sideways instead of scrolling inside .scroll. This lets
    them shrink so overflow-x actually engages. */
 .result > section { min-width: 0; }
 section.meta, .chart-panel, .table-panel {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem;
+  background: var(--panel); border: 1px solid var(--tile-line); border-radius: 10px; padding: 1.25rem;
   /* Opt-in bloom: themes that want to look lit set --glow; the rest inherit
      `none` and are visually unchanged. */
   box-shadow: var(--glow, none);
 }
 /* Headings track body weight — a fixed 400 would render LIGHTER than 600 body
    text on the light themes, which reads as a mistake. */
+.meta-name { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: baseline; gap: .35rem; }
+.meta-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta-name-caret { font-size: .7em; opacity: .7; }
 .meta h2 { margin: 0 0 .8rem; font-weight: var(--text-weight, 400); color: var(--accent); }
 .meta dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; margin: 0; }
 .meta dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }

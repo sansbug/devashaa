@@ -3838,7 +3838,12 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .lz-table td { white-space: normal; vertical-align: top; }
 
 /* Birth particulars and the Hindu calendar at birth */
-.bp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem 1.6rem; }
+.bp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem 1.2rem; }
 .bp-cols h4, .nb-planet h4 { margin: .2rem 0 .4rem; font-size: .9rem; font-weight: 600; }
-.bp-table th { text-align: left; font-weight: 400; color: var(--dim); }
-.bp-table td { font-variant-numeric: tabular-nums; }
+.bp-cols h4 { margin: 0 0 .25rem; font-size: .8rem; }
+/* Owner 2026-12-13: compact, smaller, no capitals. */
+.bp-panel .bp-table { font-size: .74rem; }
+.bp-panel .bp-table th, .bp-panel .bp-table td { padding: .14rem .45rem; line-height: 1.3; }
+.bp-panel .bp-table th { text-align: left; font-weight: 400; color: var(--dim); text-transform: none; letter-spacing: 0; font-size: .74rem; width: 1%; white-space: nowrap; }
+.bp-panel .bp-table td { font-variant-numeric: tabular-nums; }
+.bp-panel .up-note { font-size: .7rem; margin: .15rem 0; }

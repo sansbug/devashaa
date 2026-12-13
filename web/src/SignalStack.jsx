@@ -45,6 +45,7 @@ const TITLE = {
 const BAR = {
   vimsopaka: (s) => (typeof s.value === 'number' ? s.value / 20 : null),
   uccha_bala: (s) => (typeof s.value === 'number' ? s.value : null),
+  ishta_kashta: (s) => (typeof s.value === 'number' ? s.value / 60 : null),
 }
 
 const pretty = (v) =>

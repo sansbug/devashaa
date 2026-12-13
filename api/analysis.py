@@ -314,9 +314,11 @@ def graha_signals(graha, chart_positions, lagna, functional_row=None):
     sigs.append(_signal(
         "ishta_kashta", "BPHS Vol I ch.28 vv.2-6", scale="0-60",
         available=False,
-        reason=("Computable for Sūrya and Chandra, since vv.3-4 give their Cheṣṭā "
-                "Kendra directly. It is not yet implemented."
-                if graha in ("sun", "moon") else
+        # ishta_kashta.apply() (app.py) replaces this row for the seven planets.
+        # What is left is the nodes, or a chart whose Shadbala failed.
+        reason=("No debilitation point is given for Rāhu and Ketu, so there are no "
+                "exaltation rays to start from."
+                if d is None else
                 "Cheṣṭā Raśmi needs the graha's Seeghrocha, which BPHS never "
                 "tabulates. Only Sūrya and Chandra avoid it (vv.3-4)."),
     ))

@@ -53,6 +53,7 @@ import shayanadi
 import special_lagna
 import bhava_bala
 import lajjitadi
+import ishta_kashta
 import study as study_mod
 from rasis import all_rasis, rasi
 from geocode import search, timezone_at, database_status
@@ -489,6 +490,13 @@ def chart():
             payload["analysis"]["special_lagnas"] = special_lagna.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["special_lagnas"] = {"error": f"Special Lagn calculation failed: {e}"}
+
+    # Ishta and Kashta, each planet's good and bad share: BPHS ch.28 vv.2-6.
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            ishta_kashta.apply(payload["analysis"], result, _sb_verdict)
+        except Exception:  # noqa: BLE001 - the row then stays marked unavailable
+            pass
 
     # Deeptadi and Lajjitadi states: BPHS ch.45 vv.7-29 (lajjitadi.py).
     if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:

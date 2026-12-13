@@ -16,6 +16,7 @@ import ShayanadiPanel from './ShayanadiPanel.jsx'
 import SpecialLagnaPanel from './SpecialLagnaPanel.jsx'
 import BhavaBalaPanel from './BhavaBalaPanel.jsx'
 import LajjitadiPanel from './LajjitadiPanel.jsx'
+import AshtakaShodhanaPanel from './AshtakaShodhanaPanel.jsx'
 import ExplainPanel from './ExplainPanel.jsx'
 import ReadingGuide, { NAVAMSA_STEP } from './ReadingGuide.jsx'
 import DashaTree from './DashaTree.jsx'
@@ -1277,6 +1278,9 @@ export default function App() {
           )}
           {sec === 'bhava' && chart.analysis && chart.analysis.bhava_bala && !chart.analysis.bhava_bala.error && (
             <BhavaBalaPanel data={chart.analysis.bhava_bala} namer={namer} />
+          )}
+          {sec === 'bhava' && chart.analysis && chart.analysis.ashtaka_shodhana && !chart.analysis.ashtaka_shodhana.error && (
+            <AshtakaShodhanaPanel data={chart.analysis.ashtaka_shodhana} namer={namer} />
           )}
 
           {sec === 'yogrin' && <YogRinPanel chart={chart} namer={namer} transit={snap ? null : transit} />}

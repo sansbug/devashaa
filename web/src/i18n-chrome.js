@@ -4006,5 +4006,69 @@ export const CHROME = {
   "lz.note.nodes": {
     "en": "Rahu and Ketu get no state here. No friendships are given for them.",
     "hi": "राहु और केतु को यहाँ कोई अवस्था नहीं मिलती। उनकी मित्रता नहीं दी गई है।"
+  },
+  "as.title": {
+    "en": "Ashtakavarga: the two reductions and the Pinda",
+    "hi": "अष्टकवर्ग: दो शोधन और पिंड"
+  },
+  "as.lead": {
+    "en": "Each planet has points in every Raashi. The text reduces them in two steps. Then it weighs what is left.",
+    "hi": "हर ग्रह के हर राशि में अंक होते हैं। ग्रंथ उन्हें दो चरणों में घटाता है। फिर जो बचता है उसे तौलता है।"
+  },
+  "as.col.planet": {
+    "en": "Planet",
+    "hi": "ग्रह"
+  },
+  "as.col.step": {
+    "en": "Step",
+    "hi": "चरण"
+  },
+  "as.step.before": {
+    "en": "Points",
+    "hi": "अंक"
+  },
+  "as.step.trikona": {
+    "en": "After the trine reduction",
+    "hi": "त्रिकोण शोधन के बाद"
+  },
+  "as.step.ekadhipatya": {
+    "en": "After the one-lord reduction",
+    "hi": "एकाधिपत्य शोधन के बाद"
+  },
+  "as.note.dot": {
+    "en": "A dot marks a Raashi that holds one of the seven planets.",
+    "hi": "बिंदु उस राशि को दिखाता है जिसमें सात ग्रहों में से कोई है।"
+  },
+  "as.pinda.title": {
+    "en": "The Pinda of each planet",
+    "hi": "हर ग्रह का पिंड"
+  },
+  "as.pinda.lead": {
+    "en": "Each number left is multiplied by the measure of its Raashi. A number in a Raashi with a planet is also multiplied by that planet's measure.",
+    "hi": "हर बचे अंक को उसकी राशि के मान से गुणा किया जाता है। जिस राशि में ग्रह है, वहाँ का अंक उस ग्रह के मान से भी गुणा होता है।"
+  },
+  "as.col.rasi": {
+    "en": "Raashi Pinda",
+    "hi": "राशि पिंड"
+  },
+  "as.col.graha": {
+    "en": "Graha Pinda",
+    "hi": "ग्रह पिंड"
+  },
+  "as.col.yoga": {
+    "en": "Yog Pinda",
+    "hi": "योग पिंड"
+  },
+  "as.col.lagna": {
+    "en": "Yog Pinda, Lagn counted",
+    "hi": "योग पिंड, लग्न गिनकर"
+  },
+  "as.col.virgo": {
+    "en": "Yog Pinda, Kanya as 5",
+    "hi": "योग पिंड, कन्या 5 मानकर"
+  },
+  "as.note.use": {
+    "en": "This page shows the numbers only. It draws no result from them.",
+    "hi": "यह पृष्ठ केवल अंक दिखाता है। यह उनसे कोई फल नहीं निकालता।"
   }
 }

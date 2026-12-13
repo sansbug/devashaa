@@ -53,6 +53,7 @@ import shayanadi
 import special_lagna
 import bhava_bala
 import lajjitadi
+import ashtaka_shodhana
 import ishta_kashta
 import study as study_mod
 from rasis import all_rasis, rasi
@@ -497,6 +498,13 @@ def chart():
             ishta_kashta.apply(payload["analysis"], result, _sb_verdict)
         except Exception:  # noqa: BLE001 - the row then stays marked unavailable
             pass
+
+    # Ashtakavarga reductions and Pinda: BPHS Vol II chs 67-69 (ashtaka_shodhana.py).
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            payload["analysis"]["ashtaka_shodhana"] = ashtaka_shodhana.for_chart(result)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["ashtaka_shodhana"] = {"error": f"Ashtakavarga reduction failed: {e}"}
 
     # Deeptadi and Lajjitadi states: BPHS ch.45 vv.7-29 (lajjitadi.py).
     if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:

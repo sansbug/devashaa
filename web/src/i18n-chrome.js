@@ -4070,5 +4070,21 @@ export const CHROME = {
   "as.note.use": {
     "en": "This page shows the numbers only. It draws no result from them.",
     "hi": "यह पृष्ठ केवल अंक दिखाता है। यह उनसे कोई फल नहीं निकालता।"
+  },
+  "signalstack.schemes.across": {
+    "en": "Across the edge",
+    "hi": "किनारे के पार"
+  },
+  "edge.lead": {
+    "en": "In this chart these sit within one arc-minute of a division edge. Another program can show them in the sign named here.",
+    "hi": "इस कुंडली में ये किसी विभाग के किनारे से एक कला के भीतर हैं। दूसरा सॉफ़्टवेयर इन्हें यहाँ लिखी राशि में दिखा सकता है।"
+  },
+  "edge.lagna": {
+    "en": "Lagn",
+    "hi": "लग्न"
+  },
+  "shadbala.edge": {
+    "en": "The strength by place uses the divisional signs. These planets sit within one arc-minute of a division edge, so another program can give a different figure:",
+    "hi": "स्थान बल वर्ग राशियों से निकलता है। ये ग्रह किसी विभाग के किनारे से एक कला के भीतर हैं, इसलिए दूसरा सॉफ़्टवेयर अलग अंक दे सकता है:"
   }
 }

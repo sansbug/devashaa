@@ -32,7 +32,7 @@ export default function ShayanadiPanel({ data, namer }) {
   return (
     <section className="table-panel up-panel" id="rg-shayanadi" aria-label={t('sh.title')}>
       <h3>{t('sh.title')}</h3>
-      <p className="rc-note">{t('sh.lead')}</p>
+      <p className="up-note">{t('sh.lead')}</p>
 
       <div className="mp-scroll">
         <table className="mp-table up-table">

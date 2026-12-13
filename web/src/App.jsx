@@ -1249,7 +1249,7 @@ export default function App() {
           )}
 
           {sec === 'strength' && chart.shadbala && !chart.shadbala.error && chart.shadbala.grahas && (
-            <ShadbalaPanel data={chart.shadbala} namer={namer} />
+            <ShadbalaPanel data={chart.shadbala} namer={namer} edges={chart.analysis && chart.analysis.varga_edges} />
           )}
 
           {sec === 'strength' && chart.motion && !chart.motion.error && (

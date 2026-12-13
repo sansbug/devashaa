@@ -107,8 +107,11 @@ function StrengthBars({ grahas, namer }) {
   )
 }
 
-export default function ShadbalaPanel({ data, namer }) {
+export default function ShadbalaPanel({ data, namer, edges }) {
   const { t } = useLang()
+  // Planets within one arc-minute of the edge of a division the place strength uses.
+  const SB_VARGAS = ['D1', 'D2', 'D3', 'D7', 'D9', 'D12', 'D30']
+  const onEdge = Object.entries(edges || {}).filter(([k, m]) => k !== 'lagna' && k !== 'rahu' && k !== 'ketu' && m && SB_VARGAS.some((v) => m[v] !== undefined)).map(([k]) => k)
   if (!data || data.error || !data.grahas) return null
   const { grahas, kala_components: kc, sthana_components: sc, method } = data
   const order = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn']
@@ -249,6 +252,9 @@ export default function ShadbalaPanel({ data, namer }) {
         </div>
       </details>
 
+      {onEdge.length > 0 && (
+        <p className="up-note" id="rg-sbedge">{t('shadbala.edge')} {onEdge.map((k) => namer.grahaKey(k)).join(', ')}</p>
+      )}
       <p className="sb-foot">
         {t('shadbala.foot.lead')}{' '}
         <Cite className="src" detail={method?.cheshta_note}>{t('shadbala.foot.cite1')}</Cite>{' '}

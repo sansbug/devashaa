@@ -109,6 +109,7 @@ function Row({ sig }) {
         <table className="sig-working sig-schemes">
           <thead>
             <tr><th>{t('signalstack.schemes.scheme')}</th><th className="num">{t('signalstack.schemes.points')}</th>
+                {sig.detail.edge && <th className="num">{t('signalstack.schemes.across')}</th>}
                 <th>{t('signalstack.schemes.effect')}</th></tr>
           </thead>
           <tbody>
@@ -116,6 +117,7 @@ function Row({ sig }) {
               <tr key={r.scheme}>
                 <td>{t(`signalstack.schemes.${r.scheme}`)}</td>
                 <td className="num">{pretty(r.points)}</td>
+                {sig.detail.edge && <td className="num">{r.points_across === undefined || r.points_across === null ? '–' : pretty(r.points_across)}</td>}
                 <td>{r.effect}</td>
               </tr>
             ))}

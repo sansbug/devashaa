@@ -38,6 +38,7 @@ from __future__ import annotations
 import dignity
 import relationships as rel
 import vimsopaka as vim
+import vargas as vargas_mod
 import avastha as av
 import drishti as dr
 import functional as fn
@@ -73,7 +74,12 @@ def _signal(name, citation, value=None, scale=None, label=None,
     }
 
 
-def _vimsopaka_signal(graha, varga_signs, rasi_positions):
+EDGE_FLAG = ("This planet is within one arc-minute of the edge of a division. "
+             "Another program can place it on the other side. "
+             "Its divisional signs and these points then change.")
+
+
+def _vimsopaka_signal(graha, varga_signs, rasi_positions, lon=None):
     """Viṁśopaka bala — the headline number, ch.7 vv.17-27.
 
     Uses the COMPOUND relationship of the graha with each division's lord, which
@@ -135,6 +141,28 @@ def _vimsopaka_signal(graha, varga_signs, rasi_positions):
         schemes.append(row)
     out = vim.vimsopaka("shadvarga", rungs)
     out["schemes"] = schemes
+
+    # A planet within one arc-minute of a division's edge: say so, and carry the
+    # points it would have on the other side (vargas.edge_sensitivity).
+    edge = None if lon is None else vargas_mod.edge_sensitivity(lon, vim.SCHEMES["shodasavarga"])
+    if edge:
+        across_signs = {k: vargas_mod.varga_sign(k, edge["longitude_across"])
+                        for k in vim.SCHEMES["shodasavarga"]}
+        across_rasi = dict(rasi_positions)
+        across_rasi[graha] = across_signs.get("D1", rasi_positions.get(graha))
+        for row in schemes:
+            try:
+                r3 = {k: rel.dispositor_relation(graha, across_signs[k], across_rasi)
+                      for k in vim.SCHEMES[row["scheme"]]}
+                if None in r3.values():
+                    continue
+                reading = vim.SAPTAVARGA_PAGE_IMAGE["reading"] if row["scheme"] == "saptavarga" else None
+                row["points_across"] = round(
+                    vim.vimsopaka(row["scheme"], r3, saptavarga_reading=reading)["points"], 4)
+            except Exception:  # noqa: BLE001 - the note still stands without the figure
+                pass
+        out["edge"] = {"changed": sorted(edge["changed"]), "tolerance_arcmin": edge["tolerance_arcmin"]}
+        flags.append(EDGE_FLAG)
     v = out["points"]
     # Two banding schemes come back. `verdict` is the ŚLOKA's own (vv.26-27) and
     # is what we label with — its words carry a citation. `grade` (Poorna,
@@ -259,7 +287,7 @@ def graha_signals(graha, chart_positions, lagna, functional_row=None):
     varga_signs = chart_positions[graha]["vargas"]
     rasi_positions = {g: p["rasi"] for g, p in chart_positions.items()}
 
-    sigs = [_vimsopaka_signal(graha, varga_signs, rasi_positions)]
+    sigs = [_vimsopaka_signal(graha, varga_signs, rasi_positions, lon)]
     sigs += _avastha_signals(graha, lon)
     if functional_row is not None:
         sigs.append(_functional_signal(functional_row))

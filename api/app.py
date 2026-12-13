@@ -499,6 +499,21 @@ def chart():
         except Exception:  # noqa: BLE001 - the row then stays marked unavailable
             pass
 
+    # Planets (and the Lagn) within one arc-minute of a division's edge, with the
+    # sign each would hold on the other side (vargas.edge_sensitivity). No rule
+    # of a text: it marks where a small difference of ayanamsa decides the sign.
+    if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
+        try:
+            import vargas as _vg
+            edges = {}
+            for key, lon in [(g.key, g.longitude) for g in result.grahas] + [("lagna", result.lagna_longitude)]:
+                e = _vg.edge_sensitivity(lon)
+                if e:
+                    edges[key] = {k: v[1] for k, v in e["changed"].items()}
+            payload["analysis"]["varga_edges"] = edges
+        except Exception:  # noqa: BLE001 - a note only; the chart stands without it
+            pass
+
     # Ashtakavarga reductions and Pinda: BPHS Vol II chs 67-69 (ashtaka_shodhana.py).
     if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
         try:

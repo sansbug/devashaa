@@ -82,7 +82,15 @@ AS_DIK = {"sun": 7.79, "moon": 15.65, "mars": 14.69, "mercury": 25.15,
           "jupiter": 43.32, "venus": 37.16, "saturn": 46.39}
 AS_NAISARGIKA = {"sun": 60.0, "moon": 51.42, "mars": 17.16, "mercury": 25.74,
                  "jupiter": 34.26, "venus": 42.84, "saturn": 8.58}
-AS_CHESHTA_AGREEING = {"mars": 30.35, "saturn": 5.57}
+AS_CHESHTA_AGREEING = {"saturn": 5.57}
+# Mars: AstroSage prints 30.35. Mars's mean place (Makar/Kumbh) and true place
+# (Mesh) straddle 0 Aries here. Halving their plain sum gives a point 180 degrees
+# from their middle, and the folded kendra becomes 180 minus the right one:
+# 90.8 instead of 89.2. The engine did the same until 2026-12-13. The strength
+# must not depend on where 0 Aries falls (test_audit_fixes pins that), so the
+# middle is now taken the short way round. Pinned so nobody moves it back.
+OUR_CHESHTA_MARS = 29.73
+AS_CHESHTA_MARS_PLAIN_SUM = 30.35
 AS_SATURN_DRIK = 13.34                                     # ours is negative: documented fork
 AS_HORA_GOES_TO = "saturn"                                 # ours: jupiter (equal 24ths)
 
@@ -234,6 +242,10 @@ def test_shadbala_components_that_should_agree():
         _close(f"naisargika {k}", g[k]["naisargika"], want, 0.05)
     for k, want in AS_CHESHTA_AGREEING.items():
         _close(f"cheṣṭā {k}", g[k]["cheshta"], want, 0.2)
+    _close("cheṣṭā mars (ours; AstroSage 30.35 — plain sum across 0 Aries)",
+           g["mars"]["cheshta"], OUR_CHESHTA_MARS, 0.05)
+    # the two differ by exactly the mirror about 90 degrees of kendra (30 virupa)
+    assert abs((60.0 - g["mars"]["cheshta"]) - AS_CHESHTA_MARS_PLAIN_SUM) < 0.2
     # §4 — the Sun's sthāna differs because the Sun is on a varga cusp (see
     # test_sun_sits_on_a_varga_cusp). Pin OUR value so drift is visible.
     _close("sthāna sun (ours; AstroSage 199.37 — cusp, see §4)", g["sun"]["sthana"], 244.38, 0.1)

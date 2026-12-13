@@ -208,6 +208,32 @@ def varga_sign(key: str, sidereal_longitude: float) -> int:
     return VARGA_BY_KEY[key](sign, deg)
 
 
+# One arc-minute. Lahiri as computed by different programs differs by less
+# than this, so a planet this close to an edge can sit on either side of it.
+EDGE_TOLERANCE_DEG = 1.0 / 60.0
+
+
+def edge_sensitivity(sidereal_longitude: float, keys=None,
+                     tolerance: float = EDGE_TOLERANCE_DEG) -> dict | None:
+    """Which divisional signs change if the longitude moves by `tolerance`.
+
+    Returns None when none does. Otherwise {"direction": +1 or -1, "tolerance_arcmin",
+    "changed": {key: [sign now, sign across the edge]}} for the nearer side that
+    changes anything. No rule of any text: it only reports how close a planet is
+    to the edge of a division, where a small difference of ayanamsa decides.
+    """
+    keys = list(keys) if keys else [k for k, _, _, _ in VARGAS]
+    here = {k: varga_sign(k, sidereal_longitude) for k in keys}
+    for direction in (+1, -1):
+        lon = (sidereal_longitude + direction * tolerance) % 360.0
+        changed = {k: [here[k], varga_sign(k, lon)] for k in keys
+                   if varga_sign(k, lon) != here[k]}
+        if changed:
+            return {"direction": direction, "tolerance_arcmin": round(tolerance * 60.0, 3),
+                    "changed": changed, "longitude_across": lon}
+    return None
+
+
 def all_vargas(sidereal_longitude: float) -> dict[str, int]:
     sign, deg = _split(sidereal_longitude)
     return {key: fn(sign, deg) for key, _, _, fn in VARGAS}

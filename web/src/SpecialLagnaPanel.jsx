@@ -28,7 +28,7 @@ export default function SpecialLagnaPanel({ data, namer }) {
   return (
     <section className="table-panel up-panel" id="rg-speciallagna" aria-label={t('sl.title')}>
       <h3>{t('sl.title')}</h3>
-      <p className="rc-note">{t('sl.lead')}</p>
+      <p className="up-note">{t('sl.lead')}</p>
 
       <div className="mp-scroll">
         <table className="mp-table up-table">

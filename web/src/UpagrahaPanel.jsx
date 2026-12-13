@@ -28,7 +28,7 @@ export default function UpagrahaPanel({ data, namer }) {
   return (
     <section className="table-panel up-panel" id="rg-upagraha" aria-label={t('up.title')}>
       <h3>{t('up.title')}</h3>
-      <p className="rc-note">{t('up.lead')}</p>
+      <p className="up-note">{t('up.lead')}</p>
 
       <div className="mp-scroll">
         <table className="mp-table up-table">

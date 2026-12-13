@@ -234,7 +234,11 @@ def cheshta_bala(true_longs: dict[str, float], mean_longs: dict[str, float],
     for g in CHESHTA_GRAHAS:
         if g not in true_longs:
             continue
-        kendra = (sighrochas[g] - (mean_longs[g] + true_longs[g]) / 2.0) % 360.0
+        # The middle of the mean and the true place, taken the short way round.
+        # A plain (a + b) / 2 is 180 degrees out when the two straddle 0 Aries.
+        gap = (true_longs[g] - mean_longs[g] + 180.0) % 360.0 - 180.0
+        middle = (mean_longs[g] + gap / 2.0) % 360.0
+        kendra = (sighrochas[g] - middle) % 360.0
         if kendra > 180.0:
             kendra = 360.0 - kendra
         out[g] = kendra / 3.0

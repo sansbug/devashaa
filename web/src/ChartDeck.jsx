@@ -307,6 +307,17 @@ export default function ChartDeck({
         </Card>
       </div>
 
+      {(() => {
+        const edges = Object.entries(analysis?.varga_edges || {}).filter(([, m]) => m && m[varga] !== undefined)
+        if (!edges.length) return null
+        return (
+          <p className="up-note" id="rg-vargaedge">
+            {t('edge.lead')}{' '}
+            {edges.map(([k, m]) => `${k === 'lagna' ? t('edge.lagna') : namer.grahaKey(k)}: ${namer.rasi(m[varga])}`).join(' · ')}
+          </p>
+        )
+      })()}
+
       <div className="deck-under">
         {/* ── Houses — the Bhaav texts that used to be the chart's hover card ── */}
         <Card title={t('deck.houses', 'Houses (Bhaavs)')} className="dk-houses"

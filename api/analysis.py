@@ -448,6 +448,13 @@ def analyse(chart_positions, lagna, moon_waxing=None, lagna_d9=None, shadbala=No
     except Exception as e:  # noqa: BLE001
         out["yogas"] = {"error": f"Yoga detection failed: {e}"}
 
+    # Yogs from modern authors: a tier of their own, never in the classical catalogue.
+    try:
+        import modern_yogas
+        out["modern_yogas"] = modern_yogas.build(chart_positions, lagna)
+    except Exception as e:  # noqa: BLE001
+        out["modern_yogas"] = {"error": f"Modern-author Yogs failed: {e}"}
+
     # The neecha-bhanga list: the registered Phaladipika conditions, planet by planet.
     try:
         import neecha_bhanga

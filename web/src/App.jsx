@@ -14,6 +14,7 @@ import PlanetMatrix from './PlanetMatrix.jsx'
 import UpagrahaPanel from './UpagrahaPanel.jsx'
 import BirthParticulars from './BirthParticulars.jsx'
 import NeechaBhanga from './NeechaBhanga.jsx'
+import ModernYogas from './ModernYogas.jsx'
 import ShayanadiPanel from './ShayanadiPanel.jsx'
 import SpecialLagnaPanel from './SpecialLagnaPanel.jsx'
 import BhavaBalaPanel from './BhavaBalaPanel.jsx'
@@ -1268,6 +1269,10 @@ export default function App() {
 
           {sec === 'bhava' && chart.analysis && chart.analysis.yogas && !chart.analysis.yogas.error && (
             <YogaPanel data={chart.analysis.yogas} namer={namer} />
+          )}
+
+          {sec === 'bhava' && chart.analysis && chart.analysis.modern_yogas && !chart.analysis.modern_yogas.error && (
+            <ModernYogas data={chart.analysis.modern_yogas} namer={namer} refs={refs} />
           )}
 
           {sec === 'bhava' && chart.analysis && chart.analysis.neecha_bhanga && !chart.analysis.neecha_bhanga.error && (

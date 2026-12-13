@@ -4550,5 +4550,61 @@ export const CHROME = {
   "nb.unchecked": {
     "en": "Three conditions other programs list are not checked here. They are the planet's own sign in the Navamsa, the sign lord in its own sign, and an angle counted from the sign lord. No registered verse of ours states them.",
     "hi": "दूसरे सॉफ़्टवेयर की तीन शर्तें यहाँ नहीं जाँची गईं। वे हैं नवमांश में ग्रह की स्वराशि, राशि स्वामी का अपनी राशि में होना, और राशि स्वामी से गिना केंद्र। हमारा कोई पंजीकृत श्लोक इन्हें नहीं कहता।"
+  },
+  "my.title": {
+    "en": "Yogs from modern authors",
+    "hi": "आधुनिक लेखकों के योग"
+  },
+  "my.lead": {
+    "en": "These come from modern books, not from the classical texts. They are kept apart from the classical Yogs above.",
+    "hi": "ये आधुनिक पुस्तकों से हैं, शास्त्रीय ग्रंथों से नहीं। इन्हें ऊपर के शास्त्रीय योगों से अलग रखा गया है।"
+  },
+  "my.present": {
+    "en": "present in this chart",
+    "hi": "इस कुंडली में है"
+  },
+  "my.absent": {
+    "en": "not present in this chart",
+    "hi": "इस कुंडली में नहीं है"
+  },
+  "my.col.check": {
+    "en": "Check",
+    "hi": "जाँच"
+  },
+  "my.col.chart": {
+    "en": "In this chart",
+    "hi": "इस कुंडली में"
+  },
+  "my.guru_rules": {
+    "en": "Guru rules the 2nd, 5th or 11th house.",
+    "hi": "गुरु दूसरे, पाँचवें या ग्यारहवें भाव का स्वामी है।"
+  },
+  "my.none": {
+    "en": "none of them",
+    "hi": "इनमें से कोई नहीं"
+  },
+  "my.lord_of": {
+    "en": "{planet}, lord of house {houses}, in an angle from Chandra.",
+    "hi": "भाव {houses} का स्वामी {planet} चंद्र से केंद्र में।"
+  },
+  "my.is_moon": {
+    "en": "This lord is Chandra itself, so it is not counted.",
+    "hi": "यह स्वामी स्वयं चंद्र है, इसलिए इसे नहीं गिना गया।"
+  },
+  "my.akhanda_samrajya.name": {
+    "en": "Akhanda Samrajya Yog",
+    "hi": "अखंड साम्राज्य योग"
+  },
+  "my.akhanda_samrajya.condition": {
+    "en": "Guru must rule the 2nd, 5th or 11th house. One of the lords of the 11th, 9th and 2nd must also be in an angle from Chandra.",
+    "hi": "गुरु दूसरे, पाँचवें या ग्यारहवें भाव का स्वामी हो। साथ ही ग्यारहवें, नौवें और दूसरे भाव के स्वामियों में से एक चंद्र से केंद्र में हो।"
+  },
+  "my.akhanda_samrajya.result": {
+    "en": "B.V. Raman gives the result as a great person or a respected person in authority. He says the Yog is possible for four Lagns only.",
+    "hi": "बी.वी. रमन इसका फल एक महान या सम्मानित अधिकार वाला व्यक्ति बताते हैं। वे कहते हैं कि यह योग केवल चार लग्नों में संभव है।"
+  },
+  "my.akhanda_samrajya.name_note": {
+    "en": "Raman lists this as a Raja Yog and gives it no name. The name is the popular one. We read his page from the scan's text only.",
+    "hi": "रमन इसे एक राज योग के रूप में देते हैं और कोई नाम नहीं देते। यह नाम प्रचलित नाम है। हमने उनका पृष्ठ केवल स्कैन के पाठ से पढ़ा है।"
   }
 }

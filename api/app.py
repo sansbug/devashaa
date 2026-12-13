@@ -55,6 +55,7 @@ import bhava_bala
 import lajjitadi
 import ashtaka_shodhana
 import kalachakra
+import chara_parashara
 import ishta_kashta
 import study as study_mod
 from rasis import all_rasis, rasi
@@ -92,7 +93,7 @@ EPHE_YEAR_MIN, EPHE_YEAR_MAX = 1800, 2399
 
 # Daśā systems we expose: the udu systems whose BPHS example reproduces, plus
 # Aṣṭottarī (group method, validated numerically against its own examples).
-VALID_DASHAS = validated_systems() + ["ashtottari", kalachakra.KEY]
+VALID_DASHAS = validated_systems() + ["ashtottari", kalachakra.KEY, chara_parashara.KEY]
 
 
 def _now_jd():
@@ -102,13 +103,17 @@ def _now_jd():
 
 
 def _dasha_variants(system_key, birth_jd, nak_index, nak_fraction, moon_longitude,
-                    tz_name, as_of_jd):
+                    tz_name, as_of_jd, positions=None, lagna=None):
     """A daśā system's tree in both year-length variants for client-side toggle.
 
     Aṣṭottarī uses the group method (needs the Moon's longitude for Abhijit);
     the udu systems use nakṣatra index + fraction.
     """
     def one(year_days):
+        if system_key == chara_parashara.KEY:
+            return chara_parashara.build_chara(
+                positions, lagna, birth_jd, as_of_jd=as_of_jd,
+                tz_name=tz_name, year_days=year_days)
         if system_key == kalachakra.KEY:
             return kalachakra.build_kalachakra(
                 moon_longitude, birth_jd, depth=2, as_of_jd=as_of_jd,
@@ -130,6 +135,8 @@ def _dasha_variants(system_key, birth_jd, nak_index, nak_fraction, moon_longitud
 def _system_meta(key):
     if key == kalachakra.KEY:
         return dict(kalachakra.META)
+    if key == chara_parashara.KEY:
+        return dict(chara_parashara.META)
     s = ASHTOTTARI if key == "ashtottari" else SYSTEMS[key]
     return {"key": key, "name": s.name, "total_years": s.total_years,
             "applicability": s.applicability, "citation": s.citation}
@@ -1150,9 +1157,23 @@ def dasha():
         return jsonify({"error": "need jd_ut, moon_nakshatra_index, "
                                  "moon_nakshatra_fraction, moon_longitude"}), 400
     tz_name = body.get("timezone") or "UTC"
+    positions = lagna = None
+    if system_key == chara_parashara.KEY:
+        # A Dasha of signs from the Lagn: it needs each planet's sign.
+        try:
+            positions = {k: int(v) for k, v in (body.get("positions") or {}).items()}
+            lagna = int(body["lagna"])
+            ok = (set(positions) >= {"sun", "moon", "mars", "mercury", "jupiter",
+                                     "venus", "saturn", "rahu", "ketu"}
+                  and all(0 <= v < 12 for v in positions.values()) and 0 <= lagna < 12)
+        except (KeyError, TypeError, ValueError):
+            ok = False
+        if not ok:
+            return jsonify({"error": "need positions (planet -> sign 0-11) and lagna"}), 400
     try:
         out = _dasha_variants(system_key, birth_jd, nak_index, nak_fraction,
-                              moon_longitude, tz_name, _now_jd())
+                              moon_longitude, tz_name, _now_jd(),
+                              positions=positions, lagna=lagna)
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Daśā calculation failed: {e}"}), 500
     return jsonify(out)

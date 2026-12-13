@@ -115,7 +115,7 @@ export default function DashaTree({
     fetch(`${API}/api/dasha`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ system: systemKey, ...chartMeta }),
+      body: JSON.stringify({ system: systemKey, ...chartMeta, positions, lagna }),
     })
       .then((r) => r.json())
       .then((d) => { if (!cancelled) setData(d) })
@@ -143,6 +143,8 @@ export default function DashaTree({
 
   // Kala Chakra is a Dasha of signs: its periods are named by sign.
   const kc = tree.kalachakra
+  const ch = tree.chara
+  const signs = kc || tree.sign_dasha
   const signName = (i) => (namer ? namer.rasiFull(i) : String(i + 1))
 
   return (
@@ -199,6 +201,38 @@ export default function DashaTree({
           <p className="up-note">{t('kc.sensitive')}</p>
         </div>
       )}
+      {ch && (
+        <div className="kc-facts" id="rg-chara">
+          <p className="up-note">
+            {t('chp.order').replace('{ninth}', signName(ch.ninth)).replace('{way}', t(`chp.way.${ch.direction}`))}
+          </p>
+          <table className="lk-table">
+            <thead><tr><th>{t('chp.col.sign')}</th><th>{t('chp.col.lord')}</th><th>{t('chp.col.in')}</th><th>{t('chp.col.count')}</th><th>{t('chp.col.years')}</th></tr></thead>
+            <tbody>
+              {ch.rows.map((r) => (
+                <tr key={r.sign}>
+                  <td>{signName(r.sign)}</td>
+                  <td>{nameOf(r.lord) || r.lord}</td>
+                  <td>{signName(r.lord_sign)}</td>
+                  <td>{r.counted == null ? t('chp.own') : `${r.counted} ${t(`chp.dir.${r.count_direction}`)}`}</td>
+                  <td>{r.years}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="up-note">{t('chp.rule')}</p>
+          {ch.own_sign_carried.length > 0 && (
+            <p className="up-note">{t('chp.own_note').replace('{signs}', ch.own_sign_carried.map(signName).join(', '))}</p>
+          )}
+          {ch.exaltation_clause.length > 0 && (
+            <p className="up-note">{t('chp.exalt').replace('{signs}', ch.exaltation_clause.map((c) => `${signName(c.sign)} (${c.change > 0 ? '+1' : '−1'})`).join(', '))}</p>
+          )}
+          <p className="up-note">{t('chp.antar')}</p>
+          {ch.antar_from_seventh.length > 0 && (
+            <p className="up-note">{t('chp.seventh').replace('{signs}', ch.antar_from_seventh.map(signName).join(', '))}</p>
+          )}
+        </div>
+      )}
       {tree.applicability && (
         <p className="dasha-applies">
           <strong>{t('dt.applies.label')}</strong> {tree.applicability}
@@ -206,25 +240,25 @@ export default function DashaTree({
       )}
       <DashaTimeline
         dasha={tree}
-        namer={{ node: kc ? (n) => signName(n.sign) : undefined, grahaKey: (k) => {
+        namer={{ node: signs ? (n) => signName(n.sign) : undefined, grahaKey: (k) => {
           const planet = nameOf(k) || k
           if (tree.system_key !== 'yogini') return planet
           const y = (tree.mahadashas.find((m) => m.lord === k) || {}).lord_name
           return y ? `${y} · ${planet}` : planet
         } }}
-        verdictOf={verdicts && !kc ? (lord) => verdicts[lord] : undefined}
-        conditionsOf={antarCells && !kc ? (lord) => antarCells[lord] : undefined}
+        verdictOf={verdicts && !signs ? (lord) => verdicts[lord] : undefined}
+        conditionsOf={antarCells && !signs ? (lord) => antarCells[lord] : undefined}
         onMahaChange={setAntarMaha}
         /* Birth instant, for age. JD(UT) -> epoch ms. Deliberately NOT derived
            from mahadashas[0].start, which is the NOTIONAL Dasha start and
            precedes birth by the elapsed part of the janma Nakshatr. */
         birthMs={chartMeta?.jd_ut ? (chartMeta.jd_ut - 2440587.5) * 86400000 : undefined}
-        legend={verdicts && !kc ? <DashaLegend /> : null}
+        legend={verdicts && !signs ? <DashaLegend /> : null}
       />
 
       <div className="dasha-tree">
         {tree.mahadashas.map((m, i) => (
-          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} signName={kc ? signName : undefined} />
+          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} signName={signs ? signName : undefined} />
         ))}
       </div>
       <p className="dasha-note">

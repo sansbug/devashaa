@@ -4126,5 +4126,69 @@ export const CHROME = {
   "kc.sensitive": {
     "en": "This Dasha is very sensitive to the Moon's place. One second of arc moves every date by up to three days, so two programs can differ by a day.",
     "hi": "यह दशा चंद्र की स्थिति पर बहुत निर्भर है। एक विकला का अंतर हर तारीख़ को तीन दिन तक खिसका देता है, इसलिए दो सॉफ़्टवेयर में एक दिन का अंतर आ सकता है।"
+  },
+  "chp.order": {
+    "en": "The Dashas begin from the Lagn's sign. The 9th sign from the Lagn is {ninth}, so they run {way}.",
+    "hi": "दशाएँ लग्न की राशि से शुरू होती हैं। लग्न से नौवीं राशि {ninth} है, इसलिए वे {way} चलती हैं।"
+  },
+  "chp.way.onwards": {
+    "en": "onwards through the signs",
+    "hi": "राशियों में आगे की ओर"
+  },
+  "chp.way.reverse": {
+    "en": "in reverse through the signs",
+    "hi": "राशियों में उलटे क्रम से"
+  },
+  "chp.col.sign": {
+    "en": "Sign",
+    "hi": "राशि"
+  },
+  "chp.col.lord": {
+    "en": "Lord counted to",
+    "hi": "जिस स्वामी तक गिना"
+  },
+  "chp.col.in": {
+    "en": "Lord sits in",
+    "hi": "स्वामी की राशि"
+  },
+  "chp.col.count": {
+    "en": "Count",
+    "hi": "गिनती"
+  },
+  "chp.col.years": {
+    "en": "Years",
+    "hi": "वर्ष"
+  },
+  "chp.dir.onwards": {
+    "en": "onwards",
+    "hi": "आगे"
+  },
+  "chp.dir.reverse": {
+    "en": "in reverse",
+    "hi": "उलटे"
+  },
+  "chp.own": {
+    "en": "lord in the sign",
+    "hi": "स्वामी राशि में"
+  },
+  "chp.rule": {
+    "en": "A sign's years are the count from the sign to its lord's sign, less one. Vrishchik and Kumbh have two lords each, and the stronger one is counted to.",
+    "hi": "राशि के वर्ष राशि से उसके स्वामी की राशि तक की गिनती से एक कम होते हैं। वृश्चिक और कुंभ के दो-दो स्वामी हैं, और बलवान स्वामी तक गिना जाता है।"
+  },
+  "chp.own_note": {
+    "en": "The lord sits in its own sign here: {signs}. The text gives twelve years for that only for the two-lord signs. We carry the twelve years over.",
+    "hi": "यहाँ स्वामी अपनी ही राशि में है: {signs}। ग्रंथ इसके लिए बारह वर्ष केवल दो स्वामी वाली राशियों के लिए कहता है। हमने वही बारह वर्ष यहाँ भी लिए हैं।"
+  },
+  "chp.exalt": {
+    "en": "The text adds a year for an exalted planet and takes one off for a debilitated one. It is not applied here. It could change these signs: {signs}.",
+    "hi": "ग्रंथ उच्च ग्रह के लिए एक वर्ष जोड़ता है और नीच ग्रह के लिए एक घटाता है। यहाँ यह लागू नहीं किया गया है। इससे ये राशियाँ बदल सकती हैं: {signs}।"
+  },
+  "chp.antar": {
+    "en": "Each Dasha holds twelve equal Antar-Dashas. Their order follows the kind of sign, so it is not always the plain order of the signs. Some programs use the plain order.",
+    "hi": "हर दशा में बारह बराबर अंतर्दशाएँ होती हैं। उनका क्रम राशि के प्रकार से तय होता है, इसलिए वह हमेशा राशियों का सीधा क्रम नहीं होता। कुछ सॉफ़्टवेयर सीधा क्रम लेते हैं।"
+  },
+  "chp.seventh": {
+    "en": "In these Dashas the Antar-Dashas begin from the 7th sign, because it holds more planets: {signs}.",
+    "hi": "इन दशाओं में अंतर्दशाएँ सातवीं राशि से शुरू होती हैं, क्योंकि उसमें अधिक ग्रह हैं: {signs}।"
   }
 }

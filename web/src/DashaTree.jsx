@@ -144,6 +144,7 @@ export default function DashaTree({
   // Kala Chakra is a Dasha of signs: its periods are named by sign.
   const kc = tree.kalachakra
   const ch = tree.chara
+  const dg = tree.drig
   const signs = kc || tree.sign_dasha
   const signName = (i) => (namer ? namer.rasiFull(i) : String(i + 1))
 
@@ -231,6 +232,29 @@ export default function DashaTree({
           {ch.antar_from_seventh.length > 0 && (
             <p className="up-note">{t('chp.seventh').replace('{signs}', ch.antar_from_seventh.map(signName).join(', '))}</p>
           )}
+        </div>
+      )}
+      {dg && (
+        <div className="kc-facts" id="rg-drig">
+          <p className="up-note">{t('drg.lead')}</p>
+          <table className="lk-table">
+            <thead><tr><th>{t('drg.col.house')}</th><th>{t('drg.col.sign')}</th><th>{t('drg.col.aspects')}</th></tr></thead>
+            <tbody>
+              {dg.groups.map((g) => (
+                <tr key={g.house}>
+                  <td>{g.house}</td>
+                  <td>{signName(g.sign)}</td>
+                  <td>{g.aspects.map(signName).join(' → ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="up-note">{t('drg.years')}</p>
+          {dg.repeated.length > 0 && (
+            <p className="up-note">{t('drg.repeat').replace('{twice}', dg.repeated.map(signName).join(', ')).replace('{never}', dg.missing.map(signName).join(', '))}</p>
+          )}
+          <p className="up-note">{t('drg.other')}</p>
+          <p className="up-note">{t('chp.antar')}</p>
         </div>
       )}
       {tree.applicability && (

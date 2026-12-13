@@ -4190,5 +4190,33 @@ export const CHROME = {
   "chp.seventh": {
     "en": "In these Dashas the Antar-Dashas begin from the 7th sign, because it holds more planets: {signs}.",
     "hi": "इन दशाओं में अंतर्दशाएँ सातवीं राशि से शुरू होती हैं, क्योंकि उसमें अधिक ग्रह हैं: {signs}।"
+  },
+  "drg.lead": {
+    "en": "The Dashas run in three groups. Each group is a sign counted from the Lagn, followed by the three signs it aspects.",
+    "hi": "दशाएँ तीन समूहों में चलती हैं। हर समूह में लग्न से गिनी एक राशि होती है, फिर वे तीन राशियाँ जिन पर उसकी दृष्टि है।"
+  },
+  "drg.col.house": {
+    "en": "House from the Lagn",
+    "hi": "लग्न से भाव"
+  },
+  "drg.col.sign": {
+    "en": "Sign",
+    "hi": "राशि"
+  },
+  "drg.col.aspects": {
+    "en": "Signs it aspects, in order",
+    "hi": "जिन राशियों पर दृष्टि है, क्रम से"
+  },
+  "drg.years": {
+    "en": "A movable sign has 7 years, a fixed sign 8 and a dual sign 9.",
+    "hi": "चर राशि के 7 वर्ष, स्थिर राशि के 8 और द्विस्वभाव राशि के 9 वर्ष होते हैं।"
+  },
+  "drg.repeat": {
+    "en": "With this Lagn the rule names these signs twice: {twice}. It never reaches these: {never}. The text does not speak of this case.",
+    "hi": "इस लग्न में यह नियम इन राशियों को दो बार लेता है: {twice}। इन तक कभी नहीं पहुँचता: {never}। ग्रंथ इस स्थिति पर कुछ नहीं कहता।"
+  },
+  "drg.other": {
+    "en": "Some programs give each sign the years of Chara Dasha instead. Some also list a movable sign's aspected signs in the opposite order.",
+    "hi": "कुछ सॉफ़्टवेयर इसकी जगह हर राशि को चर दशा के वर्ष देते हैं। कुछ चर राशि की दृष्ट राशियों को उलटे क्रम में भी रखते हैं।"
   }
 }

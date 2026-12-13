@@ -61,7 +61,11 @@ The Illustrative Table on p.556 prints Scorpio 6 and Capricorn 5. From the
 longitudes on p.558 and the rules above they come to 1 and 2: Ketu is in
 Sagittarius (a dual sign, stronger than Mars's Taurus), and Saturn is in
 Scorpio, the 3rd from Capricorn in reverse. The other ten cells reproduce.
-Recorded, not smoothed (see the test).
+The same chart's Kendradi table on p.562 ("the spans would be the same as in
+the Chara Dasa") prints Capricorn 2, so the 5 is a misprint. It prints
+Scorpio 6 again, so the edition's own working counts Scorpio to Mars there,
+against the order of strength its translation gives. Recorded, not smoothed
+(see the test).
 """
 from __future__ import annotations
 

@@ -56,6 +56,7 @@ import lajjitadi
 import ashtaka_shodhana
 import kalachakra
 import chara_parashara
+import drig_dasha
 import ishta_kashta
 import study as study_mod
 from rasis import all_rasis, rasi
@@ -93,7 +94,7 @@ EPHE_YEAR_MIN, EPHE_YEAR_MAX = 1800, 2399
 
 # Daśā systems we expose: the udu systems whose BPHS example reproduces, plus
 # Aṣṭottarī (group method, validated numerically against its own examples).
-VALID_DASHAS = validated_systems() + ["ashtottari", kalachakra.KEY, chara_parashara.KEY]
+VALID_DASHAS = validated_systems() + ["ashtottari", kalachakra.KEY, chara_parashara.KEY, drig_dasha.KEY]
 
 
 def _now_jd():
@@ -110,6 +111,10 @@ def _dasha_variants(system_key, birth_jd, nak_index, nak_fraction, moon_longitud
     the udu systems use nakṣatra index + fraction.
     """
     def one(year_days):
+        if system_key == drig_dasha.KEY:
+            return drig_dasha.build_drig(
+                positions, lagna, birth_jd, as_of_jd=as_of_jd,
+                tz_name=tz_name, year_days=year_days)
         if system_key == chara_parashara.KEY:
             return chara_parashara.build_chara(
                 positions, lagna, birth_jd, as_of_jd=as_of_jd,
@@ -137,6 +142,8 @@ def _system_meta(key):
         return dict(kalachakra.META)
     if key == chara_parashara.KEY:
         return dict(chara_parashara.META)
+    if key == drig_dasha.KEY:
+        return dict(drig_dasha.META)
     s = ASHTOTTARI if key == "ashtottari" else SYSTEMS[key]
     return {"key": key, "name": s.name, "total_years": s.total_years,
             "applicability": s.applicability, "citation": s.citation}
@@ -1158,7 +1165,7 @@ def dasha():
                                  "moon_nakshatra_fraction, moon_longitude"}), 400
     tz_name = body.get("timezone") or "UTC"
     positions = lagna = None
-    if system_key == chara_parashara.KEY:
+    if system_key in (chara_parashara.KEY, drig_dasha.KEY):
         # A Dasha of signs from the Lagn: it needs each planet's sign.
         try:
             positions = {k: int(v) for k, v in (body.get("positions") or {}).items()}

@@ -12,6 +12,8 @@ import PanchangHeatmap from './PanchangHeatmap.jsx'
 import MatrixPanel from './MatrixPanel.jsx'
 import PlanetMatrix from './PlanetMatrix.jsx'
 import UpagrahaPanel from './UpagrahaPanel.jsx'
+import BirthParticulars from './BirthParticulars.jsx'
+import NeechaBhanga from './NeechaBhanga.jsx'
 import ShayanadiPanel from './ShayanadiPanel.jsx'
 import SpecialLagnaPanel from './SpecialLagnaPanel.jsx'
 import BhavaBalaPanel from './BhavaBalaPanel.jsx'
@@ -1203,6 +1205,10 @@ export default function App() {
             )}
           </section>
 
+          {!snap && chart.birth_particulars && !chart.birth_particulars.error && (
+            <BirthParticulars data={chart.birth_particulars} date={date} namer={namer} />
+          )}
+
           <nav className="sec-nav" role="tablist">
             {[['projection', t('sec.projection', 'Projection')],
               ['explain', t('sec.explain', 'Ask')],
@@ -1262,6 +1268,10 @@ export default function App() {
 
           {sec === 'bhava' && chart.analysis && chart.analysis.yogas && !chart.analysis.yogas.error && (
             <YogaPanel data={chart.analysis.yogas} namer={namer} />
+          )}
+
+          {sec === 'bhava' && chart.analysis && chart.analysis.neecha_bhanga && !chart.analysis.neecha_bhanga.error && (
+            <NeechaBhanga data={chart.analysis.neecha_bhanga} namer={namer} refs={refs} />
           )}
 
           {sec === 'bhava' && chart.analysis && chart.analysis.upagrahas && !chart.analysis.upagrahas.error && (

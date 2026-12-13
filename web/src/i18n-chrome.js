@@ -4234,5 +4234,321 @@ export const CHROME = {
   "padaedge.previous": {
     "en": "pada {pada} here, pada {across} of the Nakshatr before across the line.",
     "hi": "यहाँ चरण {pada}, रेखा के पार पिछले नक्षत्र का चरण {across}।"
+  },
+  "bp.title": {
+    "en": "Birth particulars and the Hindu calendar",
+    "hi": "जन्म विवरण और हिंदू पंचांग"
+  },
+  "bp.h.birth": {
+    "en": "At birth",
+    "hi": "जन्म के समय"
+  },
+  "bp.h.calendar": {
+    "en": "Hindu calendar",
+    "hi": "हिंदू पंचांग"
+  },
+  "bp.weekday": {
+    "en": "Hindu weekday",
+    "hi": "हिंदू वार"
+  },
+  "bp.ishtkaal": {
+    "en": "Ishtkaal",
+    "hi": "इष्टकाल"
+  },
+  "bp.ghatis": {
+    "en": "ghatis",
+    "hi": "घटी"
+  },
+  "bp.sunrise": {
+    "en": "Sunrise",
+    "hi": "सूर्योदय"
+  },
+  "bp.sunset": {
+    "en": "Sunset",
+    "hi": "सूर्यास्त"
+  },
+  "bp.next_sunrise": {
+    "en": "Next sunrise",
+    "hi": "अगला सूर्योदय"
+  },
+  "bp.zone": {
+    "en": "Time zone",
+    "hi": "समय क्षेत्र"
+  },
+  "bp.utc": {
+    "en": "Universal time at birth",
+    "hi": "जन्म पर विश्व समय"
+  },
+  "bp.lmt_corr": {
+    "en": "Local mean time correction",
+    "hi": "स्थानीय मध्यम समय संशोधन"
+  },
+  "bp.lmt": {
+    "en": "Local mean time",
+    "hi": "स्थानीय मध्यम समय"
+  },
+  "bp.sidereal": {
+    "en": "Sidereal time",
+    "hi": "नाक्षत्र समय"
+  },
+  "bp.western": {
+    "en": "Western sun sign",
+    "hi": "पाश्चात्य सूर्य राशि"
+  },
+  "bp.vikram_c": {
+    "en": "Vikram Samvat, Chaitra first",
+    "hi": "विक्रम संवत, चैत्रादि"
+  },
+  "bp.vikram_k": {
+    "en": "Vikram Samvat, Kartika first",
+    "hi": "विक्रम संवत, कार्तिकादि"
+  },
+  "bp.saka": {
+    "en": "Saka Samvat",
+    "hi": "शक संवत"
+  },
+  "bp.month_p": {
+    "en": "Lunar month, full moon to full moon",
+    "hi": "चंद्र मास, पूर्णिमांत"
+  },
+  "bp.month_a": {
+    "en": "Lunar month, new moon to new moon",
+    "hi": "चंद्र मास, अमांत"
+  },
+  "bp.adhika": {
+    "en": "extra month",
+    "hi": "अधिक मास"
+  },
+  "bp.ayana": {
+    "en": "Ayana and Gola",
+    "hi": "अयन और गोल"
+  },
+  "bp.ayana.uttarayan": {
+    "en": "Uttarayan",
+    "hi": "उत्तरायण"
+  },
+  "bp.ayana.dakshinayan": {
+    "en": "Dakshinayan",
+    "hi": "दक्षिणायन"
+  },
+  "bp.gola.north": {
+    "en": "North Gola",
+    "hi": "उत्तर गोल"
+  },
+  "bp.gola.south": {
+    "en": "South Gola",
+    "hi": "दक्षिण गोल"
+  },
+  "bp.season": {
+    "en": "Season",
+    "hi": "ऋतु"
+  },
+  "bp.season.vasant": {
+    "en": "Vasant",
+    "hi": "वसंत"
+  },
+  "bp.season.grishma": {
+    "en": "Grishma",
+    "hi": "ग्रीष्म"
+  },
+  "bp.season.varsha": {
+    "en": "Varsha",
+    "hi": "वर्षा"
+  },
+  "bp.season.sharad": {
+    "en": "Sharad",
+    "hi": "शरद"
+  },
+  "bp.season.hemant": {
+    "en": "Hemant",
+    "hi": "हेमंत"
+  },
+  "bp.season.shishir": {
+    "en": "Shishir",
+    "hi": "शिशिर"
+  },
+  "bp.paksha": {
+    "en": "Paksha",
+    "hi": "पक्ष"
+  },
+  "bp.paksha.shukla": {
+    "en": "Shukla",
+    "hi": "शुक्ल"
+  },
+  "bp.paksha.krishna": {
+    "en": "Krishna",
+    "hi": "कृष्ण"
+  },
+  "bp.tithi": {
+    "en": "Tithi",
+    "hi": "तिथि"
+  },
+  "bp.nakshatra": {
+    "en": "Nakshatr",
+    "hi": "नक्षत्र"
+  },
+  "bp.yoga": {
+    "en": "Yog",
+    "hi": "योग"
+  },
+  "bp.karana": {
+    "en": "Karana",
+    "hi": "करण"
+  },
+  "bp.at_sunrise": {
+    "en": "{x} at sunrise",
+    "hi": "सूर्योदय पर {x}"
+  },
+  "bp.ends": {
+    "en": "{x} ends at",
+    "hi": "{x} की समाप्ति"
+  },
+  "bp.at_birth": {
+    "en": "{x} at birth",
+    "hi": "जन्म पर {x}"
+  },
+  "bp.day.sun": {
+    "en": "Sunday",
+    "hi": "रविवार"
+  },
+  "bp.day.mon": {
+    "en": "Monday",
+    "hi": "सोमवार"
+  },
+  "bp.day.tue": {
+    "en": "Tuesday",
+    "hi": "मंगलवार"
+  },
+  "bp.day.wed": {
+    "en": "Wednesday",
+    "hi": "बुधवार"
+  },
+  "bp.day.thu": {
+    "en": "Thursday",
+    "hi": "गुरुवार"
+  },
+  "bp.day.fri": {
+    "en": "Friday",
+    "hi": "शुक्रवार"
+  },
+  "bp.day.sat": {
+    "en": "Saturday",
+    "hi": "शनिवार"
+  },
+  "bp.note.day": {
+    "en": "The Hindu day runs from one sunrise to the next. Ishtkaal is the time from that sunrise to the birth, at 60 ghatis to a day.",
+    "hi": "हिंदू दिन एक सूर्योदय से अगले सूर्योदय तक चलता है। इष्टकाल उस सूर्योदय से जन्म तक का समय है, जहाँ एक दिन में 60 घटी होती हैं।"
+  },
+  "bp.note.sunrise": {
+    "en": "Sunrise here is the centre of the Sun on the horizon as seen, with the bending of light by the air.",
+    "hi": "यहाँ सूर्योदय वह क्षण है जब सूर्य का केंद्र क्षितिज पर दिखता है, वायु से प्रकाश के मुड़ने सहित।"
+  },
+  "bp.note.geometric": {
+    "en": "Some programs leave that bending out. Then sunrise is {rise}, sunset is {set} and Ishtkaal is {ishta} ghatis.",
+    "hi": "कुछ सॉफ़्टवेयर इस मुड़ने को नहीं गिनते। तब सूर्योदय {rise}, सूर्यास्त {set} और इष्टकाल {ishta} घटी होता है।"
+  },
+  "bp.note.month": {
+    "en": "In the dark half the two month names differ. Some programs print them under the Chaitra-first and Kartika-first years.",
+    "hi": "कृष्ण पक्ष में मास के दोनों नाम अलग होते हैं। कुछ सॉफ़्टवेयर इन्हें चैत्रादि और कार्तिकादि वर्ष के नीचे छापते हैं।"
+  },
+  "bp.note.season": {
+    "en": "Ayana, Gola and season follow the Sun's tropical longitude. The Western sun sign does too.",
+    "hi": "अयन, गोल और ऋतु सूर्य के सायन भोगांश से लिए गए हैं। पाश्चात्य सूर्य राशि भी।"
+  },
+  "nb.title": {
+    "en": "Cancellation of debilitation (neecha-bhanga)",
+    "hi": "नीच भंग"
+  },
+  "nb.lead": {
+    "en": "Each debilitated planet is listed with every condition our registered text gives for cancelling the debilitation. Each condition is marked as met or not met.",
+    "hi": "हर नीच ग्रह के साथ वे सभी शर्तें दी गई हैं जो हमारा पंजीकृत ग्रंथ नीच भंग के लिए बताता है। हर शर्त पर लिखा है कि वह पूरी है या नहीं।"
+  },
+  "nb.none": {
+    "en": "None of the seven planets is debilitated in this chart. There is nothing to cancel.",
+    "hi": "इस कुंडली में सात ग्रहों में से कोई नीच नहीं है। भंग के लिए कुछ नहीं है।"
+  },
+  "nb.planet": {
+    "en": "{planet} in {sign}, house {n}",
+    "hi": "{planet} {sign} में, भाव {n}"
+  },
+  "nb.col.condition": {
+    "en": "Condition",
+    "hi": "शर्त"
+  },
+  "nb.col.where": {
+    "en": "Where it stands",
+    "hi": "स्थिति"
+  },
+  "nb.col.met": {
+    "en": "Met",
+    "hi": "पूरी"
+  },
+  "nb.col.verse": {
+    "en": "Verse",
+    "hi": "श्लोक"
+  },
+  "nb.met": {
+    "en": "Met",
+    "hi": "पूरी"
+  },
+  "nb.not_met": {
+    "en": "Not met",
+    "hi": "पूरी नहीं"
+  },
+  "nb.check.lord_kendra": {
+    "en": "{by}, lord of the sign, in an angle from the Lagn or Chandra.",
+    "hi": "राशि स्वामी {by} लग्न या चंद्र से केंद्र में।"
+  },
+  "nb.check.exalt_lord_kendra": {
+    "en": "{by}, lord of the planet's exaltation sign, in an angle from the Lagn or Chandra.",
+    "hi": "ग्रह की उच्च राशि का स्वामी {by} लग्न या चंद्र से केंद्र में।"
+  },
+  "nb.check.exalted_there_kendra": {
+    "en": "{by}, the planet exalted in this sign, in an angle from the Lagn or Chandra.",
+    "hi": "इस राशि में उच्च होने वाला ग्रह {by} लग्न या चंद्र से केंद्र में।"
+  },
+  "nb.check.lords_mutual": {
+    "en": "{by} and {with}, the two lords, in angles from each other.",
+    "hi": "दोनों स्वामी {by} और {with} एक दूसरे से केंद्र में।"
+  },
+  "nb.check.lords_mutual_note": {
+    "en": "{by} and {with}, the planet exalted in this sign, in angles from each other.",
+    "hi": "{by} और इस राशि में उच्च होने वाला {with} एक दूसरे से केंद्र में।"
+  },
+  "nb.check.lord_aspect": {
+    "en": "{by}, lord of the sign, aspects the planet.",
+    "hi": "राशि स्वामी {by} की ग्रह पर दृष्टि।"
+  },
+  "nb.reading.note": {
+    "en": "This is the translator's second reading of the verse.",
+    "hi": "यह श्लोक का अनुवादक द्वारा दिया दूसरा पाठ है।"
+  },
+  "nb.from_lagna": {
+    "en": "house {n} from the Lagn",
+    "hi": "लग्न से भाव {n}"
+  },
+  "nb.from_moon": {
+    "en": "house {n} from Chandra",
+    "hi": "चंद्र से भाव {n}"
+  },
+  "nb.apart": {
+    "en": "house {n} from the other",
+    "hi": "दूसरे से भाव {n}"
+  },
+  "nb.outside": {
+    "en": "The planet is outside the 6th, 8th and 12th, which the verse calls the surer case.",
+    "hi": "ग्रह छठे, आठवें और बारहवें से बाहर है, जिसे श्लोक अधिक निश्चित कहता है।"
+  },
+  "nb.count": {
+    "en": "{n} of {of} conditions are met. The count is a list, and no score is made from it.",
+    "hi": "{of} में से {n} शर्तें पूरी हैं। यह केवल सूची है, इससे कोई अंक नहीं बनता।"
+  },
+  "nb.nodes": {
+    "en": "Rahu and Ketu are not listed. Our registered texts give them no sign of debilitation. Some programs do and list cancellations for them.",
+    "hi": "राहु और केतु इस सूची में नहीं हैं। हमारे पंजीकृत ग्रंथ उनकी कोई नीच राशि नहीं देते। कुछ सॉफ़्टवेयर देते हैं और उनके लिए भी भंग गिनाते हैं।"
+  },
+  "nb.unchecked": {
+    "en": "Three conditions other programs list are not checked here. They are the planet's own sign in the Navamsa, the sign lord in its own sign, and an angle counted from the sign lord. No registered verse of ours states them.",
+    "hi": "दूसरे सॉफ़्टवेयर की तीन शर्तें यहाँ नहीं जाँची गईं। वे हैं नवमांश में ग्रह की स्वराशि, राशि स्वामी का अपनी राशि में होना, और राशि स्वामी से गिना केंद्र। हमारा कोई पंजीकृत श्लोक इन्हें नहीं कहता।"
   }
 }

@@ -3829,3 +3829,9 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .up-note { margin: .7rem 0 0; font-size: .82rem; color: var(--dim); }
 .lz-states { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
 .lz-table td { white-space: normal; vertical-align: top; }
+
+/* Birth particulars and the Hindu calendar at birth */
+.bp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem 1.6rem; }
+.bp-cols h4, .nb-planet h4 { margin: .2rem 0 .4rem; font-size: .9rem; font-weight: 600; }
+.bp-table th { text-align: left; font-weight: 400; color: var(--dim); }
+.bp-table td { font-variant-numeric: tabular-nums; }

@@ -448,6 +448,13 @@ def analyse(chart_positions, lagna, moon_waxing=None, lagna_d9=None, shadbala=No
     except Exception as e:  # noqa: BLE001
         out["yogas"] = {"error": f"Yoga detection failed: {e}"}
 
+    # The neecha-bhanga list: the registered Phaladipika conditions, planet by planet.
+    try:
+        import neecha_bhanga
+        out["neecha_bhanga"] = neecha_bhanga.build(chart_positions, lagna, lagna_d9)
+    except Exception as e:  # noqa: BLE001
+        out["neecha_bhanga"] = {"error": f"Neecha-bhanga list failed: {e}"}
+
     # Classical concordance — non-BPHS classical texts on their own `classical`
     # tier (pilot: Sārāvalī Sun-in-sign, ch.22). Never blended with Parāśara.
     try:

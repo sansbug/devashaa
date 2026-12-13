@@ -49,6 +49,7 @@ import festivals as festivals_mod
 import rao_pointers
 import shadbala_context
 import upagraha
+import birth_particulars
 import shayanadi
 import special_lagna
 import bhava_bala
@@ -492,6 +493,12 @@ def chart():
     # Sub-planets (Dhooma's group, Gulika's group, Pranapada): BPHS ch.3 vv.61-74 for
     # the places, ch.25 for their house results (see upagraha.py). They need the birth
     # moment, so they are computed here and ride inside `analysis` without any clock time.
+    # Birth particulars and the Hindu calendar at birth hold clock times: a TOP-LEVEL field,
+    # which a shared link does not carry (not in shareCodec's SNAPSHOT_KEYS).
+    try:
+        payload["birth_particulars"] = birth_particulars.for_chart(result)
+    except Exception as e:  # noqa: BLE001
+        payload["birth_particulars"] = {"error": f"Birth particulars failed: {e}"}
     if isinstance(payload.get("analysis"), dict) and "error" not in payload["analysis"]:
         try:
             payload["analysis"]["upagrahas"] = upagraha.for_chart(result)

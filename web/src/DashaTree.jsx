@@ -20,12 +20,12 @@ function fmtYears(y, yearDays) {
   return [yy && `${yy}y`, mm && `${mm}m`, dd && `${dd}d`].filter(Boolean).join(' ') || '0d'
 }
 
-function DashaNode({ node, nameOf, yearDays, yogini }) {
+function DashaNode({ node, nameOf, yearDays, yogini, signName }) {
   const [open, setOpen] = useState(node.is_current)
   const { t } = useLang()
   const hasSub = node.sub && node.sub.length > 0
   // Yogini: the period is the Yogini's; her planet is shown beside her name.
-  const label = yogini ? `${node.lord_name} · ${nameOf(node.lord) || node.lord}` : (nameOf(node.lord) || node.lord_name)
+  const label = signName && node.sign != null ? signName(node.sign) : yogini ? `${node.lord_name} · ${nameOf(node.lord) || node.lord}` : (nameOf(node.lord) || node.lord_name)
 
   return (
     <div className={`d-node lvl-${node.level}${node.is_current ? ' current' : ''}`}>
@@ -44,7 +44,7 @@ function DashaNode({ node, nameOf, yearDays, yogini }) {
       {open && hasSub && (
         <div className="d-children">
           {node.sub.map((s, i) => (
-            <DashaNode key={i} node={s} nameOf={nameOf} yearDays={yearDays} yogini={yogini} />
+            <DashaNode key={i} node={s} nameOf={nameOf} yearDays={yearDays} yogini={yogini} signName={signName} />
           ))}
         </div>
       )}
@@ -72,7 +72,7 @@ function DashaLegend() {
 }
 
 export default function DashaTree({
-  dasha, chartMeta, nameOf = () => null, verdicts, positions, lagna,
+  dasha, chartMeta, nameOf = () => null, verdicts, positions, lagna, namer,
 }) {
   const [systemKey, setSystemKey] = useState('vimshottari')
   // ch.52-60's conditions for whichever mahādaśā the timeline is showing.
@@ -141,6 +141,10 @@ export default function DashaTree({
     list = cur.sub
   }
 
+  // Kala Chakra is a Dasha of signs: its periods are named by sign.
+  const kc = tree.kalachakra
+  const signName = (i) => (namer ? namer.rasiFull(i) : String(i + 1))
+
   return (
     <div className="dasha">
       <div className="dasha-controls">
@@ -152,7 +156,7 @@ export default function DashaTree({
         >
           {systems.map((s) => (
             <option key={s.key} value={s.key} title={s.applicability}>
-              {s.name} · {s.total_years}y
+              {s.total_years ? `${s.name} · ${s.total_years}y` : s.name}
             </option>
           ))}
         </select>
@@ -179,6 +183,22 @@ export default function DashaTree({
 
       {/* The system / balance / running-now summary that used to sit here is
           now carried by the timeline's own chips (DashaTimeline), once. */}
+      {kc && (
+        <div className="kc-facts" id="rg-kalachakra">
+          <p className="up-note">
+            {t('kc.pada').replace('{pada}', kc.pada).replace('{chart}', t(`kc.chart.${kc.chart}`))}{' '}
+            {t('kc.row')} <strong>{kc.row.map(signName).join(' → ')}</strong>.
+          </p>
+          <p className="up-note">
+            {t('kc.deha')} <strong>{signName(kc.deha)}</strong>. {t('kc.jeeva')} <strong>{signName(kc.jeeva)}</strong>. {t('kc.dj_note')}
+          </p>
+          <p className="up-note">{t('kc.antar')}</p>
+          {kc.row_repeats_from && (
+            <p className="up-note">{t('kc.repeat').replace('{date}', kc.row_repeats_from.slice(0, 10))}</p>
+          )}
+          <p className="up-note">{t('kc.sensitive')}</p>
+        </div>
+      )}
       {tree.applicability && (
         <p className="dasha-applies">
           <strong>{t('dt.applies.label')}</strong> {tree.applicability}
@@ -186,25 +206,25 @@ export default function DashaTree({
       )}
       <DashaTimeline
         dasha={tree}
-        namer={{ grahaKey: (k) => {
+        namer={{ node: kc ? (n) => signName(n.sign) : undefined, grahaKey: (k) => {
           const planet = nameOf(k) || k
           if (tree.system_key !== 'yogini') return planet
           const y = (tree.mahadashas.find((m) => m.lord === k) || {}).lord_name
           return y ? `${y} · ${planet}` : planet
         } }}
-        verdictOf={verdicts ? (lord) => verdicts[lord] : undefined}
-        conditionsOf={antarCells ? (lord) => antarCells[lord] : undefined}
+        verdictOf={verdicts && !kc ? (lord) => verdicts[lord] : undefined}
+        conditionsOf={antarCells && !kc ? (lord) => antarCells[lord] : undefined}
         onMahaChange={setAntarMaha}
         /* Birth instant, for age. JD(UT) -> epoch ms. Deliberately NOT derived
            from mahadashas[0].start, which is the NOTIONAL Dasha start and
            precedes birth by the elapsed part of the janma Nakshatr. */
         birthMs={chartMeta?.jd_ut ? (chartMeta.jd_ut - 2440587.5) * 86400000 : undefined}
-        legend={verdicts ? <DashaLegend /> : null}
+        legend={verdicts && !kc ? <DashaLegend /> : null}
       />
 
       <div className="dasha-tree">
         {tree.mahadashas.map((m, i) => (
-          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} />
+          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} signName={kc ? signName : undefined} />
         ))}
       </div>
       <p className="dasha-note">

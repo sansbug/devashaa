@@ -49,6 +49,10 @@ const parse = (s) => new Date(s.replace(' ', 'T')).getTime()
 const yearOf = (t) => new Date(t).getFullYear()
 
 /** Duration as the almanacs write it: "16y" on the life rail, "2y 1m 18d" below. */
+// A period's name. Most systems name it by its planet. A Dasha of signs
+// (Kala Chakra) passes `namer.node` and is named by its sign.
+const nm = (namer, n) => (namer.node ? namer.node(n) : namer.grahaKey(n.lord))
+
 function fmtDur(ms, level, t) {
   const d0 = Math.max(0, Math.round(ms / DAY))
   const y = Math.floor(d0 / 365.25)
@@ -164,7 +168,7 @@ function Rail({ nodes, level, namer, verdictOf, conditionsOf, now, selected, onS
                  rather than take it on trust — and for `contested` both sides
                  have to be visible, since the whole point is that BPHS states
                  both and arbitrates neither. */
-              title={`${namer.grahaKey(n.lord)} — ${fmtDate(a)} → ${fmtDate(b)} (${fmtDur(b - a, level, t)})`
+              title={`${nm(namer, n)} — ${fmtDate(a)} → ${fmtDate(b)} (${fmtDur(b - a, level, t)})`
                      + (v ? `\n\n${v.label.toUpperCase()} — ${v.citation}`
                           + (v.favourable?.length ? `\n${t('dtl.tip.favourable')} ${v.favourable.map((c) => c.condition).join('; ')}` : '')
                           + (v.adverse?.length ? `\n${t('dtl.tip.adverse')} ${v.adverse.map((c) => c.condition).join('; ')}` : '')
@@ -177,8 +181,8 @@ function Rail({ nodes, level, namer, verdictOf, conditionsOf, now, selected, onS
                         : '')}
             >
               <Glyph lord={n.lord} size={18} className="dt-band-glyph" />
-              <span className="dt-band-lord">{namer.grahaKey(n.lord)}</span>
-              <span className="dt-band-vert" aria-hidden="true">{namer.grahaKey(n.lord)}</span>
+              <span className="dt-band-lord">{nm(namer, n)}</span>
+              <span className="dt-band-vert" aria-hidden="true">{nm(namer, n)}</span>
               <span className="dt-band-dur">{fmtDur(b - a, level, t)}</span>
               {/* Presence, not verdict. ch.52-60 name conditions that fire in
                   this cell; the count says how many, and how many could not be
@@ -225,7 +229,7 @@ function Funnel({ nodes, index, namer, label }) {
       </svg>
       <span className="dt-funnel-label">
         <Glyph lord={nodes[index].lord} size={14} />
-        {label} <strong>{namer.grahaKey(nodes[index].lord)}</strong>
+        {label} <strong>{nm(namer, nodes[index])}</strong>
       </span>
     </div>
   )
@@ -247,7 +251,7 @@ function MahaStrip({ maha, namer, now, t, ageAt, years }) {
                 return (
                   <th key={i} className={running ? 'running' : ''} style={{ '--g': `var(--gr-${m.lord})` }}>
                     <Glyph lord={m.lord} size={18} />
-                    <span>{namer.grahaKey(m.lord)}</span>
+                    <span>{nm(namer, m)}</span>
                   </th>
                 )
               })}
@@ -343,7 +347,7 @@ export default function DashaTimeline({
           {dasha.balance_at_birth && (
             <div className="dt-chip">
               <span className="dt-chip-k">{t('dtl.chip.balance')}</span>
-              <span className="dt-chip-v">{dasha.starting_lord_name} — {dasha.balance_at_birth}</span>
+              <span className="dt-chip-v">{dasha.starting_sign != null && namer.node ? namer.node({ sign: dasha.starting_sign }) : dasha.starting_lord_name} — {dasha.balance_at_birth}</span>
             </div>
           )}
           {chain.length > 0 && (
@@ -353,7 +357,7 @@ export default function DashaTimeline({
                 {chain.map((n, i) => (
                   <span key={i} style={{ '--g': `var(--gr-${n.lord})` }} className="dt-chain-lord">
                     {i > 0 && <span className="dt-sep">›</span>}
-                    {namer.grahaKey(n.lord)}
+                    {nm(namer, n)}
                   </span>
                 ))}
               </span>
@@ -386,13 +390,13 @@ export default function DashaTimeline({
                   does not reach down here, and ch.52-60 label too few branches to
                   colour one. */}
               <Rail nodes={antars} level={1} step="2" label={t('dtl.rail.antar')}
-                    sub={t('dtl.rail.antar.sub').replace('{lord}', namer.grahaKey(maha[mi].lord))}
+                    sub={t('dtl.rail.antar.sub').replace('{lord}', nm(namer, maha[mi]))}
                     namer={namer} conditionsOf={conditionsOf} now={now} selected={ai} onSelect={setAi} />
               {pratys?.length > 0 && (
                 <>
                   <Funnel nodes={antars} index={ai} namer={namer} label={t('dtl.funnel.inside')} />
                   <Rail nodes={pratys} level={2} step="3" label={t('dtl.rail.pratyantar')}
-                        sub={t('dtl.rail.pratyantar.sub').replace('{lord}', namer.grahaKey(antars[ai].lord))}
+                        sub={t('dtl.rail.pratyantar.sub').replace('{lord}', nm(namer, antars[ai]))}
                         namer={namer} verdictOf={verdictOf} now={now} />
                 </>
               )}
@@ -411,7 +415,7 @@ export default function DashaTimeline({
                         <Glyph lord={n.lord} size={30} />
                         <div className="dt-now-txt">
                           <div className="dt-now-lord">
-                            {namer.grahaKey(n.lord)}
+                            {nm(namer, n)}
                             {i === chain.length - 1 && <span className="dt-badge">{t('dtl.side.current_badge')}</span>}
                           </div>
                           <div className="dt-now-lvl">{levelName[i]}</div>
@@ -427,7 +431,7 @@ export default function DashaTimeline({
                   <h4>{t('dtl.side.remaining')}</h4>
                   {chain.map((n, i) => (
                     <div key={i} className="dt-rem-row">
-                      <span className="dt-rem-k">{t('dtl.side.in', 'In')} {namer.grahaKey(n.lord)} <span className="dt-rem-lvl">({levelName[i]})</span></span>
+                      <span className="dt-rem-k">{t('dtl.side.in', 'In')} {nm(namer, n)} <span className="dt-rem-lvl">({levelName[i]})</span></span>
                       <span className="dt-rem-v">{longSpan(parse(n.end) - now, t)}</span>
                     </div>
                   ))}
@@ -437,8 +441,8 @@ export default function DashaTimeline({
                   <div className="dt-card">
                     <h4>{t('dtl.side.ages')}</h4>
                     <div className="dt-rem-row"><span className="dt-rem-k">{t('dtl.side.age_now')}</span><span className="dt-rem-v">{age} {t('dtl.chip.years')}</span></div>
-                    <div className="dt-rem-row"><span className="dt-rem-k">{t('dtl.side.age_start').replace('{lord}', namer.grahaKey(chain[0].lord))}</span><span className="dt-rem-v">{ageAt(parse(chain[0].start))} {t('dtl.chip.years')}</span></div>
-                    <div className="dt-rem-row"><span className="dt-rem-k">{t('dtl.side.age_end').replace('{lord}', namer.grahaKey(chain[0].lord))}</span><span className="dt-rem-v">{ageAt(parse(chain[0].end))} {t('dtl.chip.years')}</span></div>
+                    <div className="dt-rem-row"><span className="dt-rem-k">{t('dtl.side.age_start').replace('{lord}', nm(namer, chain[0]))}</span><span className="dt-rem-v">{ageAt(parse(chain[0].start))} {t('dtl.chip.years')}</span></div>
+                    <div className="dt-rem-row"><span className="dt-rem-k">{t('dtl.side.age_end').replace('{lord}', nm(namer, chain[0]))}</span><span className="dt-rem-v">{ageAt(parse(chain[0].end))} {t('dtl.chip.years')}</span></div>
                   </div>
                 )}
               </aside>
@@ -465,7 +469,7 @@ export default function DashaTimeline({
                   <tr key={i} className={(running ? 'running' : '') + (v ? ` v-${v.state}` : '')} style={{ '--g': `var(--gr-${m.lord})` }}>
                     <td className="dt-tbl-lord">
                       <Glyph lord={m.lord} size={16} />
-                      {namer.grahaKey(m.lord)}
+                      {nm(namer, m)}
                       {running && <span className="dt-badge">{t('dtl.side.current_badge')}</span>}
                     </td>
                     <td>{m.years} {t('dtl.tbl.years')}</td>

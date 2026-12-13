@@ -54,6 +54,7 @@ import special_lagna
 import bhava_bala
 import lajjitadi
 import ashtaka_shodhana
+import kalachakra
 import ishta_kashta
 import study as study_mod
 from rasis import all_rasis, rasi
@@ -91,7 +92,7 @@ EPHE_YEAR_MIN, EPHE_YEAR_MAX = 1800, 2399
 
 # Daśā systems we expose: the udu systems whose BPHS example reproduces, plus
 # Aṣṭottarī (group method, validated numerically against its own examples).
-VALID_DASHAS = validated_systems() + ["ashtottari"]
+VALID_DASHAS = validated_systems() + ["ashtottari", kalachakra.KEY]
 
 
 def _now_jd():
@@ -108,6 +109,10 @@ def _dasha_variants(system_key, birth_jd, nak_index, nak_fraction, moon_longitud
     the udu systems use nakṣatra index + fraction.
     """
     def one(year_days):
+        if system_key == kalachakra.KEY:
+            return kalachakra.build_kalachakra(
+                moon_longitude, birth_jd, depth=2, as_of_jd=as_of_jd,
+                tz_name=tz_name, year_days=year_days)
         if system_key == "ashtottari":
             return build_ashtottari(moon_longitude, birth_jd, depth=3,
                                     as_of_jd=as_of_jd, tz_name=tz_name,
@@ -123,6 +128,8 @@ def _dasha_variants(system_key, birth_jd, nak_index, nak_fraction, moon_longitud
 
 
 def _system_meta(key):
+    if key == kalachakra.KEY:
+        return dict(kalachakra.META)
     s = ASHTOTTARI if key == "ashtottari" else SYSTEMS[key]
     return {"key": key, "name": s.name, "total_years": s.total_years,
             "applicability": s.applicability, "citation": s.citation}

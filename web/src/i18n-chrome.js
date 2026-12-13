@@ -4086,5 +4086,45 @@ export const CHROME = {
   "shadbala.edge": {
     "en": "The strength by place uses the divisional signs. These planets sit within one arc-minute of a division edge, so another program can give a different figure:",
     "hi": "स्थान बल वर्ग राशियों से निकलता है। ये ग्रह किसी विभाग के किनारे से एक कला के भीतर हैं, इसलिए दूसरा सॉफ़्टवेयर अलग अंक दे सकता है:"
+  },
+  "kc.pada": {
+    "en": "The Moon is in quarter {pada} of its Nakshatr. That quarter belongs to the {chart} chart.",
+    "hi": "चंद्र अपने नक्षत्र के चरण {pada} में है। यह चरण {chart} चक्र का है।"
+  },
+  "kc.chart.savya": {
+    "en": "Savya",
+    "hi": "सव्य"
+  },
+  "kc.chart.apsavya": {
+    "en": "Apsavya",
+    "hi": "अपसव्य"
+  },
+  "kc.row": {
+    "en": "Its nine signs, in the order they run:",
+    "hi": "इसकी नौ राशियाँ, जिस क्रम में चलती हैं:"
+  },
+  "kc.deha": {
+    "en": "Deha:",
+    "hi": "देह:"
+  },
+  "kc.jeeva": {
+    "en": "Jeeva:",
+    "hi": "जीव:"
+  },
+  "kc.dj_note": {
+    "en": "The text names these two signs for each quarter. They are shown here as facts of the chart.",
+    "hi": "ग्रंथ हर चरण के लिए ये दो राशियाँ बताता है। यहाँ ये कुंडली के तथ्य के रूप में दिखाई गई हैं।"
+  },
+  "kc.antar": {
+    "en": "Each Maha-Dasha holds nine Antar-Dashas. They run round the same nine signs from the Maha-Dasha's own sign. Some programs show twelve equal parts instead.",
+    "hi": "हर महादशा में नौ अंतर्दशाएँ होती हैं। वे महादशा की अपनी राशि से उन्हीं नौ राशियों पर चलती हैं। कुछ सॉफ़्टवेयर इसकी जगह बारह बराबर भाग दिखाते हैं।"
+  },
+  "kc.repeat": {
+    "en": "From {date} the nine signs begin again, as in the text's worked examples. Some programs pass to the next quarter's signs from that date.",
+    "hi": "{date} से नौ राशियाँ फिर शुरू होती हैं, जैसा ग्रंथ के उदाहरणों में है। कुछ सॉफ़्टवेयर उस तारीख़ से अगले चरण की राशियाँ लेते हैं।"
+  },
+  "kc.sensitive": {
+    "en": "This Dasha is very sensitive to the Moon's place. One second of arc moves every date by up to three days, so two programs can differ by a day.",
+    "hi": "यह दशा चंद्र की स्थिति पर बहुत निर्भर है। एक विकला का अंतर हर तारीख़ को तीन दिन तक खिसका देता है, इसलिए दो सॉफ़्टवेयर में एक दिन का अंतर आ सकता है।"
   }
 }

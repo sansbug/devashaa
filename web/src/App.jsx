@@ -1301,6 +1301,7 @@ export default function App() {
           <section className="table-panel" id="rg-dasha">
             <h3>{t('dasha.title')}</h3>
             <DashaTree
+              namer={namer}
               dasha={chart.dasha}
               chartMeta={{
                 jd_ut: chart.jd_ut,

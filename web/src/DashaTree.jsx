@@ -20,11 +20,12 @@ function fmtYears(y, yearDays) {
   return [yy && `${yy}y`, mm && `${mm}m`, dd && `${dd}d`].filter(Boolean).join(' ') || '0d'
 }
 
-function DashaNode({ node, nameOf, yearDays }) {
+function DashaNode({ node, nameOf, yearDays, yogini }) {
   const [open, setOpen] = useState(node.is_current)
   const { t } = useLang()
   const hasSub = node.sub && node.sub.length > 0
-  const label = nameOf(node.lord) || node.lord_name
+  // Yogini: the period is the Yogini's; her planet is shown beside her name.
+  const label = yogini ? `${node.lord_name} · ${nameOf(node.lord) || node.lord}` : (nameOf(node.lord) || node.lord_name)
 
   return (
     <div className={`d-node lvl-${node.level}${node.is_current ? ' current' : ''}`}>
@@ -43,7 +44,7 @@ function DashaNode({ node, nameOf, yearDays }) {
       {open && hasSub && (
         <div className="d-children">
           {node.sub.map((s, i) => (
-            <DashaNode key={i} node={s} nameOf={nameOf} yearDays={yearDays} />
+            <DashaNode key={i} node={s} nameOf={nameOf} yearDays={yearDays} yogini={yogini} />
           ))}
         </div>
       )}
@@ -185,7 +186,12 @@ export default function DashaTree({
       )}
       <DashaTimeline
         dasha={tree}
-        namer={{ grahaKey: (k) => nameOf(k) || k }}
+        namer={{ grahaKey: (k) => {
+          const planet = nameOf(k) || k
+          if (tree.system_key !== 'yogini') return planet
+          const y = (tree.mahadashas.find((m) => m.lord === k) || {}).lord_name
+          return y ? `${y} · ${planet}` : planet
+        } }}
         verdictOf={verdicts ? (lord) => verdicts[lord] : undefined}
         conditionsOf={antarCells ? (lord) => antarCells[lord] : undefined}
         onMahaChange={setAntarMaha}
@@ -198,7 +204,7 @@ export default function DashaTree({
 
       <div className="dasha-tree">
         {tree.mahadashas.map((m, i) => (
-          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} />
+          <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} />
         ))}
       </div>
       <p className="dasha-note">

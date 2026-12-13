@@ -232,10 +232,10 @@ function Funnel({ nodes, index, namer, label }) {
 }
 
 /** The whole cycle as a strip — nine columns, exact dates, nothing to scale. */
-function MahaStrip({ maha, namer, now, t, ageAt }) {
+function MahaStrip({ maha, namer, now, t, ageAt, years }) {
   return (
     <div className="dt-strip">
-      <div className="dt-strip-title">{t('dtl.strip.title', 'All mahādaśās')} <span>· {t('dtl.rail.maha.sub')}</span></div>
+      <div className="dt-strip-title">{t('dtl.strip.title', 'All mahādaśās')} <span>· {t('dtl.rail.maha.sub').replace('120', String(years || 120))}</span></div>
       <div className="dt-table-wrap">
         <table className="dt-strip-t">
           <thead>
@@ -379,7 +379,7 @@ export default function DashaTimeline({
         <>
           <div className="dt-body">
             <div className="dt-rails">
-              <Rail nodes={maha} level={0} step="1" label={t('dtl.rail.maha')} sub={t('dtl.rail.maha.sub')}
+              <Rail nodes={maha} level={0} step="1" label={t('dtl.rail.maha')} sub={t('dtl.rail.maha.sub').replace('120', String(dasha.total_years || 120))}
                     namer={namer} verdictOf={verdictOf} now={now} selected={mi} onSelect={pickMaha} />
               <Funnel nodes={maha} index={mi} namer={namer} label={t('dtl.funnel.inside')} />
               {/* Rail 2 takes conditionsOf but NOT verdictOf: ch.47's mahādaśā verse
@@ -396,7 +396,7 @@ export default function DashaTimeline({
                         namer={namer} verdictOf={verdictOf} now={now} />
                 </>
               )}
-              <MahaStrip maha={maha} namer={namer} now={now} t={t} ageAt={ageAt} />
+              <MahaStrip years={dasha.total_years} maha={maha} namer={namer} now={now} t={t} ageAt={ageAt} />
             </div>
 
             {/* ── sidebar: where the reader is standing right now ─────────── */}

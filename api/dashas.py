@@ -51,6 +51,11 @@ class DashaSystem:
     # True when the verse counts FROM the janma nakshatra TO the reference one
     # (Dvadasottari, ch.46 vv.27-28: "Count from Janma Nakshatra to Revati").
     count_to_ref: bool = False
+    # Yogini (ch.46 vv.195-199): "Add 3 to the Janma nakshatra and divide it by
+    # 8. The remainder 1 etc. will indicate the Yogini Dasa of Mangala etc."
+    # When set, the start is (janma + add_then_divide) mod N, a remainder of 0
+    # meaning the last lord, and ref_nakshatra is not used.
+    add_then_divide: int | None = None
 
     @property
     def total_years(self) -> int:
@@ -75,6 +80,8 @@ class DashaSystem:
         Count nakṣatras from ref to janma (inclusive of the origin's slot) and
         take modulo N. idx0 = (janma − ref) mod 27, then mod N.
         """
+        if self.add_then_divide is not None:
+            return self.order()[(janma_nak + self.add_then_divide - 1) % self.n]
         if self.count_to_ref:
             delta = (self.ref_nakshatra - janma_nak) % 27
         else:
@@ -168,6 +175,21 @@ SYSTEMS: dict[str, DashaSystem] = {
         example=None,
         applicability="Day birth with Lagna in the Sun's horā, or night birth "
                       "with Lagna in the Moon's horā.",
+    ),
+    # Yogini Dasa. The eight Yoginis in the verse's order, each with the planet
+    # "born from" her (vv.196-198) and her years, 1 to 8 (v.199). The display
+    # name is the Yogini's; the key is her planet. Page image: Vol II printed
+    # pp.571-572. The verses name no chart it is limited to.
+    "yogini": DashaSystem(
+        key="yogini", name="Yogini",
+        lords=(("moon", "Mangala", 1), ("sun", "Pingala", 2), ("jupiter", "Dhanya", 3),
+               ("mars", "Bhramari", 4), ("mercury", "Bhadrika", 5), ("saturn", "Ulka", 6),
+               ("venus", "Siddha", 7), ("rahu", "Sankata", 8)),
+        ref_nakshatra=NAK["ashwini"],
+        citation="BPHS Vol II ch.46 vv.195-199",
+        example=(NAK["mrigasira"], "rahu"),   # Mrigasira 5 + 3 = 8, remainder 0: Sankata (p.572)
+        applicability="",
+        add_then_divide=3,
     ),
 }
 

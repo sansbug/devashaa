@@ -162,9 +162,10 @@ shown under the name so the colour is never the only cue.
 ## Janm Patrika (`JanmPatrika.jsx`, `patrika.js`, `api/patrika.py`)
 
 Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".
-The FIRST page is the family's own printed cover (owner: "Use my family's art"): `web/public/patrika-cover.jpg`, their
-photo straightened, the shadow lifted, the hand-written name and date covered and the printer's line removed (owner); `PatrikaCover.jsx` writes रा.रा. and
-the NAME only on it (owner: "no dob either, all the details are inside"). ⚠ Never put a date, place or address there.
+The FIRST page is the cover image the owner supplied (2026-12-14), in the style of their family's printed cover:
+`web/public/patrika-cover.jpg` (1086×1448). `PatrikaCover.jsx` writes the NAME only on the cream tile's line (owner:
+"name appears in that yellow tile", "no dob either, all the details are inside"). ⚠ Never a date, place or address
+there. Bump the `?v=` on the image link when the file changes (Cloudflare's edge keeps the old one).
 The pages follow that patrika: birth + calendar page, Lagn and Moon charts + graha spasht, the Chalit lotus
 (Surya face) + the twelve Bhaav middles, the round varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30
 lotuses, each with the line printed on traditional patrika forms and its BPHS ch.7 topic), the three Maitri

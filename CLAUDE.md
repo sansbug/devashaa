@@ -163,7 +163,7 @@ shown under the name so the colour is never the only cue.
 
 Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".
 The FIRST page is the family's own printed cover (owner: "Use my family's art"): `web/public/patrika-cover.jpg`, their
-photo straightened, the shadow lifted and the hand-written name and date covered; `PatrikaCover.jsx` writes रा.रा. and
+photo straightened, the shadow lifted, the hand-written name and date covered and the printer's line removed (owner); `PatrikaCover.jsx` writes रा.रा. and
 the NAME only on it (owner: "no dob either, all the details are inside"). ⚠ Never put a date, place or address there.
 The pages follow that patrika: birth + calendar page, Lagn and Moon charts + graha spasht, the Chalit lotus
 (Surya face) + the twelve Bhaav middles, the round varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30

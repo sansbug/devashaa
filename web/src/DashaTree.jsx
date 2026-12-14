@@ -258,11 +258,6 @@ export default function DashaTree({
           <p className="up-note">{t('chp.antar')}</p>
         </div>
       )}
-      {tree.applicability && (
-        <p className="dasha-applies">
-          <strong>{t('dt.applies.label')}</strong> {tree.applicability}
-        </p>
-      )}
       {/* A Dasha of planets: the board (owner, 2026-12-14). A Dasha of signs keeps the timeline. */}
       {!signs && (
         <DashaBoard

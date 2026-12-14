@@ -14,7 +14,7 @@ export default function PatrikaCover({ name }) {
   const size = Math.min(54, Math.max(24, 520 / Math.max(1, n.length * 0.62)))
   return (
     <svg className="jp-coverart" viewBox="0 0 940 1540" role="img" aria-label={`अथ श्री जन्मपत्रिका · ${n}`}>
-      <image href="/patrika-cover.jpg?v=2" x="0" y="0" width="940" height="1540" preserveAspectRatio="none" />
+      <image href="/patrika-cover.jpg?v=3" x="0" y="0" width="940" height="1540" preserveAspectRatio="none" />
       <text x="284" y="1370" fontSize="30" fill={RED} fontFamily={FONT}>रा.रा.</text>
       <text x="608" y="1366" textAnchor="middle" fontSize={size} fill={NAVY} fontFamily={FONT}>{n}</text>
     </svg>

@@ -3966,7 +3966,7 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .db section { background: var(--db-cream); border: 1px solid var(--db-line); border-radius: 12px; padding: .75rem .85rem; min-width: 0; }
 .db-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: .9rem; }
 .db-snap { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: .8rem; padding: 0 !important; overflow: hidden; }
-.db-snap-art { background: #1d3557 url('/patrika-cover.jpg?v=4') 50% 36% / 250% auto no-repeat; min-height: 150px; }
+.db-snap-art { background: #1c2a4a url('/dasha-ganesh.jpg?v=1') 50% 50% / cover no-repeat; min-height: 150px; }
 .db-snap-body { padding: .75rem .6rem .7rem 0; }
 .db-snap dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem .7rem; margin: 0; font-size: .84rem; }
 .db-snap dt { color: var(--dim); }

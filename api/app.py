@@ -51,6 +51,7 @@ import shadbala_context
 import upagraha
 import birth_particulars
 import patrika
+import ashtakoota
 import shayanadi
 import special_lagna
 import bhava_bala
@@ -1211,6 +1212,22 @@ def patrika_marks():
         return jsonify({"marks": patrika.marks([str(t) for t in times], tz)})
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Could not compute the marks: {e}"}), 400
+
+
+@app.post("/api/match")
+def match_kootas():
+    """The eight Kootas of Muhurta Cintamani ch.6 for two sidereal Moon longitudes (ashtakoota.py).
+
+    Body: {"bride_moon": 0-360, "groom_moon": 0-360}. Only the two numbers travel: no birth details.
+    """
+    body = request.get_json(silent=True) or {}
+    try:
+        b, g = float(body["bride_moon"]), float(body["groom_moon"])
+        if not (0 <= b < 360 and 0 <= g < 360):
+            raise ValueError("out of range")
+    except Exception:  # noqa: BLE001
+        return jsonify({"error": "need bride_moon and groom_moon: sidereal longitudes, 0 to 360"}), 400
+    return jsonify(ashtakoota.match(b, g))
 
 
 @app.post("/api/varshaphal")

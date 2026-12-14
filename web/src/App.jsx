@@ -59,11 +59,13 @@ import { LandingHero, RunningCard, ChartSummary, WhoCard, HouseExplorer, useStor
 import NorthDeckChart from './NorthDeckChart.jsx'
 import SouthDeckChart from './SouthDeckChart.jsx'
 import { listProfiles, saveProfile, deleteProfile, replaceAll } from './profiles.js'
+import PlaceField from './PlaceField.jsx'
 import { API } from './config.js'
 import './App.css'
 
 // Pūjā & Havan is its own section with its own bundle — nothing of it loads with a chart.
 const PoojaApp = lazy(() => import('./pooja/PoojaApp.jsx'))
+const MatchPage = lazy(() => import('./MatchPage.jsx'))
 const ChartWalkthrough = lazy(() => import('./ChartWalkthrough.jsx'))
 const StudyPage = lazy(() => import('./StudyPage.jsx'))
 
@@ -112,73 +114,6 @@ const fmtAyan = (v) => {
   const m = Math.floor((v - d) * 60)
   const s = ((v - d) * 60 - m) * 60
   return `${d}°${pad(m)}'${s.toFixed(2)}"`
-}
-
-function PlaceField({ onPick, place }) {
-  const { t } = useLang()
-  const [q, setQ] = useState(place?.name || '')
-  const [hits, setHits] = useState([])
-  const [busy, setBusy] = useState(false)
-  const timer = useRef(null)
-  const slow = useSlow(busy)
-
-  // Loading a saved profile sets `place` from outside; without this the input
-  // would sit empty while a place was in fact selected. The search effect below
-  // then no-ops, because q === place.name.
-  useEffect(() => {
-    if (place?.name) setQ(place.name)
-  }, [place])
-
-  useEffect(() => {
-    if (!q.trim() || (place && q === place.name)) { setHits([]); return }
-    clearTimeout(timer.current)
-    // Short debounce: the lookup is a local SQLite query (~0.05 ms), so this only
-    // needs to coalesce keystrokes. (It was 600 ms to respect Nominatim's
-    // 1 req/sec policy back when place search hit the network.)
-    timer.current = setTimeout(async () => {
-      setBusy(true)
-      try {
-        const r = await fetch(`${API}/api/places?q=${encodeURIComponent(q)}`)
-        const j = await r.json()
-        setHits(j.places || [])
-      } catch {
-        setHits([])
-      } finally {
-        setBusy(false)
-      }
-    }, 150)
-    return () => clearTimeout(timer.current)
-  }, [q, place])
-
-  return (
-    <div className="field place-field">
-      <label htmlFor="place">{t('form.place.label')}</label>
-      <input
-        id="place" type="text" value={q} autoComplete="off"
-        placeholder={t('form.place')}
-        onChange={(e) => setQ(e.target.value)}
-      />
-      {busy && <div className="hint">{slow ? t('form.waking', 'Waking the server. The first search can take up to a minute…') : t('form.searching')}</div>}
-      {hits.length > 0 && (
-        <ul className="hits">
-          {hits.map((p, i) => (
-            <li key={i}>
-              <button type="button" onClick={() => { onPick(p); setQ(p.name); setHits([]) }}>
-                <strong>{p.name.split(',')[0]}</strong>
-                <span>{p.name.split(',').slice(1).join(',').trim()}</span>
-                <em>{p.latitude.toFixed(4)}, {p.longitude.toFixed(4)} · {p.timezone}</em>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {place && (
-        <div className="picked">
-          {place.latitude.toFixed(4)}, {place.longitude.toFixed(4)} · {place.timezone}
-        </div>
-      )}
-    </div>
-  )
 }
 
 /** A swatch drawn with the ruler's own classes, so the key cannot drift from
@@ -748,6 +683,9 @@ export default function App() {
   if (route === '/study') {
     return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><StudyPage onBack={() => go('/')} birth={{ date, time, place }} /></Suspense>
   }
+  if (route === '/match') {
+    return <LangContext.Provider value={langValue}><Suspense fallback={<div className="page"><p className="sub">…</p></div>}><MatchPage onBack={() => go('/')} refs={refs} setLang={changeLang} /></Suspense></LangContext.Provider>
+  }
   if (route === '/privacy') return <Privacy onBack={() => go('/')} />
   if (route === '/references') return <References lang={lang} onBack={() => go('/')} />
   if (route === '/support') return <Support lang={lang} onBack={() => go('/')} />
@@ -766,6 +704,7 @@ export default function App() {
         <nav className="site-tabs" aria-label={t('site.sections', 'Sections of the site')}>
           <a className="on" href="/" aria-current="page">{t('site.jyotisha', 'Jyotiṣa charts')}</a>
           <a href="/pooja" onClick={(e) => { e.preventDefault(); go('/pooja') }}>{t('site.pooja', 'Pūjā & Havan')}</a>
+          <a href="/match" onClick={(e) => { e.preventDefault(); go('/match') }}>{t('site.match', 'Kundli Milan')}</a>
           {/* Vedela is another server's pages under /vedela/ (web/vedela-worker.js): a real link, not a route. */}
           <a href="/vedela/">{t('site.vedela', 'Vedela')}</a>
         </nav>

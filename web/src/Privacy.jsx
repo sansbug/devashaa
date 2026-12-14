@@ -164,6 +164,9 @@ export default function Privacy({ onBack }) {
           opening a daśā period sends the computed planetary positions. The
           Janm Patrika sends the start time of each daśā period and the time
           zone, to work out the Vikram year and the Sun’s place at each start.
+          Kundli Milan sends both people’s birth details to make their two
+          charts, as casting a chart does. It then sends only the two Moon
+          positions to count the Kootas.
         </p>
         <p>
           <strong>Nothing from any of those requests is written to disk or to

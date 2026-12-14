@@ -4073,3 +4073,59 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .db-tab td:nth-child(3), .db-tab td:nth-child(4), .db-tab td:nth-child(5) { white-space: nowrap; }
 @media (max-width: 1100px) { .db-bottom { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .db-snap { grid-template-columns: 96px minmax(0, 1fr); } .db-snap-art { width: 84px; } }
+
+/* ── Kundli Milan (/match, MatchPage.jsx) ── */
+.km h2 { margin-bottom: .3rem; }
+.km-lede { font-size: 1rem; }
+.km-caution { background: #fdf3dc; border-left: 4px solid #c98a1b; padding: .5rem .7rem; border-radius: 6px; font-size: .9rem; }
+.km-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0 .4rem; }
+.km-person { border: 1px solid var(--line, #e3d6bd); border-radius: 12px; padding: .7rem .9rem; display: grid; gap: .5rem; min-width: 0; }
+.km-person legend { font-weight: 700; padding: 0 .3rem; }
+.km-person label { display: grid; gap: .2rem; font-size: .85rem; }
+.km-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.km-go { margin: .6rem 0; padding: .55rem 1.2rem; font-weight: 700; border-radius: 8px; }
+.km-note, .km-small { font-size: .82rem; color: var(--dim); }
+.km-sec { background: #fdf6e9; border: 1px solid #ecdcc0; border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0; min-width: 0; }
+.km-sec h3 { margin: 0 0 .5rem; text-transform: none; letter-spacing: 0; }
+.km-sec h3 small { font-weight: 400; font-size: .8rem; color: var(--dim); }
+.km-moons { font-size: .88rem; }
+.km-table { width: 100%; border-collapse: collapse; font-size: .84rem; background: #fff; }
+.km-table th, .km-table td { border-bottom: 1px solid #ecdcc0; padding: .4rem .45rem; text-align: left; vertical-align: top; white-space: normal; text-transform: none; letter-spacing: 0; }
+.km-table td p { margin: .15rem 0; }
+.km-table tr.km-def > th { color: #b3261e; }
+.km-table tr.km-def .km-pts b { color: #b3261e; }
+.km-pts { white-space: nowrap !important; font-size: .95rem; }
+.km-table tfoot th, .km-table tfoot td { background: #fdecc4; font-weight: 600; }
+.km-src { font-size: .76rem; color: var(--dim); }
+.km-flag { font-size: .76rem; color: #8a5a00; }
+.km-cite { color: var(--dim); font-size: .72rem; margin-left: .2rem; }
+.km-ex { list-style: none; padding: 0; display: grid; gap: .35rem; font-size: .84rem; }
+.km-ex li { background: #fff; border: 1px solid #ecdcc0; border-radius: 8px; padding: .35rem .5rem; }
+.km-chip { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 .45rem; border-radius: 99px; border: 1px solid; margin-right: .35rem; }
+.km-ex-met .km-chip { color: #1d7a46; border-color: #1d7a46; background: #e7f5ec; }
+.km-ex-not_met .km-chip { color: #555; border-color: #999; background: #f3f3f3; }
+.km-ex-undetermined .km-chip { color: #8a5a00; border-color: #8a5a00; background: #fdf1d8; }
+.km-ex i { color: var(--dim); }
+.km-kind { color: var(--dim); }
+.km-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .9rem; }
+.km-card { background: #fff; border: 1px solid #ecdcc0; border-radius: 10px; padding: .6rem .75rem; font-size: .85rem; min-width: 0; }
+.km-card h4 { margin: 0 0 .3rem; }
+.km-card h5 { margin: .6rem 0 .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+.km-card ul { margin: 0; padding-left: 1.1rem; }
+.km-md-met { border-left: 4px solid #b3261e; }
+.km-md-cancelled { border-left: 4px solid #c98a1b; }
+.km-md-not { border-left: 4px solid #1d7a46; }
+.km-hl { font-weight: 600; }
+.km-q { margin: .35rem 0; padding: .3rem .6rem; border-left: 3px solid #c98a1b; background: #fffaf0; font-size: .82rem; }
+.km-held-open { margin: .3rem 0; padding: .3rem .6rem; border-left: 3px solid #999; font-size: .82rem; }
+.km-not p { margin: .25rem 0; font-size: .86rem; }
+@media (max-width: 700px) { .km-table thead { display: none; } .km-table tr { display: grid; grid-template-columns: 1fr 1fr; } .km-table tr > th { grid-column: 1 / -1; } .km-table td:last-child { grid-column: 1 / -1; } }
+.km-table tbody th { color: var(--ink); font-size: .9rem; font-weight: 700; }
+.km-table tbody tr.km-def > th { color: #b3261e; }
+.km-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.km-lang button { margin-left: .3rem; padding: .2rem .6rem; border-radius: 6px; }
+.km-lang button[aria-pressed="true"] { font-weight: 700; outline: 2px solid #c98a1b; }
+@media (max-width: 700px) {
+  .km-table tbody tr { grid-template-columns: 1fr 1fr 1fr; }
+  .km-table td[data-l]::before { content: attr(data-l); display: block; font-size: .68rem; color: var(--dim); }
+}

@@ -3095,6 +3095,10 @@ export const CHROME = {
     "en": "Jyotiṣa charts",
     "hi": "ज्योतिष कुंडली"
   },
+  "site.match": {
+    "en": "Kundli Milan",
+    "hi": "कुंडली मिलान"
+  },
   "site.pooja": {
     "en": "Pūjā & Havan",
     "hi": "पूजा एवं हवन"

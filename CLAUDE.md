@@ -159,6 +159,37 @@ shown under the name so the colour is never the only cue.
   prediction" from UI strings: state the fact instead.
 - A chart shared before this existed has no `quality`: no colour, nothing breaks.
 
+## Kundli Milan (`/match`, `MatchPage.jsx`, `api/ashtakoota.py`, `api/ashtakoota_rules.py`)
+
+Owner, 2026-12-14: a fully traceable 36-Guna engine from Muhurta Chintamani, then a SEPARATE D1 / D9 comparison.
+"Do not invent a single overall compatibility percentage … Those belong to different traditional methods." The page
+also says these are cultural, interpretive systems, not scientifically tested predictors.
+- **Three sections, never blended**: (1) the eight Kootas (Muhurta Chintamani ch.6, Sharma's translation, checked
+  against the Piyushadhara Sanskrit edition's verse numbers), (2) Mangal dosh for each person (`doshas.js`, BPHS ch.80
+  vv.47-49: when both have it, vv.48-49 say it has no effect), (3) the D1 and D9 side by side: the 7th house, its lord,
+  Shukr, Guru, the D9 Lagn, and the registered 7th-house passages (ch.24 lord-in-house held under `CARE`). No score
+  in (2) or (3).
+- **Where each number comes from.** The verses give the classes, friendships and bad distances. The POINTS (1-8, 36)
+  and every point table are the TRANSLATOR's notes and specula, and each Koota says which. The 36 total is the plain
+  sum. An exception (vv.32, 33, 37, the translator's Varna and Navamsha notes) is listed with its condition and
+  met / not met / not determined, and NEVER changes the total. The score band is the translator's quotation of
+  Jyotirnibandha (p.157), with its stricter variant when the Bhakoot is bad.
+- ⚠ **The printed book has faults, declared in `ashtakoota_rules.py`'s docstring and flagged in each result**: the Yoni
+  table's Mahisha and Vyaghra rows are shifted one cell; Ashwa-Mahisha prints 1 though the note scores great enemies 0;
+  some Yoni cells differ from their mirror; Capricorn's first half is printed under two Vashya classes; v.23's
+  translation and the Vashya table disagree on which half of Sagittarius is human; the Graha-maitri note (friend-enemy
+  2, neutral-enemy 0) disagrees with its own table (1, ½) and the table is used. `api/test_ashtakoota.py` pins them.
+- The text's method is written for a bride and a groom and is not symmetric: the roles are kept as the text has them.
+- ⚠ Sensitive verses (v.30 Gana, v.31 Bhakoot, v.34 Nadi: death, loss of children) are shown only on request.
+- Ours, declared on the page: two lords are "friends" when each names the other a friend in vv.27-28 (or one planet
+  rules both). v.32's "strong" Navamsha lords are not assessed, so that way reports "not determined".
+- `POST /api/match` takes only the two sidereal Moon longitudes; the birth details go to `/api/chart` as usual.
+- The text is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams. NOT built yet: South Indian
+  10-Porutham (needs its own documented source: ask the owner), Phaladeepika and Jataka Parijata on the 7th house (not
+  registered), marriage Dasha, marriage Muhurta.
+- Source PDFs: the owner's Downloads (`512429522-Muhurtha-Chinthamani.pdf`: printed page = PDF − 4, JBIG2 pages, render
+  with pypdfium2; `595907466-Muhurta-Chintamani.pdf`: printed page = PDF + 3).
+
 ## Dasha board (`DashaBoard.jsx`, Full analysis › Dasha)
 
 Owner, 2026-12-14, from a mockup: "i want the one attached. with meaning of dashas … what that dasha brings current

@@ -36,7 +36,29 @@ WHAT IS NOT EVALUATED, and why:
     the rasi or the navamsa chart.
   * vv.33, 35, 37 and the "strong planets" alternative of vv.31-32: they need strength,
     or are stated only as "similarly".
-  * ch.30 (Upapada) except v.39: mostly spouse and children verses (CLAUDE.md rule 2).
+  * ch.30 vv.7-38 (the 2nd from the Upapada, and the verses after): the number of wives,
+    the wife's death and its age, her diseases and character (CLAUDE.md rule 2).
+
+UPAPADA (ch.30 vv.1-6, printed pp.303-304, read from the page images 2026-12-14; owner the
+same day: "Yes, Upapada", after "Show on request" for a held verse).
+  * WHICH HOUSE. The verse says only "the bhava following the natal ascendant". The
+    translator's note (p.304) lists the views and takes this one, with his own worked
+    example (Scorpio rising: the pada of the 2nd house, Aquarius): the pada of the 12TH
+    house when an ODD sign rises, of the 2ND house when an EVEN sign rises. That reading is
+    used, as his worked examples are used for the padas above, and every match says so in
+    its `note`. For an odd sign rising it is also the plain "12th house" reading.
+  * The pada itself is counted by ch.29 vv.1-5 with the exceptions of vv.4-5, as he directs.
+  * "Aspected" = a full graha drishti, as in his own note to these verses (Mars's 8th
+    aspect on the Upapada, Jupiter's 9th on the 2nd from it).
+  * THE SUN (v.6): "not a malefic" when exalted or in a friendly sign, a malefic when in
+    debilitation or in an enemy's sign. The verse does not say how he counts in his own or
+    a neutral sign: there he is left out, and so is Leo as "a malefic's sign", and the
+    match says so.
+  * THE EXCEPTION (v.5): a benefic in or aspecting the Upapada, or aspecting the related
+    malefic (the translator's bracket). A benefic only JOINED with that malefic is not
+    counted: his example on p.305 has Jupiter with the aspecting Mars and does not apply it.
+  * The verse names the lack of a spouse ("go without a wife"). It is returned WHOLE and is
+    held as a sensitive passage wherever it is shown.
 """
 
 from __future__ import annotations
@@ -96,6 +118,23 @@ def bhava_padas(lagna: int, rasi: dict) -> dict:
         lord = RASI_LORD[s]
         out[h] = pada(s, rasi[lord])
     return out
+
+
+def upapada(lagna: int, rasi: dict) -> dict:
+    """ch.30 vv.1-2, in the translator's reading (see the docstring): the pada of the 12th
+    house for an odd sign rising, of the 2nd house for an even sign rising."""
+    odd = lagna % 2 == 0                      # Aries = 0 is the first, an odd sign
+    h = 12 if odd else 2
+    s = _from(lagna, h)
+    return {"sign": pada(s, rasi[RASI_LORD[s]]), "pada_of": h, "lagna_odd": odd}
+
+
+SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius",
+         "Capricorn", "Aquarius", "Pisces"]
+UPAPADA_NOTE = ("Which house the Upapada is counted from is the translator's reading of the verse (note, p.304): "
+                "the 12th house for an odd sign rising, the 2nd for an even sign. Other commentaries read it differently.")
+SUN_NOTE = ("The verse does not say how the Sun counts in his own or a neutral sign. "
+            "He is left out here, and Leo is not counted as a malefic's sign.")
 
 
 def graha_pada(graha: str, sign: int) -> int | None:
@@ -197,6 +236,8 @@ V = {
               "If the Lagna Pada and Dara Pada are mutually angular or trinal, there will be amity between the couple; if these be in mutually 6th/8th/12th, doubtlessly mutual enmity will crop up."),
     "29.36": ("BPHS I ch.29 v.36 (p.303)",
               "If the Lagna Pada and Dara Pada are mutually angular or 3rd and 11th or trinal, the native will be a king ruling the earth."),
+    "30.1-6": ("BPHS I ch.30 vv.1-6 (pp.303-304)",
+               "O Brahmin, now I tell you about Upa Pada, the auspiciousness of which will confer on the native happiness from progeny, wife etc. The Pada of Lagna (i.e. Arudha Lagna) explained earlier is (of course) of prime importance. Upa pada is calculated for the bhava following the natal ascendant. This Upa Pada is also called Gauna Pada. O excellent of the Brahmins, if Upa Pada is conjunct or aspected by a benefic planet, one will obtain full happiness from progeny and spouse. Should the Upa pada be in a malefic's sign or is aspected by or is conjunct a malefic, one will become an ascetic and go without a wife. If (in the said circumstances) there be a benefic aspect (on upa pada or the related malefic), or conjunction, deprival of spouse will not come to pass. In this case, the Sun if exalted or in a friendly sign, is not a malefic. He is a malefic if in debilitation or in an enemy's sign."),
     "30.39": ("BPHS I ch.30 v.39 (p.310)",
               "If Mercury is in Lagna Pada, the native will lord over whole country while Jupiter will make him a knower of all things. Venus in this context denotes a poet/speaker."),
     "31.11-17": ("BPHS I ch.31 vv.11-17 (p.315)",
@@ -339,6 +380,47 @@ def evaluate(positions: dict, lagna: int, moon_waxing=None, natures: dict | None
     if d in (1, 4, 7, 10, 3, 11, 5, 9):
         hit("29.36", [{"polarity": "favourable", "why": f"The Arudha Lagna and the Dara Pada are {_ord(d)} and {_ord(back)} from each other."}])
 
+    # ch.30 vv.1-6: the Upapada
+    up = upapada(lagna, rasi)
+    ul = up["sign"]
+    sun_state = state.get("sun")
+    sun_malefic = True if sun_state in ("debilitated", "enemy") else False if sun_state in ("exalted", "friend") else None
+
+    def _mal(g):
+        return sun_malefic is True if g == "sun" else natures.get(g) == "malefic"
+
+    def _ben(g):
+        return g != "sun" and natures.get(g) == "benefic"
+
+    related = sorted(set(occ.get(ul, [])) | asp.get(ul, set()))
+    ben_ul = [g for g in related if _ben(g)]
+    mal_ul = [g for g in related if _mal(g)]
+    sign_lord = RASI_LORD[ul]
+    mal_sign = sign_lord in ("mars", "saturn") or (sign_lord == "sun" and sun_malefic is True)
+    # v.5: a benefic ASPECTING the related malefic also lifts the result. A benefic merely joined
+    # with that malefic does not: the translator's own example (p.305) has Jupiter with the
+    # aspecting Mars and still reads the Upapada as "without benefic's aspect".
+    ben_on_mal = sorted({b for m in mal_ul for b in asp.get(rasi[m], set()) if _ben(b) and b != m})
+    cl = []
+    if ben_ul:
+        cl.append({"polarity": "favourable", "why": f"A benefic is in or aspects the Upapada ({SIGNS[ul]}): {_names(ben_ul)}."})
+    if mal_sign or mal_ul:
+        why = []
+        if mal_sign:
+            why.append(f"The Upapada is in {SIGNS[ul]}, a malefic's sign")
+        if mal_ul:
+            why.append(f"{'a' if mal_sign else 'A'} malefic is in or aspects it: {_names(mal_ul)}")
+        cl.append({"polarity": "adverse", "why": (", and ".join(why) if mal_sign else why[0]) + "."})
+        lift = sorted(set(ben_ul) | set(ben_on_mal))
+        if lift:
+            cl.append({"polarity": "favourable",
+                       "why": f"The verse's own exception applies: a benefic is in or aspects the Upapada, or aspects that malefic ({_names(lift)})."})
+    if cl:
+        notes = [UPAPADA_NOTE]
+        if sun_malefic is None and ("sun" in related or sign_lord == "sun"):
+            notes.append(SUN_NOTE)
+        hit("30.1-6", cl, note=" ".join(notes), house=7, sensitive=True)
+
     # ch.30 v.39: Mercury / Jupiter / Venus IN the Arudha Lagna
     mjv = [g for g in in_(1) if g in ("mercury", "jupiter", "venus")]
     if mjv:
@@ -383,5 +465,7 @@ def evaluate(positions: dict, lagna: int, moon_waxing=None, natures: dict | None
         "argala": {"houses": on_house, "arudha_lagna": on_al, "seventh_from_al": on_al7,
                    "v10_note": "Santhanam's note to ch.31 v.10 (p.314): obstruction happens only in these two quarter cases.",
                    "aspect_convention": "full graha drishti (ch.26)"},
+        "upapada": {**up, "house_from_lagna": _count(lagna, ul), "note": UPAPADA_NOTE,
+                    "citation": "BPHS I ch.30 vv.1-2 (p.303); the house by the translator's note (p.304)"},
         "matches": matches,
     }

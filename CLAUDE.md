@@ -402,6 +402,10 @@ its source beside it:
   medical / legal instructions. (Chart-based money guidance with its basis is allowed since
   2026-11-26, rule 2; the summary carries it, these notes do not yet.) No health area; the
   8th house is in no area. The test pins all of this.
+- The Upapada (BPHS ch.30 vv.1-6, page images, 2026-12-14) is in `api/arudha_argala.py` and shows on the
+  owner-only /study page only, like the Arudha chapters. ⚠ Which house it is counted from is the TRANSLATOR's
+  reading (note p.304: 12th house for an odd sign rising, 2nd for an even one) and every match says so. The
+  block is `sensitive` ("go without a wife"). vv.7-38 stay out. `test_arudha_argala.py` pins his worked example.
 - ch.13 vv.8-10 and 12 are in `bhava_effects.py` since 2026-12-14 (v.11 needs a divisional dignity). Not yet registered: verse numbers for the seven grahas in Phaladīpikā ch.8
   (still cited to the chapter); Phaladīpikā's daśā chapters (19–21). A web page's machine translation is not a source:
   extract from the registered edition, verify, then register.

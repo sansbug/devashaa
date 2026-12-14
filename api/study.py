@@ -69,7 +69,7 @@ RASI_LORD = ["mars", "venus", "mercury", "moon", "sun", "mercury",
 
 # Mirrors web/src/findings.js SENSITIVE (test_study.py checks the two agree).
 SENSITIVE_EN = re.compile(
-    r"\b(destr(oy|oyed|uction)\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\w*|short-lived|short life|longevity|life-?span|widow\w*|bereave\w*|bereft of (his |her |a |the )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\w*|unchaste|go to hell|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\b",
+    r"\b(destr(oy|oyed|uction)\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\w*|short-lived|short life|longevity|life-?span|widow\w*|bereave\w*|bereft of (his |her |a |the )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\w*|unchaste|go to hell|go without a (wife|spouse)|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\b",
     re.I)
 SENSITIVE_HI = re.compile(
     r"मृत्यु|मरण|अल्पायु|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता)[^।]{0,12}(नाश|हानि|वियोग)")
@@ -277,9 +277,10 @@ def gap_map() -> dict:
     rows.append(_row("Arudha pada x bhaav / graha", ["bhaav", "rashi"], None,
                      [_src("bphs", "sloka", 12, note="The 12 bhava padas, ch.29 vv.1-5 (the verse's exceptions applied)."),
                       _src("bphs", "sloka", sum(1 for k in aa.V if k.startswith("29.") or k == "30.39"),
-                           note="Result verses from the Arudha Lagna, ch.29 vv.8-36 and ch.30 v.39.")],
+                           note="Result verses from the Arudha Lagna, ch.29 vv.8-36 and ch.30 v.39."),
+                      _src("bphs", "sloka", 1, note="The Upapada, ch.30 vv.1-6 (one block, held as a sensitive passage).")],
                      note="Graha padas of Mars to Saturn, v.24, v.29 and the strength clauses are not evaluated "
-                          "(arudha_argala.py lists why). Upapada (ch.30) is left out.",
+                          "(arudha_argala.py lists why). Of the Upapada chapter only vv.1-6 are in (vv.7-38 are left out).",
                      candidates=["bphs_ch30"]))
     rows.append(_row("Argala on a bhaav", ["bhaav", "graha"], None,
                      [_src("bphs", "sloka", 2, note="Formation and obstruction, ch.31 vv.2-9 and the quarter rule v.10, "
@@ -605,6 +606,13 @@ def ledger(payload: dict, transit_grahas=None, show_sensitive=False) -> dict:
                 rows.append(_r("Argala on a bhaav", source="bphs", tier="sloka", citation="BPHS I ch.31 v.4 (p.312)",
                                text=f"Vipareeta Argala: three or more malefics in the 3rd ({', '.join(a['vipareeta'])}).",
                                polarity="favourable", confidence=aa.CONFIDENCE, bhaav=h, **S))
+        up = aad.get("upapada")
+        if up:
+            rows.append(_r("Arudha pada (fact)", source="bphs", tier="sloka", citation=up["citation"],
+                           text=(f"The Upapada (pada of house {up['pada_of']}) is in {SIGN_COMMON[up['sign']]}, "
+                                 f"house {up['house_from_lagna']} from the Lagn. {up['note']}"),
+                           confidence=aa.CONFIDENCE, rashi=up["sign"], bhaav=up["pada_of"],
+                           extra={"fact": True, "pada_of": up["pada_of"], "upapada": True}, **S))
         for m in aad["matches"]:
             for c in m["clauses"]:
                 rows.append(_r("Arudha / Argala verse", source="bphs", tier="sloka", citation=m["citation"],

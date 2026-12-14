@@ -109,3 +109,61 @@ def test_standard_nativity_verses_are_whole_and_cited():
     # Santhanam's note to v.17 (p.299): Mars's 8th aspect falls on the 12th from the Arudha Lagna (Aquarius).
     keys = {m["key"] for m in out["matches"]}
     assert "29.8-11" in keys       # Jupiter (exalted, Cancer) aspects the 11th from AL (Capricorn), per his note on vv.13-15
+
+
+# --- ch.30 vv.1-6: the Upapada ----------------------------------------------------------
+def _up(res):
+    return next((m for m in res["matches"] if m["key"] == "30.1-6"), None)
+
+
+def test_upapada_standard_nativity():
+    """p.304: Scorpio (even) rising; the 2nd is Sagittarius, Jupiter is 8 signs away in Cancer,
+    so the Upapada is Aquarius. p.305: 'a malefic's sign ... powerfully aspected by malefic
+    Mars and is without benefic's aspect'."""
+    assert aa.upapada(SCO, {g: p["rasi"] for g, p in STD.items()}) == {"sign": AQU, "pada_of": 2, "lagna_odd": False}
+    res = aa.evaluate(STD, SCO)
+    assert res["upapada"]["sign"] == AQU and res["upapada"]["house_from_lagna"] == 4
+    m = _up(res)
+    assert m and m["sensitive"] is True and "translator's reading" in m["note"]
+    assert [c["polarity"] for c in m["clauses"]] == ["adverse"]          # no benefic, no exception
+    assert "Aquarius, a malefic's sign" in m["clauses"][0]["why"] and aa.NAME["mars"] in m["clauses"][0]["why"]
+
+
+def test_upapada_odd_sign_rising_uses_the_12th():
+    # Aquarius (odd) rising: the 12th is Capricorn, Saturn in Gemini is the 6th, the 6th from Gemini = Scorpio
+    pos = {"sun": GEM, "moon": CAP, "mars": ARI, "mercury": TAU, "jupiter": PIS, "venus": CAN,
+           "saturn": GEM, "rahu": SCO, "ketu": TAU}
+    P = {g: {"rasi": s, "longitude": s * 30 + 10} for g, s in pos.items()}
+    assert aa.upapada(AQU, pos) == {"sign": SCO, "pada_of": 12, "lagna_odd": True}
+    m = _up(aa.evaluate(P, AQU, moon_waxing=False))
+    # Jupiter's 9th aspect falls on Scorpio; Rahu is in it and Mars's 8th aspect falls on it
+    assert [c["polarity"] for c in m["clauses"]] == ["favourable", "adverse", "favourable"]
+    assert aa.NAME["jupiter"] in m["clauses"][0]["why"] and "exception" in m["clauses"][2]["why"]
+
+
+def test_upapada_the_sun_follows_the_verse():
+    # Taurus (even) rising: the 2nd is Gemini; Mercury in Cancer is the 2nd, so the Upapada is Leo.
+    base = {"moon": PIS, "mars": VIR, "mercury": CAN, "jupiter": VIR, "venus": VIR, "saturn": VIR,
+            "rahu": VIR, "ketu": PIS}
+
+    def run(sun_sign):
+        pos = {**base, "sun": sun_sign}
+        assert aa.upapada(TAU, pos)["sign"] == LEO
+        return _up(aa.evaluate({g: {"rasi": s, "longitude": s * 30 + 10} for g, s in pos.items()}, TAU, moon_waxing=True))
+
+    # the Sun in Leo itself (own sign): the verse is silent, so nothing fires on his account
+    assert run(LEO) is None
+    # the Sun in Libra (debilitated): a malefic, so Leo is a malefic's sign
+    m = run(LIB)
+    assert m and m["clauses"][0]["polarity"] == "adverse" and "malefic's sign" in m["clauses"][0]["why"]
+    # the Sun exalted in Aries: not a malefic
+    assert run(ARI) is None
+    # the Sun in Aquarius (an enemy's sign) aspects Leo: a malefic by the verse
+    m = run(AQU)
+    assert m and aa.NAME["sun"] in m["clauses"][0]["why"]
+
+
+def test_upapada_is_held_on_the_study_page():
+    import study
+    assert study.is_sensitive(aa.V["30.1-6"][1])
+    assert not study.is_sensitive(aa.V["30.39"][1])

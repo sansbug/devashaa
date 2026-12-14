@@ -159,6 +159,26 @@ shown under the name so the colour is never the only cue.
   prediction" from UI strings: state the fact instead.
 - A chart shared before this existed has no `quality`: no colour, nothing breaks.
 
+## Janm Patrika (`JanmPatrika.jsx`, `patrika.js`, `api/patrika.py`)
+
+Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".
+The pages follow that patrika: cover (birth + calendar), Lagn and Moon charts + graha spasht, the Chalit lotus
+(Surya face) + the twelve Bhaav middles, the round varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30
+lotuses, each with the line printed on traditional patrika forms and its BPHS ch.7 topic), the three Maitri
+tables, the seven Ashtakavarg tables (rows from the graha's own sign, giver columns from the graha itself, Lagn
+last) + Sarva, the Vimsottari table and one Antar-Dasha page per Maha-Dasha. Then the site's own readings
+(nature, Yogs, doshas, Lal Kitab rins, the Dasha reading, each planet, the life areas). Opened by the "ॐ Janm
+Patrika" button in both views; printed like the report (`rp` print rules).
+- Each period is dated as the patrika does: the Vikram (Chaitradi) year and the Sun's sidereal place at its
+  start, from `POST /api/patrika/marks` (times + zone only; listed on /privacy). The rows of words above them
+  (हायनः, शरद्, संवत् … / सूर्यः, अर्कः, रविः …) are synonyms for "year" and "the Sun", decoration only.
+- ⚠ The patrika's phal VERSES (tithi, vaar, nakshatr, yog, karan, Lagn, graha in Bhaav) are NOT shown: probably
+  Dhundhiraj's Jatakabharanam (unconfirmed); no edition is in `C:\books\astro`. Register an edition (Sanskrit
+  checked against a second copy, meaning from its translation) before adding them. Some state harm (सूनुस्थ शनि:
+  "पुत्रभयं"): sensitive, shown on request only.
+- `patrika.js BENEFIC` copies `api/ashtakavarga.py`; `node web/test_patrika.mjs [port]` checks the two agree on a
+  real chart. `api/test_patrika.py` pins the marks.
+
 ## "Explain my chart" (the plain-words walkthrough)
 
 The owner asked (2026-11-11) for the format of simple explainer reels: one topic at

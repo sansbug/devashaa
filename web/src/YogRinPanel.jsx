@@ -161,7 +161,7 @@ export default function YogRinPanel({ chart, namer, transit }) {
 const yName = (y, l) => y.name[l] + (y.form ? ` (${y.form[l]})` : '')
 
 /** Ravan Samhita's Yogs on this chart: formed, partly checked, not formed, not checked. */
-function RavanYogs({ chart, l, W }) {
+export function RavanYogs({ chart, l, W }) {
   const all = rsYogs(chart)
   const met = all.filter((y) => y.status === 'met')
   const part = all.filter((y) => y.status === 'partial')
@@ -245,7 +245,7 @@ const PERIOD = {
 }
 
 /** The popular doshas, each checked on the chart and labelled by its source tier. */
-function Doshas({ chart, transit, l, W }) {
+export function Doshas({ chart, transit, l, W }) {
   const all = doshChecks(chart, transit)
   const isPeriod = (d) => !!(d.transit || d.dasha)
   const n = (st) => all.filter((d) => d.status === st && !isPeriod(d)).length

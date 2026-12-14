@@ -36,6 +36,7 @@ import Support from './Support.jsx'
 import ComparePage from './ComparePage.jsx'
 import ShareCard from './ShareCard.jsx'
 import Report from './Report.jsx'
+import JanmPatrika from './JanmPatrika.jsx'
 import Conclusions from './Conclusions.jsx'
 import { SHARE_ID_RE, openShare } from './share.js'
 import { REFS_KEY, refsOn, applyRefs, scrubProse } from './refs.js'
@@ -324,6 +325,7 @@ export default function App() {
   const [profiles, setProfiles] = useState(() => listProfiles())
   const [activeProfile, setActiveProfile] = useState(null)
   const [shareOpen, setShareOpen] = useState(false)
+  const [patrikaOpen, setPatrikaOpen] = useState(false)   // the Janm Patrika (owner 2026-12-14: the family patrika's pages)
   const [reportOpen, setReportOpen] = useState(false)   // the full report page (read, print, save as PDF)
   const [sharedIn, setSharedIn] = useState(false)   // this chart arrived by a share link
   // …and it arrived WITHOUT its birth details: the finished chart is all there
@@ -890,6 +892,10 @@ export default function App() {
         <Report chart={chart} name={name} date={date} time={time} place={place} namer={namer} refs={refs} snap={snap}
                 onClose={() => setReportOpen(false)} />
       )}
+      {patrikaOpen && chart && (
+        <JanmPatrika chart={chart} name={name} date={date} time={time} place={place} namer={namer} refs={refs} snap={snap}
+                     transit={snap ? null : transit} onClose={() => setPatrikaOpen(false)} />
+      )}
       {shareOpen && chart && place && (
         <ShareCard chart={chart} name={name} date={date} time={time} place={place} namer={namer} onClose={() => setShareOpen(false)}
                    onReport={() => { setShareOpen(false); setReportOpen(true) }} />
@@ -926,6 +932,9 @@ export default function App() {
                 {!simple && watchButton}
                 <button type="button" className="rg-open sh-open" onClick={() => setShareOpen(true)}>
                   ↗ {t('share.open', 'Share')}
+                </button>
+                <button type="button" className="rg-open sh-open" onClick={() => setPatrikaOpen(true)}>
+                  ॐ {t('patrika.open', 'Janm Patrika')}
                 </button>
                 {!simple && (
                 <button type="button" className="rg-open" onClick={openGuide}>
@@ -1001,6 +1010,9 @@ export default function App() {
               )}
               <button type="button" className="rg-open sh-open" onClick={() => setReportOpen(true)}>
                 ⎙ {t('report.open', 'PDF')}
+              </button>
+              <button type="button" className="rg-open sh-open" onClick={() => setPatrikaOpen(true)}>
+                ॐ {t('patrika.open', 'Janm Patrika')}
               </button>
               <ModeSwitch mode={mode} setMode={setMode} />
             </div>

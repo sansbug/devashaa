@@ -3864,3 +3864,86 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .sv-who-more .sv-nat { border-left-color: var(--line); }
 .sv-nat li { padding-left: .15rem; }
 .sv-nat li::marker { color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* ── the Janm Patrika (JanmPatrika.jsx, owner 2026-12-14): the family patrika's pages, vermilion on cream ── */
+.jp { --jp-red: #d8361b; --jp-ink: #2a1408; --jp-paper: #fff8ec; background: #efe6d6; color: var(--jp-ink); }
+.jp-book { max-width: 860px; margin: 0 auto; padding: 18px 12px 60px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.jp-page {
+  position: relative; background: var(--jp-paper); padding: 58px 46px 44px;
+  border: 3px double var(--jp-red);
+  outline: 6px solid var(--jp-paper);
+  box-shadow: 0 0 0 9px var(--jp-red), 0 0 0 12px var(--jp-paper), 0 0 0 14px var(--jp-red), 0 6px 20px rgba(0,0,0,.18);
+  background-image: radial-gradient(var(--jp-red) 1.1px, transparent 1.3px), radial-gradient(var(--jp-red) 1.1px, transparent 1.3px);
+  background-size: 7px 7px, 7px 7px; background-position: 0 0, 0 0;
+  background-clip: border-box; margin: 14px;
+  font-family: 'Noto Serif Devanagari', 'Mangal', 'Nirmala UI', Georgia, serif;
+}
+/* a band of dots inside the frame, paper in the middle */
+.jp-page::before { content: ''; position: absolute; inset: 12px; background: var(--jp-paper); border: 1.5px solid var(--jp-red); z-index: 0; }
+.jp-page > * { position: relative; z-index: 1; }
+.jp-ink { stroke: var(--jp-red); }
+.jp-fill { fill: var(--jp-red); }
+.jp-medal { display: block; width: 74px; height: 74px; margin: -40px auto 4px; }
+.jp-om { font-size: 34px; fill: var(--jp-red); font-weight: 700; }
+.jp-rose { position: absolute; width: 34px; height: 34px; z-index: 2; }
+.jp-rose.tl { top: -6px; left: -6px; } .jp-rose.tr { top: -6px; right: -6px; }
+.jp-rose.bl { bottom: -6px; left: -6px; } .jp-rose.br { bottom: -6px; right: -6px; }
+.jp-title { text-align: center; color: var(--jp-red); font-size: 1.15rem; margin: 2px 0 2px; font-weight: 700; letter-spacing: .02em; }
+.jp-sub { text-align: center; font-size: .78rem; color: #7a4a2a; margin: 0 0 12px; font-family: system-ui, sans-serif; }
+.jp-h1 { text-align: center; color: var(--jp-red); font-size: 2rem; margin: 4px 0; }
+.jp-h3 { text-align: center; color: var(--jp-red); font-size: .98rem; margin: 18px 0 6px; }
+.jp-h3 small { display: block; color: #7a4a2a; font-size: .72rem; font-weight: 400; font-family: system-ui, sans-serif; }
+.jp-ganesh { text-align: center; color: var(--jp-red); font-size: 1.05rem; margin: 0; }
+.jp-name { text-align: center; font-size: 1.35rem; margin: 6px 0 14px; font-weight: 600; }
+.jp-body { font-size: .86rem; }
+.jp-note { font-size: .72rem; color: #6b4a33; margin: 6px 0; line-height: 1.45; font-family: system-ui, sans-serif; text-align: center; }
+.jp-notice { border: 1.5px dashed var(--jp-red); padding: 8px 12px; margin-bottom: 12px; font-size: .8rem; font-family: system-ui, sans-serif; }
+.jp-notice p { margin: 3px 0; }
+.jp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.jp-two figure { margin: 0; } .jp-two figcaption { text-align: center; font-size: .78rem; color: var(--jp-red); }
+.jp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.jp-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jp-scroll { overflow-x: auto; }
+/* tables: red rules, dark "hand-written" values */
+.jp-table { width: 100%; border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.jp-table caption { color: var(--jp-red); font-weight: 700; font-size: .86rem; padding: 4px 0; }
+.jp-table th, .jp-table td { border: 1.3px solid var(--jp-red); padding: 3px 5px; text-align: center; white-space: nowrap; font-size: .8rem; }
+.jp-table th { color: var(--jp-red); font-weight: 600; background: rgba(216,54,27,.05); text-transform: none; letter-spacing: 0; }
+.jp-table th small { font-weight: 400; font-size: .64rem; }
+.jp-table td { color: var(--jp-ink); }
+.jp-kv { max-width: 520px; margin: 0 auto; }
+.jp-kv th { text-align: left; width: 42%; }
+.jp-kv td { text-align: left; white-space: normal; }
+.jp-dasha th.on { background: rgba(216,54,27,.18); }
+.jp-words td { color: var(--jp-red); font-size: .7rem; }
+.jp-date { font-size: .7rem; }
+.jp-sum { font-weight: 700; }
+.jp-maitri td { white-space: normal; font-size: .74rem; }
+.jp-av { font-size: .72rem; }
+.jp-av th, .jp-av td { padding: 1px 3px; font-size: .7rem; }
+.jp-av caption { font-size: .76rem; }
+.jp-sarva { margin-top: 12px; }
+.jp-lotus { display: block; width: 100%; max-width: 330px; margin: 0 auto; }
+.jp-petal { fill: none; stroke: var(--jp-red); stroke-width: 1.3; }
+.jp-cnum { font-size: 14px; fill: var(--jp-ink); font-family: 'Noto Serif Devanagari', 'Mangal', serif; }
+.jp-cg, .jp-cnum { paint-order: stroke; stroke: #fff8ec; stroke-width: 3px; stroke-linejoin: round; }
+.jp-cg { font-size: 11.5px; fill: var(--jp-ink); font-weight: 600; font-family: 'Noto Serif Devanagari', 'Mangal', serif; }
+.jp-varga { margin: 0; }
+.jp-vtitle { text-align: center; color: var(--jp-red); font-weight: 700; font-size: .86rem; margin-bottom: 4px; }
+.jp-vline { text-align: center; color: var(--jp-red); font-size: .84rem; margin: 6px 0 0; }
+.jp-read .wc, .jp-page .dk-card, .jp-page .table-panel { background: transparent; }
+.jp-colophon { text-align: center; color: var(--jp-red); font-size: .9rem; }
+@media (max-width: 700px) {
+  .jp-page { padding: 50px 18px 34px; margin: 10px 4px; }
+  .jp-two, .jp-grid, .jp-grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .jp { background: #fff; }
+  .jp-book { max-width: none; padding: 0; gap: 0; }
+  .jp-page { break-after: page; margin: 10px; box-shadow: 0 0 0 9px var(--jp-red), 0 0 0 12px var(--jp-paper), 0 0 0 14px var(--jp-red); }
+  .jp-varga, .jp-av, .jp-table tr, .lk-check { break-inside: avoid; }
+  .jp-scroll { overflow: visible; }
+}
+.jp .rp-bar { z-index: 10; }
+.jp-dasha th, .jp-dasha td { font-size: .68rem; padding: 2px 3px; }
+.jp-dasha .jp-date, .jp-dasha .jp-words td { font-size: .6rem; }

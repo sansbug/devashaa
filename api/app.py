@@ -50,6 +50,7 @@ import rao_pointers
 import shadbala_context
 import upagraha
 import birth_particulars
+import patrika
 import shayanadi
 import special_lagna
 import bhava_bala
@@ -1192,6 +1193,24 @@ def dasha():
         return jsonify({"error": f"Daśā calculation failed: {e}"}), 500
     return jsonify(out)
 
+
+
+@app.post("/api/patrika/marks")
+def patrika_marks():
+    """The Vikram year and the Sun's sidereal place at each Dasha start (patrika.py).
+
+    Body: {"timezone": "Asia/Kolkata", "times": ["YYYY-MM-DD HH:MM", ...]} in the chart's own zone.
+    """
+    body = request.get_json(silent=True) or {}
+    times = body.get("times") or []
+    if not isinstance(times, list) or not times or len(times) > 400:
+        return jsonify({"error": "need times: a list of 1-400 'YYYY-MM-DD HH:MM'"}), 400
+    try:
+        tz = body.get("timezone") or "UTC"
+        ZoneInfo(tz)
+        return jsonify({"marks": patrika.marks([str(t) for t in times], tz)})
+    except Exception as e:  # noqa: BLE001
+        return jsonify({"error": f"Could not compute the marks: {e}"}), 400
 
 
 @app.post("/api/varshaphal")

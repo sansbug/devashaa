@@ -161,7 +161,9 @@ export default function Privacy({ onBack }) {
           you cast anything. Your browser also checks that the server is up
           whenever you open the site — including this page. And exploring a
           chart sends more: switching daśā system re-sends the birth moment, and
-          opening a daśā period sends the computed planetary positions.
+          opening a daśā period sends the computed planetary positions. The
+          Janm Patrika sends the start time of each daśā period and the time
+          zone, to work out the Vikram year and the Sun’s place at each start.
         </p>
         <p>
           <strong>Nothing from any of those requests is written to disk or to

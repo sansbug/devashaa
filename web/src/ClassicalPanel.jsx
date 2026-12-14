@@ -9,6 +9,7 @@
  *   • planet-in-house (data.house_readings)  — Sārāvalī Ch.30 + Bṛhat Jātaka Ch.20
  *                                              + Phaladīpikā + Chamatkāra Cintāmaṇi
  */
+import { useState } from 'react'
 import Cite from './Cite.jsx'
 import { useLang } from './LangContext.jsx'
 
@@ -42,6 +43,7 @@ function HistoricalBadge({ adaptation, date }) {
 /** One source's cited, adapted line — shared by the sign and house axes. */
 function SourceLine({ s }) {
   const { t } = useLang()
+  const [asked, setAsked] = useState(false)
   return (
     <div className="cl-source">
       <div className="cl-src-head">
@@ -55,7 +57,12 @@ function SourceLine({ s }) {
                   `tr. ${s.source.translator}. ${s.citation}. Confidence: ${s.confidence}.`}
         >{s.citation}</Cite>
       </div>
-      <p className="cl-gist">{s.gist}</p>
+      {s.sensitive && !asked ? (
+        <p className="cl-gist">
+          {t('classical.held', 'This passage speaks of a death, a short life or the loss of a loved one. It is shown whole, and only when you ask.')}{' '}
+          <button type="button" className="sv-link" onClick={() => setAsked(true)}>{t('classical.showWhole', 'Show the whole passage')}</button>
+        </p>
+      ) : <p className="cl-gist">{s.gist}</p>}
       <HistoricalBadge adaptation={s.adaptation} date={s.source.date} />
     </div>
   )
@@ -89,6 +96,9 @@ export default function ClassicalPanel({ data, namer }) {
         <div className="cl-house-axis">
           <h4 className="cl-axis-title">{t('classical.houseTitle', 'Planet-in-house (bhāva)')}</h4>
           {data.house_note && <p className="rc-note">{data.house_note}</p>}
+          {data.house_caveat && (
+            <p className="rc-note">{t('classical.caveatLead', 'One of these texts adds a rule of its own.')} {data.house_caveat.text} <span className="cl-src-name">({data.house_caveat.citation})</span></p>
+          )}
           {houseReadings.map((r) => (
             <div className="cl-reading" key={`house-${r.graha}-${r.house}`}>
               <h4 className="cl-place">

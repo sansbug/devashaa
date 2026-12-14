@@ -65,6 +65,9 @@ const MANUAL = {
 
   // ── classical concordance panel ───────────────────────────────────────────
   'classical.plainName': { en: 'Classical reading', hi: 'शास्त्रीय पाठ' },
+  'classical.held': { en: 'This passage speaks of a death, a short life or the loss of a loved one. It is shown whole, and only when you ask.', hi: 'यह पाठ मृत्यु, अल्प आयु या किसी प्रिय के वियोग की बात करता है। यह पूरा दिखाया जाता है, और केवल आपके कहने पर।' },
+  'classical.showWhole': { en: 'Show the whole passage', hi: 'पूरा पाठ दिखाएँ' },
+  'classical.caveatLead': { en: 'One of these texts adds a rule of its own.', hi: 'इनमें से एक ग्रंथ अपना एक नियम जोड़ता है।' },
   'classical.title': { en: 'Classical readings', hi: 'शास्त्रीय पाठ' },
   'classical.in': { en: 'in', hi: 'में' },
   'classical.houseTitle': { en: 'Planet-in-house (Bhaav)', hi: 'भाव में ग्रह (भाव-फल)' },

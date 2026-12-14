@@ -270,6 +270,9 @@ export function WhoCard({ chart, namer, refs }) {
                 )}
               </div>
             ))}
+            {g.factor === 'moon' && g.note && (
+              <p className="sv-note">{W('These results hold when no planet joins or aspects the Moon’s sign. A planet that does so brings its own results.', 'ये फल तब लागू हैं जब चंद्र की राशि में कोई ग्रह न बैठा हो और न उसे देखता हो। ऐसा ग्रह अपने फल देता है।')}{refs ? ` (${g.note.citation})` : ''}</p>
+            )}
             {g.factor === 'nakshatra' && g.note && (
               <p className="sv-note">{W('These results follow the strength of the Moon. A weak Moon gives faint traces of them.', 'ये फल चंद्र के बल के अनुसार मिलते हैं। निर्बल चंद्र में इनकी हल्की झलक ही मिलती है।')}{refs ? ` (${g.note.citation})` : ''}</p>
             )}

@@ -35,6 +35,12 @@ try:
 except Exception:  # noqa: BLE001
     pass
 
+try:
+    import hora_sara_rules as hs   # ch.29, the Moon's sign (and ch.21 on the house axis)
+    _SOURCES.append(hs)
+except Exception:  # noqa: BLE001
+    hs = None
+
 # Classical order; the nodes (Rāhu/Ketu) carry no graha-in-sign phala in these texts.
 GRAHA_ORDER = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]
 
@@ -48,7 +54,7 @@ GRAHA_ORDER = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"]
 # get bhāva-phala here (Chamatkāra).
 HOUSE_GRAHA_ORDER = GRAHA_ORDER + ["rahu", "ketu"]
 _HOUSE_SOURCES = [m for m in (sv, bj) if getattr(m, "IN_HOUSE", None)]
-for _hmod in ("phaladipika_rules", "phaladipika_nodes_rules", "chamatkara_rules"):
+for _hmod in ("phaladipika_rules", "phaladipika_nodes_rules", "chamatkara_rules", "hora_sara_rules"):
     try:
         _m = __import__(_hmod)
         if getattr(_m, "IN_HOUSE", None):
@@ -85,7 +91,7 @@ _NOTE = {
     ),
 }
 _COVERAGE = {
-    "en": "Grahas in the rāśis — Sārāvalī (all seven) + Bṛhat Jātaka (all seven).",
+    "en": "Grahas in the rāśis — Sārāvalī (all seven) + Bṛhat Jātaka (all seven) + Horā Sāra (the Moon).",
     "hi": "राशियों में ग्रह — सारावली (सातों) + बृहत् जातक (सातों)।",
 }
 _HOUSE_NOTE = {
@@ -158,13 +164,17 @@ def _source_reading(module, graha: str, sign: int, lang: str) -> dict | None:
             if ah.get("note"):
                 adapt["note"] = ah["note"]
     adapt["classes"] = _norm_classes(adapt.get("classes"))
-    return {
+    out = {
         "source": module.SOURCE,
         "citation": entry["citation"],
         "gist": gist,
         "adaptation": adapt,
         "confidence": entry["confidence"],
     }
+    if entry.get("sensitive"):
+        # a death, a short life, a lost or absent child or spouse: shown whole, and only on request
+        out["sensitive"] = True
+    return out
 
 
 def _house_reading(module, graha: str, house: int, lang: str) -> dict | None:
@@ -185,13 +195,17 @@ def _house_reading(module, graha: str, house: int, lang: str) -> dict | None:
             if ah.get("note"):
                 adapt["note"] = ah["note"]
     adapt["classes"] = _norm_classes(adapt.get("classes"))
-    return {
+    out = {
         "source": module.SOURCE,
         "citation": entry["citation"],
         "gist": gist,
         "adaptation": adapt,
         "confidence": entry["confidence"],
     }
+    if entry.get("sensitive"):
+        # a death, a short life, a lost or absent child or spouse: shown whole, and only on request
+        out["sensitive"] = True
+    return out
 
 
 def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
@@ -228,6 +242,9 @@ def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
         "house_note": _HOUSE_NOTE.get(lang, _HOUSE_NOTE["en"]),
         "policy": "docs/classical-sources-policy.md",
         "coverage": _COVERAGE.get(lang, _COVERAGE["en"]),
+        # Horā Sāra's own conditions on its two chapters (29.13 and 21.47), in our words.
+        "moon_sign_note": getattr(hs, "MOON_SIGN_NOTE", None),
+        "house_caveat": getattr(hs, "HOUSE_NOTE", None),
     }
 
 
@@ -237,8 +254,12 @@ def readings_for(graha: str, *, house: int | None = None, sign: int | None = Non
     a (graha, house) or (graha, sign) — chosen directly rather than derived from a
     chart. Same per-source shape build() emits. Empty when no source covers the cell:
     absence is a missing cell, never an invented one (cite-or-refuse)."""
+    # A sensitive entry is shown whole and only on request. This single-cell door has no such
+    # request, so it leaves the entry out: whole or not at all.
     if house is not None:
-        return [r for m in _HOUSE_SOURCES if (r := _house_reading(m, graha, int(house), lang))]
-    if sign is not None:
-        return [r for m in _SOURCES if (r := _source_reading(m, graha, int(sign), lang))]
-    return []
+        rows = [r for m in _HOUSE_SOURCES if (r := _house_reading(m, graha, int(house), lang))]
+    elif sign is not None:
+        rows = [r for m in _SOURCES if (r := _source_reading(m, graha, int(sign), lang))]
+    else:
+        rows = []
+    return [r for r in rows if not r.get("sensitive")]

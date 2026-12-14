@@ -136,9 +136,9 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     ...((cls.readings || []).filter((r) => r.graha === k && r.sign === s).flatMap((r) => (r.sources || []).map((src) => ({ src, on: 'sign' })))),
   ]
   /** One passage, as the finding carries it. `says` is null when the passage is SENSITIVE. */
-  const passage = ({ says, source, cite, kind, applies, house }) => ({
+  const passage = ({ says, source, cite, kind, applies, house, flag }) => ({
     ...(house ? { house } : {}),
-    says: says && !sensitive(says) ? says : null, held: !!says && sensitive(says),
+    says: says && !flag && !sensitive(says) ? says : null, held: !!says && (!!flag || sensitive(says)),
     // the whole passage, for a reader who asks to see it: shown entire or not at all, never with a clause cut out
     full: says || null,
     source, cite: cite || null, kind, tier: (source && source.tier) || 'classical', applies,
@@ -360,7 +360,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     for (const { src, on } of concordance(k, h, x.rasi)) {
       if (!src || !src.gist) continue
       texts.push(passage({
-        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering',
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
         // the house the reading is about, so a life area can gather it (lifeareas.js); a sign reading has none
         house: on === 'house' ? h : null,
         applies: both((l) => (on === 'house'

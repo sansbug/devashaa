@@ -185,8 +185,9 @@ export function BhavaHoverCard({ sign, lagna, grahas, vargaKey, analysis, namer,
   const frac = (f) => (f >= 0.99 ? t('chart.full', 'full') : f >= 0.74 ? '¾' : f >= 0.49 ? '½' : '¼')
   const gistOf = (g) => {
     const r = readings.find((x) => x.graha === g.key && x.house === bhava)
-    if (!r || !r.sources || !r.sources.length) return null
-    const s = r.sources[0]
+    const open = ((r && r.sources) || []).filter((x) => !x.sensitive)
+    if (!open.length) return null
+    const s = open[0]
     let txt = (s.gist || '').replace(/^.*?bhava as\s*/i, '')
     if (txt.length > 200) txt = txt.slice(0, 200).replace(/[,;][^,;]*$/, '') + '…'
     const book = (s.source || {}).text || ''

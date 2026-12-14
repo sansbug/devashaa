@@ -43,4 +43,12 @@ ok(same.groups[1].same && !same.groups[1].blocks.some((b) => b.id === 'moon'), '
 const old = buildNature(chart({ nakshatra: undefined }))
 ok(old.groups.length === 2, 'a chart shared before this existed has no Nakshatr group and nothing breaks')
 ok(buildNature({}) === null && buildNature({ analysis: { error: 'x' } }) === null, 'no analysis gives no list')
+// Hora Sara's Moon-sign block: its own condition (29.13) rides with it, and a sensitive one is held
+const hsc = chart()
+hsc.analysis.classical.moon_sign_note = { text: 't', citation: 'Horā Sāra 29.13' }
+ok(buildNature(hsc).groups[1].note === null, 'no Hora Sara block for the Moon sign: no 29.13 note')
+hsc.analysis.classical.readings[0].sources.push({ citation: 'Horā Sāra 29.10', gist: 'Short; expert.', sensitive: true, source: { id: 'hora_sara', author: 'Pṛthuyaśas' } })
+const hn = buildNature(hsc)
+ok(hn.groups[1].note && hn.groups[1].note.citation === 'Horā Sāra 29.13', 'with a Hora Sara block the Moon group carries the 29.13 note')
+ok(hn.groups[1].blocks.at(-1).hidden && hn.groups[1].blocks.at(-1).lines.length === 0, 'a sensitive Moon-sign passage gives no line until asked')
 console.log(bad ? `\n${bad} FAILED` : '\nALL PASS ✓'); process.exit(bad ? 1 : 0)

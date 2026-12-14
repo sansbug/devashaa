@@ -44,7 +44,9 @@ export function buildNature(chart, asked = new Set()) {
       .filter((r) => r.graha === 'moon' && r.sign === ch.moon.sign)
       .flatMap((r) => r.sources || [])
     rows.forEach((r, i) => blocks.push(block(`moon-${i}`, r, r.source)))
-    groups.push({ factor: 'moon', sign: ch.moon.sign, same, basis: ch.moon.basis || null, blocks })
+    // Hora Sara 29.13, the text's own condition on a Moon-sign description (shown when that text has a block here)
+    const note = rows.some((r) => r.source && r.source.id === 'hora_sara') ? (a.classical.moon_sign_note || null) : null
+    groups.push({ factor: 'moon', sign: ch.moon.sign, same, basis: ch.moon.basis || null, blocks, note })
   }
   // 3. the birth Nakshatr
   const nk = ch.nakshatra && !ch.nakshatra.error ? ch.nakshatra : null

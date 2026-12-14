@@ -300,6 +300,16 @@ its source beside it:
     missing, never filled. Three Horā Sāra verses name harm to a loved one: `sensitive`, shown
     whole and only on request. ⚠ A dict of sources must travel under the key `source`: the
     references-off scrub (`prose.py`) rewrites author names under any other key.
+  - `api/hora_sara_rules.py` — Horā Sāra (Santhanam) from the PAGE IMAGES, 2026-12-14: ch.29, the
+    Moon's sign (`IN_SIGN["moon"]`, so it joins the Nature list), and ch.21, each of the seven
+    grahas in each house (`IN_HOUSE`, the house concordance). `test_hora_sara.py`. An entry that
+    names a death, a short life, a lost or absent child or spouse, or a spouse's character carries
+    `sensitive: True`: the list, the findings and the Classical panel hold it until asked,
+    `classical.readings_for` and the projection leave it out. ⚠ Not registered: 21.2-3 (the Sun by
+    sign) and Mars in the 3rd (21.18: the translation runs the 3rd-house line into the 2nd). 29.12
+    carries only what the translation prints. The text's own conditions travel as
+    `classical.moon_sign_note` (29.13) and `classical.house_caveat` (21.47). ⚠ The house gists have
+    no semicolon (they sit inside our sentences); the Moon-sign gists are split at theirs.
 - References: Settings › References (off by default; the same `refs` switch as /references).
   Off — a passage carries NO attribution line at all (the owner asked for the "A classical
   text" label to go), no tier names and no reference list; on — everything is named. Either

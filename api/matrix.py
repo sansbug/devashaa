@@ -1303,7 +1303,10 @@ def _occupant_effects(chart, lagna):
     try:
         readings = classical.build({g.key: {"rasi": g.rasi} for g in chart.grahas}, lagna).get("house_readings", [])
         for r in readings:
-            srcs = [s for s in (r.get("sources") or []) if _gist_core(s.get("gist"))]
+            # Horā Sāra's entries are terse clause lists and some are shown only on request:
+            # the projection keeps to the prose sources it was built on.
+            srcs = [s for s in (r.get("sources") or []) if _gist_core(s.get("gist"))
+                    and not s.get("sensitive") and (s.get("source") or {}).get("id") != "hora_sara"]
             if not srcs or r["house"] in out:
                 continue
             s = min(srcs, key=lambda x: (_harshness(x.get("gist")),

@@ -19,7 +19,7 @@ import { makeLayers, LAYERS_BASIS } from './dashalayers.js'
 import { makeNamer } from './naming.js'
 
 /** A period, layer by layer: Chalit, D9 and the area's D chart, then one line of ours (dashalayers.js). */
-function Layers({ Y, L }) {
+export function Layers({ Y, L }) {
   if (!Y) return null
   return (
     <div className="dly">
@@ -60,7 +60,7 @@ function Branch({ b, L }) {
   )
 }
 
-function SubResults({ cell, L, refs }) {
+export function SubResults({ cell, L, refs }) {
   const W = (en, hi) => (L === 'hi' ? hi : en)
   if (!cell) return null
   const c = cell.counts

@@ -66,22 +66,11 @@ const STATE = {
 }
 
 /**
- * @returns null for a chart with no daśā (one shared without its birth details), else
- *   { how, rows:[{role, lord, start, end, title, span, brings, verdict:{state,tone,line}}], rule:{verse,cite}, changes, notes, basis }
+ * What a period's planet brings and how the classical rule counts it, for any lord (shared with DashaBoard.jsx):
+ * `brings(k)` the houses it rules and sits in, said as areas · `areas(k)` those areas alone, in a few words ·
+ * `verdict(k)` BPHS Vol II ch.47 vv.5-6 as the backend evaluated it.
  */
-export function buildDashaReading(chart, namer = makeNamer('common'), now = Date.now()) {
-  const tree = dashaTree(chart)
-  const mahas = (tree && tree.mahadashas) || []
-  const mi = mahas.findIndex((m) => m.is_current)
-  if (mi < 0) return null
-  const maha = mahas[mi]
-  const subs = maha.sub || []
-  const ai = subs.findIndex((x) => x.is_current)
-  const antar = ai >= 0 ? subs[ai] : null
-  const nextMaha = mahas[mi + 1] || null
-  const nextAntar = antar ? (subs[ai + 1] || (nextMaha && nextMaha.sub && nextMaha.sub[0]) || null) : null
-  const nextAntarIn = antar && subs[ai + 1] ? maha : nextMaha
-
+export function periodKit(chart, namer = makeNamer('common')) {
   const N = { en: namer, hi: makeNamer('devanagari') }
   const lagna = chart.lagna_rasi
   const g = (k) => (chart.grahas || []).find((x) => x.key === k)
@@ -90,7 +79,6 @@ export function buildDashaReading(chart, namer = makeNamer('common'), now = Date
   const ruled = (k) => Array.from({ length: 12 }, (_, i) => i + 1).filter((h) => SIGN_LORD[(lagna + h - 1) % 12] === k)
   const housesOf = (k) => [...new Set([...ruled(k), ...(g(k) ? [g(k).bhava] : [])])]
   const verdicts = (chart.dasha && chart.dasha.verdicts) || {}
-  const T = +now
 
   // One plain word per house, so a list of areas reads as a sentence ("career, money and income"), and the
   // difference between two periods can be SAID: what stays in front, what steps back, what comes forward.
@@ -143,6 +131,30 @@ export function buildDashaReading(chart, namer = makeNamer('common'), now = Date
       line: both((l) => `${counts(l, k, l === 'hi' ? 'यह दशा' : 'This period')}${l === 'hi' ? '।' : '.'}`),
     }
   }
+  const areas = (k) => both((l) => words(l, housesOf(k)))
+  return { N, lagna, g, nm, both, ruled, housesOf, verdicts, WORD, words, brings, counts, verdict, areas }
+}
+
+/**
+ * @returns null for a chart with no daśā (one shared without its birth details), else
+ *   { how, rows:[{role, lord, start, end, title, span, brings, verdict:{state,tone,line}}], rule:{verse,cite}, changes, notes, basis }
+ */
+export function buildDashaReading(chart, namer = makeNamer('common'), now = Date.now()) {
+  const tree = dashaTree(chart)
+  const mahas = (tree && tree.mahadashas) || []
+  const mi = mahas.findIndex((m) => m.is_current)
+  if (mi < 0) return null
+  const maha = mahas[mi]
+  const subs = maha.sub || []
+  const ai = subs.findIndex((x) => x.is_current)
+  const antar = ai >= 0 ? subs[ai] : null
+  const nextMaha = mahas[mi + 1] || null
+  const nextAntar = antar ? (subs[ai + 1] || (nextMaha && nextMaha.sub && nextMaha.sub[0]) || null) : null
+  const nextAntarIn = antar && subs[ai + 1] ? maha : nextMaha
+
+  const { N, lagna, g, nm, both, ruled, housesOf, verdicts, WORD, words, brings, counts, verdict } = periodKit(chart, namer)
+  const T = +now
+
   const row = (role, node, within) => ({
     role, lord: node.lord, within: within ? within.lord : null, start: node.start, end: node.end,
     title: both((l) => {

@@ -7,6 +7,7 @@
  */
 import { useState, useEffect } from 'react'
 import DashaTimeline from './DashaTimeline.jsx'
+import DashaBoard from './DashaBoard.jsx'
 import { useLang } from './LangContext.jsx'
 import { API } from './config.js'
 
@@ -72,7 +73,7 @@ function DashaLegend() {
 }
 
 export default function DashaTree({
-  dasha, chartMeta, nameOf = () => null, verdicts, positions, lagna, namer,
+  dasha, chartMeta, nameOf = () => null, verdicts, positions, lagna, namer, chart, refs,
 }) {
   const [systemKey, setSystemKey] = useState('vimshottari')
   // ch.52-60's conditions for whichever mahādaśā the timeline is showing.
@@ -262,7 +263,23 @@ export default function DashaTree({
           <strong>{t('dt.applies.label')}</strong> {tree.applicability}
         </p>
       )}
-      <DashaTimeline
+      {/* A Dasha of planets: the board (owner, 2026-12-14). A Dasha of signs keeps the timeline. */}
+      {!signs && (
+        <DashaBoard
+          tree={tree}
+          chart={chart}
+          refs={refs}
+          namer={namer}
+          nameOf={(k) => {
+            const planet = nameOf(k) || k
+            if (tree.system_key !== 'yogini') return planet
+            const y = (tree.mahadashas.find((m) => m.lord === k) || {}).lord_name
+            return y ? `${y} · ${planet}` : planet
+          }}
+          birthMs={chartMeta?.jd_ut ? (chartMeta.jd_ut - 2440587.5) * 86400000 : undefined}
+        />
+      )}
+      {signs && <DashaTimeline
         dasha={tree}
         namer={{ node: signs ? (n) => signName(n.sign) : undefined, grahaKey: (k) => {
           const planet = nameOf(k) || k
@@ -278,13 +295,16 @@ export default function DashaTree({
            precedes birth by the elapsed part of the janma Nakshatr. */
         birthMs={chartMeta?.jd_ut ? (chartMeta.jd_ut - 2440587.5) * 86400000 : undefined}
         legend={verdicts && !signs ? <DashaLegend /> : null}
-      />
+      />}
 
+      <details className="db-list">
+        <summary>{t('db.list')}</summary>
       <div className="dasha-tree">
         {tree.mahadashas.map((m, i) => (
           <DashaNode key={i} node={m} nameOf={nameOf} yearDays={tree.year_days} yogini={tree.system_key === 'yogini'} signName={signs ? signName : undefined} />
         ))}
       </div>
+      </details>
       <p className="dasha-note">
         Dates in birth-place local time ({tree.timezone}). <span className="src">{tree.system} per{' '}
         {tree.citation}. </span>{tree.year_system} year for calendar projection.

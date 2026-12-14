@@ -159,6 +159,19 @@ shown under the name so the colour is never the only cue.
   prediction" from UI strings: state the fact instead.
 - A chart shared before this existed has no `quality`: no colour, nothing breaks.
 
+## Dasha board (`DashaBoard.jsx`, Full analysis › Dasha)
+
+Owner, 2026-12-14, from a mockup: "i want the one attached. with meaning of dashas … what that dasha brings current
+(and next ones)", and "make it interactive … based on what i select, whats the impact/interpretations". For a Dasha of
+planets it replaces DashaTimeline.jsx (a Dasha of signs keeps the timeline): snapshot · the running chain as linked
+cards + time left · WHAT THESE PERIODS BRING (running and next Maha / Antar) · every Maha-Dasha as a card · the
+chosen Maha's Antars and Antar's Pratyantars as tables · next ten Pratyantars · next in sequence · legend.
+- Clicking a Maha card, an Antar or Pratyantar row, or a "brings" card opens it in the side panel: the areas it brings
+  and why, how BPHS II ch.47 vv.5-6 counts it, the layers (Chalit, D9, the area's D chart: `dashalayers.js`), and for
+  an Antar the text's own ch.52-60 lists (`/api/antardasa/plain`; `SubResults` / `Layers` exported from DashaReading.jsx).
+- The meaning comes from `dashareading.js periodKit` (shared with the simple view's Dasha reading). No new doctrine.
+- ⚠ Status classes are `db-s-run/done/next`: `.db-run` is the navy panel.
+
 ## Janm Patrika (`JanmPatrika.jsx`, `patrika.js`, `api/patrika.py`)
 
 Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".

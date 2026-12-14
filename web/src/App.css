@@ -2101,14 +2101,22 @@ footer a:hover { color: var(--accent); }
 .dk-houses .dk-body { padding: .2rem .4rem .4rem; }
 .dk-house { border-bottom: 1px solid var(--line); }
 .dk-house:last-child { border-bottom: 0; }
-.dk-house > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; padding: .45rem .3rem; cursor: pointer; list-style: none; font-size: .82rem; }
+.dk-house > summary { display: flex; flex-wrap: nowrap; align-items: center; gap: .3rem; padding: .18rem .3rem; cursor: pointer; list-style: none; font-size: .76rem; line-height: 1.25; }
 .dk-house > summary::-webkit-details-marker { display: none; }
 .dk-house > summary::before { content: '▸'; color: var(--dim); font-size: .7rem; }
 .dk-house[open] > summary::before { content: '▾'; }
-.dk-house-n { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; min-width: 2.3rem; }
+.dk-house-n { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; min-width: 2rem; }
+.dk-house > summary > .dk-en { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-house-lord { white-space: nowrap; }
 .dk-house-occ { display: inline-flex; gap: .2rem; margin-left: .2rem; }
 .dk-house-lord { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; font-size: .72rem; color: color-mix(in oklab, var(--g) 70%, var(--ink)); font-weight: 600; }
-.dk-houses .bhava-hover-card { position: static; width: auto; pointer-events: auto; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0 .3rem .6rem 1.3rem; font-size: .78rem; }
+.dk-houses .bhava-hover-card { position: static; width: auto; pointer-events: auto; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0 .3rem .35rem 1.3rem; font-size: .72rem; line-height: 1.35; }
+/* owner 2026-12-14: compact, and no capitals in this card's small headings */
+.dk-houses .bhc-h { text-transform: none; letter-spacing: 0; font-size: .7rem; margin: .2rem 0 0; }
+.dk-houses .bhc-kind { text-transform: none; letter-spacing: 0; font-size: .68rem; }
+.dk-houses .bhc-sig { margin-top: .1rem; }
+.dk-houses .bhc-gist { margin: 0 0 .1rem; }
+.dk-houses .bhc-foot { margin-top: .2rem; }
 
 /* ── the deck's South Indian chart — same construction, the fixed 4×4 grid ── */
 .sc-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }

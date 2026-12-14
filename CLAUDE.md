@@ -224,7 +224,10 @@ summed) and the page now says so in its title and first line. Each area shows th
 column showed row numbers under a "House" heading). No average of the areas (the old "natal balance, mean of the twelve"
 was a blended score). The band words are leans ("leans favourable", "balanced", "leans difficult"), and the summary
 lists an area on a side only when its number is at least ±0.12. The breakdown's "Adds" column shows value × weight, so
-the rows visibly sum to the area's number. ⚠ The engine still computes a Longevity theme: `HIDDEN_THEMES` drops it from
+the rows visibly sum to the area's number. The Houses column has a key line: the circle is the main house (two
+circles = an equal share), the small numbers the other houses, heaviest first, each with its share on hover.
+- "Siblings · courage · effort" (`courage`, owner 2026-12-14, "Key and 3rd area"): the 3rd house had no area. House
+  .56, Mangal .14 (BPHS I ch.32), the Jaimini BK .12, D3 .18 (BPHS I ch.6-7). The weights are ours, like every row. ⚠ The engine still computes a Longevity theme: `HIDDEN_THEMES` drops it from
 the overview, the forecast events and the calibration list (lifespan is never judged or dated). ⚠ With references off,
 `scrubProse` rewrites "not a verdict from a classical text": say "our own model", not what it is not.
 

@@ -1715,6 +1715,14 @@ export const CHROME = {
     "en": "None in this chart",
     "hi": "इस कुंडली में कोई नहीं"
   },
+  "pj.ld.key": {
+    "en": "Houses: the circle is the area’s main house. The small numbers are the other houses it draws on, heaviest first. Two circles mean an equal share. Point at a number to see its share.",
+    "hi": "भाव: गोला क्षेत्र का मुख्य भाव है। छोटे अंक वे दूसरे भाव हैं जिनसे यह क्षेत्र बनता है, सबसे भारी पहले। दो गोले बराबर हिस्सा दिखाते हैं। हिस्सा देखने के लिए किसी अंक पर संकेतक रखें।"
+  },
+  "pj.ld.houseTip": {
+    "en": "House {h} · {p} of this area",
+    "hi": "भाव {h} · इस क्षेत्र का {p}"
+  },
   "pj.wheel.sub2": {
     "en": "Each life area gets its own number from −1 to +1. The areas are never averaged together. Open a row to see how its number is built.",
     "hi": "हर जीवन-क्षेत्र का अपना अंक है, −1 से +1 तक। क्षेत्रों का औसत कभी नहीं निकाला जाता। किसी पंक्ति को खोलें और देखें कि उसका अंक कैसे बना।"

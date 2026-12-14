@@ -80,6 +80,11 @@ THEMES = [
      "houses": {2: 0.28, 11: 0.20, 5: 0.06, 9: 0.06},
      "sthira": {"jupiter": 0.08, "venus": 0.06}, "chara": {}, "yoga": {"dhana": 0.16},
      "varga": {"chart": "D2", "weight": 0.10}},
+    # Owner, 2026-12-14: no area covered the 3rd house. Weights are ours (synthesis tier), like every row here:
+    # the house, its natural kāraka Mars (BPHS I ch.32), the Jaimini bhrātṛ kāraka, and D3 (BPHS I ch.6-7: siblings).
+    {"key": "courage", "name": "Siblings · courage · effort",
+     "houses": {3: 0.56}, "sthira": {"mars": 0.14},
+     "chara": {"BK": 0.12}, "yoga": {}, "varga": {"chart": "D3", "weight": 0.18}},
     {"key": "career", "name": "Career · status",
      "houses": {10: 0.28, 6: 0.07, 7: 0.05, 11: 0.06, 2: 0.04},
      "sthira": {"sun": 0.04, "saturn": 0.05, "mercury": 0.03},
@@ -155,7 +160,7 @@ _NATURAL_MALEFIC = {"sun", "mars", "saturn", "rahu", "ketu"}
 _KENDRA = {1, 4, 7, 10}
 _TRIKONA = {1, 5, 9}
 _DUSTHANA = {6, 8, 12}
-_CHARA_ROLE = {"AmK": "amatya", "DK": "stree", "PK": "putra"}   # Jaimini role keys
+_CHARA_ROLE = {"AmK": "amatya", "DK": "stree", "PK": "putra", "BK": "bhratru"}   # Jaimini role keys
 # dignity state → additive magnitude nudge (uccha-bala already carried separately)
 _DIGNITY_NUDGE = {"exalted": 0.20, "moolatrikona": 0.12, "own": 0.10,
                   "friend": 0.03, "neutral": 0.0, "enemy": -0.10, "debilitated": -0.30}
@@ -1166,6 +1171,8 @@ _THEME_KW = {
     "enemies": ["enemy", "enemies", "quarrel", "dispute", "litigation", "debt", "opponent",
                 "loss", "theft", "imprisonment", "obstacle", "rival"],
     "foreign": ["foreign", "travel", "journey", "abroad", "distant", "pilgrimage", "wandering"],
+    "courage": ["brother", "brothers", "sister", "co-born", "coborn", "courage", "valour", "valor",
+                "prowess", "effort", "enterprise", "servant"],
     "longevity": ["death", "danger", "longevity", "end", "fatal", "life"],
 }
 

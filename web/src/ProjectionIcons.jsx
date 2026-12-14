@@ -14,6 +14,8 @@ const SHAPES = {
   self: <path d="M8 2.5c1.6 2.2 3.4 3.6 3.4 6.4A3.4 3.4 0 0 1 8 12.3 3.4 3.4 0 0 1 4.6 8.9c0-1.3.5-2.2 1.2-3 .1 1 .5 1.7 1.2 2.1C7.4 6.2 7.3 4.3 8 2.5Z" {...P} />,
   // wealth · finances — stacked coins
   wealth: <><ellipse cx="8" cy="4.6" rx="4.6" ry="1.9" {...P} /><path d="M3.4 4.6v2.8c0 1 2.1 1.9 4.6 1.9s4.6-.9 4.6-1.9V4.6M3.4 7.4v2.8c0 1 2.1 1.9 4.6 1.9s4.6-.9 4.6-1.9V7.4" {...P} /></>,
+  // siblings · courage · effort — a raised flag
+  courage: <path d="M4.4 13.6V2.6M4.4 3.2h7.4l-1.8 2.6 1.8 2.6H4.4" {...P} />,
   // career · status — briefcase
   career: <><rect x="2.4" y="5.2" width="11.2" height="7.6" rx="1.4" {...P} /><path d="M6 5.2V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.2M2.4 8.6h11.2" {...P} /></>,
   // marriage · partner — two linked rings

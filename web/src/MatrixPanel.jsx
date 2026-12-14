@@ -40,7 +40,7 @@ const sv = (v) => (v == null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2))
 const ym = (d) => (d || '').slice(0, 7)
 
 const GRAHAS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']
-const THEME_KEYS = ['self', 'wealth', 'career', 'marriage', 'children', 'health',
+const THEME_KEYS = ['self', 'wealth', 'courage', 'career', 'marriage', 'children', 'health',
   'education', 'home', 'fortune', 'enemies', 'foreign']
 // Longevity is computed by the engine but never shown (owner's rule: lifespan is never judged or dated).
 const HIDDEN_THEMES = new Set(['longevity'])
@@ -51,9 +51,10 @@ const withoutHidden = (j) => {
   if (j.timeline && Array.isArray(j.timeline.events)) out.timeline = { ...j.timeline, events: j.timeline.events.filter((e) => !HIDDEN_THEMES.has(e.key)) }
   return out
 }
-/** The houses an area is built from, the heaviest first (its bhava factors). */
+/** The houses an area is built from, the heaviest first (its bhava factors), each with its share of the area. */
 const housesOf = (th) => (th.components || []).filter((c) => c.factor === 'bhava' && c.house)
-  .sort((a, b) => (b.weight || 0) - (a.weight || 0)).map((c) => c.house)
+  .map((c) => ({ house: c.house, w: c.weight || 0, share: c.effWeight != null ? c.effWeight : c.weight || 0 }))
+  .sort((a, b) => b.w - a.w)
 const CLOCK_LABEL = { vims: 'Viṁśottarī', goch: 'gochara', chara: 'chara daśā', trig: 'double transit' }
 const CHANGE_DIR = { up: '▲', down: '▼', shift: '↻', care: '♥' }
 
@@ -106,6 +107,7 @@ function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
         <span>{t('pj.wheel.title', 'Life domains')}</span>
       </h4>
       <div className="dk-body">
+        <p className="vp-sub ld-key">{t('pj.ld.key', 'Houses: the circle is the area’s main house. The small numbers are the other houses it draws on, heaviest first. Two circles mean an equal share. Point at a number to see its share.')}</p>
         <p className="vp-sub">{t('pj.wheel.sub2', 'Each life area gets its own number from −1 to +1. The areas are never averaged together. Open a row to see how its number is built.')}</p>
         <div className="dk-table-wrap">
           <table className="dk-table ld-table">
@@ -130,7 +132,14 @@ function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
                   <Fragment key={th.key}>
                     <tr className={`ld-row${on ? ' on' : ''}`} onClick={toggle} role="button" tabIndex={0} aria-expanded={on}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } }}>
-                      <td className="ld-houses">{housesOf(th).map((h, j) => j === 0 ? <span key={h} className="dk-rbub">{h}</span> : <small key={h}>{h}</small>)}</td>
+                      <td className="ld-houses">{(() => {
+                        const hs = housesOf(th)
+                        const top = hs.length ? hs[0].w : 0
+                        const tip = (h) => t('pj.ld.houseTip', 'House {h} · {p} of this area').replace('{h}', h.house).replace('{p}', pct(h.share))
+                        return hs.map((h) => (h.w === top
+                          ? <span key={h.house} className="dk-rbub" title={tip(h)}>{h.house}</span>
+                          : <small key={h.house} title={tip(h)}>{h.house}</small>))
+                      })()}</td>
                       <td className="ld-dom"><DomainIcon k={th.key} size={16} /><span><b>{name}</b>{subs.length > 0 && <span className="dk-en">{subs.join(' · ')}</span>}</span></td>
                       <td className="ld-barcell">
                         <div className="ld-bar" aria-hidden="true">

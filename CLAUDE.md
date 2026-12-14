@@ -185,8 +185,21 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   rules both). v.32's "strong" Navamsha lords are not assessed, so that way reports "not determined".
 - `POST /api/match` takes only the two sidereal Moon longitudes; the birth details go to `/api/chart` as usual.
 - The text is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams. NOT built yet: South Indian
-  10-Porutham (needs its own documented source: ask the owner), Phaladeepika and Jataka Parijata on the 7th house (not
-  registered), marriage Dasha, marriage Muhurta.
+  10-Porutham (needs its own documented source: ask the owner), marriage Muhurta.
+- **Section 4: Phaladeepika ch.10 and Jataka Parijata ch.14 vv.1-47** (owner, 2026-12-14; `api/kalatra_rules.py` the
+  register, `api/kalatra.py` the chart tests, `KalatraSection.jsx`, `analysis.kalatra`). 45 verses read from the PAGE
+  IMAGES (Sastri's translations in `C:\books\astro`; Phaladeepika PDF = printed + 35, Jataka Parijata PDF = printed + 10).
+  Four lists, no score: the verses each chart meets (a verse that separates a man's chart from a woman's carries
+  `who`), the partner's Moon signs (PD 10.11, JP 14.32, 33, 37: the page compares the other person's Moon), marriage
+  timing (Dasha candidates with their Maha-Dasha years, and the signs a planet must cross), and JP 14.34-36, the
+  text's own Mars rule (houses 2, 12, 7, 4, 8: NOT the 1st), shown apart from section 2. Most verses are `sensitive`:
+  held whole until asked. Left out and named on the page: counts of wives, caste verdicts, sexual conduct, dated
+  deaths, the marriage age of 14.32, and every clause needing strength, combustion or a Vaiseshikamsa.
+  ⚠ The JP scan's text layer is wrong in places (14.41 prints "6th", the page and its Sanskrit have the 5th).
+  ⚠ `kalatra` is in `prose.EXCLUDE_KEYS`: the references-off scrub strips "The text says", which would turn a
+  verse's result into our own statement. ⚠ The 14.30 Dasha phase is shown on Jataka Parijata's verses only.
+  Ours, declared: benefic and malefic signs, "varga" = Raashi or Navamsha, the timing verses run for both charts.
+  Gists and reasons are English only. `api/test_kalatra.py`.
 - Source PDFs: the owner's Downloads (`512429522-Muhurtha-Chinthamani.pdf`: printed page = PDF − 4, JBIG2 pages, render
   with pypdfium2; `595907466-Muhurta-Chintamani.pdf`: printed page = PDF + 3).
 

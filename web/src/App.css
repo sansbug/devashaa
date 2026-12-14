@@ -4110,6 +4110,19 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .km-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .9rem; }
 .km-card { background: #fff; border: 1px solid #ecdcc0; border-radius: 10px; padding: .6rem .75rem; font-size: .85rem; min-width: 0; }
 .km-card h4 { margin: 0 0 .3rem; }
+/* Kundli Milan section 4: Phaladeepika and Jataka Parijata on the 7th house */
+.kl h4 { margin-top: 1.1rem; }
+.kl .km-card h4 { margin-top: 0; }
+.kl-verse { border-top: 1px dashed #ecdcc0; padding: .45rem 0 .2rem; }
+.kl-verse:first-of-type { border-top: 0; }
+.kl-verse blockquote { margin: 0 0 .3rem; }
+.kl-why, .kl-pl { margin: .15rem 0 .3rem; padding-left: 1.1rem; font-size: .84rem; }
+.kl-why li, .kl-pl li { margin: .15rem 0; overflow-wrap: anywhere; }
+.kl-tr { margin: .2rem 0; font-size: .84rem; }
+.kl-out { margin-top: 1rem; font-size: .84rem; }
+.kl-out summary { cursor: pointer; font-weight: 600; }
+.km-held-open .kl-verse blockquote { background: none; border: 0; padding: 0; font-style: normal; }
+
 .km-card h5 { margin: .6rem 0 .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
 .km-card ul { margin: 0; padding-left: 1.1rem; }
 .km-md-met { border-left: 4px solid #b3261e; }

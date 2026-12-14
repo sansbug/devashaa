@@ -52,6 +52,7 @@ import upagraha
 import birth_particulars
 import patrika
 import ashtakoota
+import kalatra
 import shayanadi
 import special_lagna
 import bhava_bala
@@ -506,6 +507,15 @@ def chart():
             payload["analysis"]["upagrahas"] = upagraha.for_chart(result)
         except Exception as e:  # noqa: BLE001
             payload["analysis"]["upagrahas"] = {"error": f"Sub-planet calculation failed: {e}"}
+        # The 7th-house chapters of Phaladīpikā (Adh.10) and Jātaka Pārijāta (Adh.14): see kalatra.py.
+        # After the sub-planets, because JP 14.13-14 read Dhuma, Karmuka, Parivesha and Kala in the 7th.
+        try:
+            _up = payload["analysis"]["upagrahas"]
+            _uph = {p["key"]: p["house"] for p in _up.get("points", []) if not p.get("uncertain")} if "points" in _up else None
+            _mw = (analysis_positions["moon"]["longitude"] - analysis_positions["sun"]["longitude"]) % 360.0 < 180.0
+            payload["analysis"]["kalatra"] = kalatra.evaluate(analysis_positions, result.lagna_rasi, moon_waxing=_mw, upagrahas=_uph)
+        except Exception as e:  # noqa: BLE001
+            payload["analysis"]["kalatra"] = {"error": f"7th-house chapters failed: {e}"}
 
     # Shayanadi avasthas (BPHS ch.45 vv.30-155; shayanadi.py): the twelve states and the
     # verse for each planet's state. They need the birth moment (the ghati) too.

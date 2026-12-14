@@ -21,6 +21,7 @@ import { doshChecks } from './doshas.js'
 import { SENSITIVE } from './findings.js'
 import { CARE } from './walkthrough.js'
 
+import KalatraSection from './KalatraSection.jsx'
 const MatchFinder = lazy(() => import('./MatchFinder.jsx'))
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
@@ -250,14 +251,15 @@ function Results({ res, L, W, N, who, cite, Held }) {
           <ChartSide c={cb} name={who('bride')} L={L} W={W} N={N} cite={cite} Held={Held} id="b" />
           <ChartSide c={cg} name={who('groom')} L={L} W={W} N={N} cite={cite} Held={Held} id="g" />
         </div>
-        <p className="km-note">{W('Not yet registered on this site: Phaladeepika’s and Jataka Parijata’s chapters on the 7th house. Nothing from them is shown until they are read from the books and checked.',
-          'इस साइट पर अभी दर्ज नहीं: फलदीपिका और जातक पारिजात के सातवें भाव के अध्याय। जब तक ग्रंथों से पढ़कर जाँचे न जाएँ, उनसे कुछ नहीं दिखाया गया।')}</p>
       </section>
+
+      {/* 4. Phaladeepika and Jataka Parijata on the 7th house */}
+      <KalatraSection cb={cb} cg={cg} L={L} W={W} N={N} who={who} cite={cite} Held={Held} />
 
       <section className="km-sec km-not">
         <h3>{W('Not shown here', 'यहाँ नहीं दिखाया गया')}</h3>
         <p>{W('South Indian matching (the ten Poruthams) is a separate method with its own regional sources. It will be added on its own once a documented source is registered.', 'दक्षिण भारतीय मिलान (दस पोरुत्तम) अलग विधि है, अपने क्षेत्रीय स्रोतों के साथ। दर्ज स्रोत मिलने पर इसे अलग जोड़ा जाएगा।')}</p>
-        <p>{W('Marriage timing by Dasha and the marriage Muhurta are separate questions and are not part of this page.', 'दशा से विवाह का समय और विवाह मुहूर्त अलग प्रश्न हैं और इस पृष्ठ का भाग नहीं।')}</p>
+        <p>{W('The marriage Muhurta is a separate question and is not part of this page.', 'विवाह मुहूर्त अलग प्रश्न है और इस पृष्ठ का भाग नहीं।')}</p>
       </section>
     </div>
   )

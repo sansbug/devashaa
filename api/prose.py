@@ -125,6 +125,9 @@ EXCLUDE_KEYS = {
     "citation", "citations", "cite", "source", "source_id", "sources_note", "name_source", "rule", "validation",
     "verification", "tier", "provenance", "translator", "adaptation", "confidence", "edition",
     "key", "id", "lord", "graha", "sign", "house",
+    # analysis.kalatra (kalatra.py): every line opens "The text says". Stripped, a verse's result would read as
+    # our own statement about the person. The page names no edition or page unless references are on.
+    "kalatra",
 }
 
 

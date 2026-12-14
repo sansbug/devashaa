@@ -13,6 +13,7 @@ import MatrixPanel from './MatrixPanel.jsx'
 import PlanetMatrix from './PlanetMatrix.jsx'
 import UpagrahaPanel from './UpagrahaPanel.jsx'
 import BirthParticulars from './BirthParticulars.jsx'
+import BirthTimePanel from './BirthTimePanel.jsx'
 import NeechaBhanga from './NeechaBhanga.jsx'
 import ModernYogas from './ModernYogas.jsx'
 import ShayanadiPanel from './ShayanadiPanel.jsx'
@@ -1169,6 +1170,12 @@ export default function App() {
 
           {!snap && chart.birth_particulars && !chart.birth_particulars.error && (
             <BirthParticulars data={chart.birth_particulars} date={date} namer={namer} />
+          )}
+
+          {!snap && chart.local_time && (
+            <BirthTimePanel date={chart.local_time.slice(0, 10)} time={chart.local_time.slice(11, 16)}
+                            place={{ latitude: chart.latitude, longitude: chart.longitude, timezone: chart.timezone }}
+                            namer={namer} />
           )}
 
           <nav className="sec-nav" role="tablist">

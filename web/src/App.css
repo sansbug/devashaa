@@ -4129,3 +4129,26 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
   .km-table tbody tr { grid-template-columns: 1fr 1fr 1fr; }
   .km-table td[data-l]::before { content: attr(data-l); display: block; font-size: .68rem; color: var(--dim); }
 }
+
+/* Birth-time check (BirthTimePanel.jsx). Tones say how near the first change is; never red. */
+.btt-panel { --btt-steady: #2f9e6e; --btt-n30: #6aa84f; --btt-n10: #d29a1f; --btt-n5: #e07b2a; }
+.btt-sub { margin: .9rem 0 .45rem; font-size: .85rem; font-weight: 600; }
+.btt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .55rem; }
+.btt-card { border: 1px solid var(--line); border-left: 4px solid var(--btt-c); border-radius: 8px; padding: .5rem .65rem;
+  background: color-mix(in srgb, var(--btt-c) 10%, var(--panel)); min-width: 0; }
+.btt-card-k { font-size: .72rem; opacity: .8; }
+.btt-card-v { font-size: 1.05rem; font-weight: 600; margin: .1rem 0; }
+.btt-card-r { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.btt-card-s { font-size: .72rem; opacity: .85; }
+.btt-steady { --btt-c: var(--btt-steady); } .btt-n30 { --btt-c: var(--btt-n30); }
+.btt-n10 { --btt-c: var(--btt-n10); } .btt-n5 { --btt-c: var(--btt-n5); }
+.btt-strip { list-style: none; margin: 0 0 .8rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.btt-chip { display: inline-flex; gap: .4rem; align-items: baseline; border: 1px solid var(--btt-c); border-radius: 999px;
+  padding: .18rem .6rem; font-size: .76rem; background: color-mix(in srgb, var(--btt-c) 12%, var(--panel)); }
+.btt-chip-k { font-weight: 600; }
+.btt-table { font-size: .76rem; border-collapse: collapse; }
+.btt-table th, .btt-table td { padding: .22rem .5rem; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.btt-table td.graha-name { text-align: left; }
+.btt-time { font-weight: 400; font-size: .7rem; opacity: .75; font-variant-numeric: tabular-nums; }
+.btt-table .btt-given { background: var(--accent-soft); font-weight: 600; }
+.btt-table td.btt-diff { background: color-mix(in srgb, var(--btt-n10) 22%, var(--panel)); }

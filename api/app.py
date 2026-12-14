@@ -633,6 +633,42 @@ def chart():
     return jsonify(payload)
 
 
+@app.post("/api/chart/sensitivity")
+def chart_sensitivity():
+    """Birth-time sensitivity: the chart re-cast at -30, -10, -5, +5, +10, +30 minutes.
+
+    Same birth fields as /api/chart. Returns only what moves with the clock: the
+    Lagn (sign, degree, Nakshatr and pada), the Moon's Nakshatr and pada, the
+    divisional Lagns, today's Vimsottari Maha and Antar with dates, and the clock
+    window in which each stays as it is. Geometry only (see birthtime.py).
+    """
+    import birthtime
+    body = request.get_json(silent=True) or {}
+    missing = [f for f in ("date", "time", "latitude", "longitude") if body.get(f) in (None, "")]
+    if missing:
+        return jsonify({"error": f"Missing required field(s): {', '.join(missing)}"}), 400
+    try:
+        lat, lon = float(body["latitude"]), float(body["longitude"])
+    except (TypeError, ValueError):
+        return jsonify({"error": "latitude and longitude must be numbers"}), 400
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return jsonify({"error": "latitude or longitude out of range"}), 400
+    try:
+        local_dt = datetime.strptime(f"{body['date']} {body['time']}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return jsonify({"error": "date must be YYYY-MM-DD and time HH:MM (24h)"}), 400
+    if not EPHE_YEAR_MIN <= local_dt.year <= EPHE_YEAR_MAX:
+        return jsonify({"error": f"Year {local_dt.year} outside ephemeris range "
+                                 f"({EPHE_YEAR_MIN}-{EPHE_YEAR_MAX})."}), 400
+    tz_name = body.get("timezone") or timezone_at(lat, lon)
+    year_days = YEAR_DAYS_SAVANA if str(body.get("year_days")) == "360" else DEFAULT_YEAR_DAYS
+    try:
+        out = birthtime.sensitivity(local_dt, lat, lon, tz_name, year_days=year_days)
+    except Exception as e:  # noqa: BLE001
+        return jsonify({"error": f"Sensitivity calculation failed: {e}"}), 500
+    return jsonify(out)
+
+
 @app.post("/api/matrix")
 def matrix_endpoint():
     """Chart-analysis matrix — per-chart domain verdicts (v1: bhāva + kāraka).

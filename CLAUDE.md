@@ -203,6 +203,15 @@ chosen Maha's Antars and Antar's Pratyantars as tables · next ten Pratyantars �
 - The meaning comes from `dashareading.js periodKit` (shared with the simple view's Dasha reading). No new doctrine.
 - ⚠ Status classes are `db-s-run/done/next`: `.db-run` is the navy panel.
 
+## Birth-time check (`BirthTimePanel.jsx`, `api/birthtime.py`, `/api/chart/sensitivity`)
+
+Full analysis, under the birth particulars: the chart re-cast by `compute_chart` at −30, −10, −5, +5, +10, +30 min.
+Cards give the clock window in which the Lagn, D9 Lagn, D10 Lagn and the Moon's pada and Nakshatr hold (one-minute steps,
+then bisection to about a second). A strip gives the first shift at which each row changes, and the table shows every
+column. Facts only: no text, no reading. Today's Maha and Antar use 365.25-day years. All Vimsottari dates move by one
+`shift_days` while the starting lord stays the same. The panel sends the CAST chart's time and place, not the form's.
+Test: `api/test_birthtime.py`. The /privacy page names this request.
+
 ## Janm Patrika (`JanmPatrika.jsx`, `patrika.js`, `api/patrika.py`)
 
 Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".

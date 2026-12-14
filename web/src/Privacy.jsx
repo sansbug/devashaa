@@ -160,7 +160,9 @@ export default function Privacy({ onBack }) {
           type</strong>, so the text you type there reaches that server before
           you cast anything. Your browser also checks that the server is up
           whenever you open the site — including this page. And exploring a
-          chart sends more: switching daśā system re-sends the birth moment, and
+          chart sends more: the birth-time check re-sends the birth date, time,
+          place and time zone, to cast the chart again a few minutes either
+          side. Switching daśā system re-sends the birth moment, and
           opening a daśā period sends the computed planetary positions. The
           Janm Patrika sends the start time of each daśā period and the time
           zone, to work out the Vikram year and the Sun’s place at each start.

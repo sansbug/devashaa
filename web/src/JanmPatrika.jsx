@@ -18,6 +18,7 @@ import { useLang } from './LangContext.jsx'
 import { API } from './config.js'
 import { makeNamer } from './naming.js'
 import NorthDeckChart from './NorthDeckChart.jsx'
+import PatrikaCover from './PatrikaCover.jsx'
 import { WhoCard } from './SimpleView.jsx'
 import DashaReading from './DashaReading.jsx'
 import AreaSummary from './AreaSummary.jsx'
@@ -267,7 +268,13 @@ export default function JanmPatrika({ chart, name, date, time, place, namer, ref
       </div>
 
       <div className="jp-book">
-        {/* 1. the cover */}
+        {/* 0. the printed-style cover (owner: "that should be first page", "with no address"): the name ONLY
+             (owner: "no dob either, all the details are inside"). */}
+        <section className="jp-front">
+          <PatrikaCover name={name || W('A birth chart', 'एक जन्म कुंडली')} />
+        </section>
+
+        {/* 1. the birth and calendar page */}
         <Page className="jp-cover">
           <p className="jp-ganesh">॥ श्री गणेशाय नमः ॥</p>
           <h1 className="jp-h1">॥ जन्मपत्रिका ॥</h1>

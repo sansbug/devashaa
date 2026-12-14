@@ -272,6 +272,17 @@ NOT_REGISTERED = [
     {"citation": "Jātaka Pārijāta 14.47", "reason": "It needs the Parijata and higher divisional dignities, which are not computed."},
 ]
 
+# The Hindi (kalatra_rules_hi.py): our rendering of our own gists, never of the Sanskrit.
+import kalatra_rules_hi as _hi  # noqa: E402
+
+for _id, _x in VERSES.items():
+    _x["gist_hi"] = _hi.GIST_HI[_id]
+    _x["left_out_hi"] = _hi.LEFT_OUT_HI[_id] if _x["left_out"] else ""
+    _x["notes_hi"] = [_hi.NOTE_HI[n] for n in _x["notes"]]
+    _x["citation_hi"] = _hi.CITE_HI[_x["src"]] + _x["verse"]
+for _n in NOT_REGISTERED:
+    _n["reason_hi"] = _hi.NOT_REGISTERED_HI[_n["citation"]]
+
 # What these two chapters do NOT contain, said plainly on the page.
 SILENT = ("Neither chapter gives a score, a point table or a way to weigh one verse against another. "
           "Each verse is its own statement.")

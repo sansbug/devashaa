@@ -199,7 +199,9 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   ⚠ `kalatra` is in `prose.EXCLUDE_KEYS`: the references-off scrub strips "The text says", which would turn a
   verse's result into our own statement. ⚠ The 14.30 Dasha phase is shown on Jataka Parijata's verses only.
   Ours, declared: benefic and malefic signs, "varga" = Raashi or Navamsha, the timing verses run for both charts.
-  Gists and reasons are English only. `api/test_kalatra.py`.
+  The gists, the "not carried" lines and the notes are EN + HI (`api/kalatra_rules_hi.py`: our Hindi of our own
+  gists, sentence for sentence, never of the Sanskrit). The per-chart "says / why" lines are English only.
+  `api/test_kalatra.py`.
 - Source PDFs: the owner's Downloads (`512429522-Muhurtha-Chinthamani.pdf`: printed page = PDF − 4, JBIG2 pages, render
   with pypdfium2; `595907466-Muhurta-Chintamani.pdf`: printed page = PDF + 3).
 

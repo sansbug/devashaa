@@ -58,6 +58,25 @@ def test_register():
         assert n["citation"] and n["reason"]
 
 
+def test_hindi_for_every_verse():
+    import kalatra_rules_hi as H
+    assert set(H.GIST_HI) == set(R.VERSES)
+    assert set(H.LEFT_OUT_HI) == {k for k, v in R.VERSES.items() if v["left_out"]}
+    assert set(H.NOTE_HI) == {n for v in R.VERSES.values() for n in v["notes"]}
+    deva = re.compile(r"[\u0900-\u097F]")
+    for v in R.VERSES.values():
+        for t in [v["gist_hi"], v["left_out_hi"]] + v["notes_hi"]:
+            if t:
+                assert deva.search(t) and ";" not in t and "—" not in t and "–" not in t, v["id"]
+                assert not re.search(r"[A-Za-z]{3,}", t), (v["id"], t)          # no English left inside
+                assert not re.search(r"आपक|न्त|न्द|ङ्ग|ञ्च|म्ब", t), (v["id"], t)   # the reader is never addressed; common-Hindi nasals
+        # one Hindi sentence for each English one: nothing added, nothing dropped
+        assert len(re.findall(r"।", v["gist_hi"])) == len(re.findall(r"[.](?:\s|$)", v["gist"])), v["id"]
+        assert len(v["notes_hi"]) == len(v["notes"])
+    for n in R.NOT_REGISTERED:
+        assert deva.search(n["reason_hi"])
+
+
 def test_sensitive_set():
     """Every verse that names a death, a loss, childlessness, or a spouse's character or fidelity is held."""
     open_ = sorted(v["id"] for v in R.VERSES.values() if not v["sensitive"])

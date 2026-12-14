@@ -1,7 +1,7 @@
 // Kundli Milan, section 4: the 7th-house chapters of Phaladeepika (Adhyaya 10) and Jataka Parijata (Adhyaya 14).
 // Everything here comes from `chart.analysis.kalatra` (api/kalatra.py, register in api/kalatra_rules.py).
 // No score, no net verdict. A sensitive verse is shown whole and only when the reader asks.
-// The gists and the "why" lines are English only so far (as with the Saravali registers): the page says so in Hindi.
+// The gists, "not carried" lines and notes are EN + HI (kalatra_rules_hi.py). The per-chart "says / why" lines are English only so far: the page says so in Hindi.
 
 const PHASE = {
   start: ['at the start of its Dasha', 'अपनी दशा के आरंभ में'],
@@ -27,19 +27,23 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
   const signs = (a) => a.map((i) => N.rasi(i)).join(', ')
   const names = (a) => a.map((k) => N.grahaKey(k)).join(', ')
   const ref = (v) => cite(`${v.citation}, p.${v.page}`)
+  const hi = L === 'hi'
+  const gist = (v) => (hi && v.gist_hi) || v.gist
+  const leftOut = (v) => (hi && v.left_out_hi) || v.left_out
+  const notes = (v) => (hi && v.notes_hi && v.notes_hi.length === (v.notes || []).length ? v.notes_hi : v.notes) || []
   const moonOf = (c) => (c.grahas || []).find((x) => x.key === 'moon')
   const src = kb.source
   const sides = [['bride', cb, kb, 'woman'], ['groom', cg, kg, 'man']]
 
   const Extra = ({ v }) => (
     <>
-      {v.left_out && <p className="km-small">{W('Not carried:', 'नहीं लिया गया:')} {v.left_out}</p>}
-      {(v.notes || []).map((n, i) => <p key={i} className="km-small">{n}</p>)}
+      {v.left_out && <p className="km-small">{W('Not carried:', 'नहीं लिया गया:')} {leftOut(v)}</p>}
+      {notes(v).map((n, i) => <p key={i} className="km-small">{n}</p>)}
     </>
   )
   const Verse = ({ v, clauses }) => (
     <div className="kl-verse">
-      <blockquote className="km-q">{v.gist} {ref(v)}</blockquote>
+      <blockquote className="km-q">{gist(v)} {ref(v)}</blockquote>
       {clauses.length > 0 && (
         <ul className="kl-why">
           {clauses.map((c, i) => <li key={i}><b>{c.says}</b> {fill(c.why)}</li>)}
@@ -97,7 +101,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
   const pairVerses = ids.map((id) => ({ v: (kg.partner.find((p) => p.id === id) || kb.partner.find((p) => p.id === id)), rows: pairs.filter((x) => x.p.id === id) }))
   const PairBlock = ({ pv }) => (
     <div className="kl-verse">
-      <blockquote className="km-q">{pv.v.gist} {ref(pv.v)}</blockquote>
+      <blockquote className="km-q">{gist(pv.v)} {ref(pv.v)}</blockquote>
       <ul className="km-ex">{pv.rows.map((x, i) => <Pair key={i} x={x} />)}</ul>
       <Extra v={pv.v} />
     </div>
@@ -129,7 +133,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
         <h4>{who(k)}</h4>
         {kal.timing.map((t) => (
           <div key={t.id} className="kl-verse">
-            <blockquote className="km-q">{t.gist} {ref(t)}</blockquote>
+            <blockquote className="km-q">{gist(t)} {ref(t)}</blockquote>
             {t.kind === 'transit' && <Transit t={{ ...t, all: t.id === 'jp.31' }} />}
             {t.id === 'pd.14' && <p className="km-small">{W('Jataka Parijata 14.28 states the same rule. The planets and signs are listed once, under it.', 'जातक पारिजात 14.28 यही नियम कहता है। ग्रह और राशियाँ एक बार, उसी के नीचे दी गई हैं।')}</p>}
             {t.kind === 'dasha' && t.id !== 'pd.14' && (
@@ -175,7 +179,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
       <p className="km-note">{W(`Each verse is tested on its own stated condition. ${kb.registered} verses are registered. The wording is ours, after V. Subrahmanya Sastri’s translations. ${kb.silent}`,
         `हर श्लोक अपनी ही बताई शर्त पर जाँचा गया है। ${kb.registered} श्लोक दर्ज हैं। शब्द हमारे हैं, वी. सुब्रह्मण्य शास्त्री के अनुवादों के आधार पर। दोनों अध्याय कोई अंक या तौलने का तरीका नहीं देते।`)}
         {' '}{cite(`${src.pd.text}, ${src.pd.translator}, ${src.pd.edition} · ${src.jp.text}, ${src.jp.translator}`)}</p>
-      {L === 'hi' && <p className="km-small">इन दोनों अध्यायों के सार और कारण अभी केवल अंग्रेज़ी में हैं।</p>}
+      {L === 'hi' && <p className="km-small">हर श्लोक का सार हिंदी में है। उसके नीचे कुंडली पर लागू होने के कारण की पंक्तियाँ अभी अंग्रेज़ी में हैं।</p>}
       <p className="km-small">{W('Both chapters were written for another time. Many verses state a hard result as a flat rule. A verse is one text’s statement and is not a forecast for a person.',
         'दोनों अध्याय किसी और समय के लिए लिखे गए थे। कई श्लोक कठोर फल को सीधा नियम कहते हैं। श्लोक एक ग्रंथ का कथन है, किसी व्यक्ति का भविष्य नहीं।')}</p>
 
@@ -197,7 +201,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
       <div className="km-two"><MarsLine k="bride" /><MarsLine k="groom" /></div>
       {both27 && <p className="km-hl">{W('Both charts have malefics in the 2nd and in the 7th. Verse 36 says such a couple lives with children, wealth and other blessings.', 'दोनों कुंडलियों में दूसरे और सातवें भाव में पाप ग्रह हैं। श्लोक 36 कहता है कि ऐसा जोड़ा संतान, धन और अन्य सुखों के साथ रहता है।')}</p>}
       {bothMars && !both27 && <p className="km-small">{W('Both charts have Mangal in a listed house. Verse 36 states its cancelling rule for malefics in the 2nd and the 7th only.', 'दोनों कुंडलियों में मंगल सूची के भाव में है। श्लोक 36 अपना निवारण केवल दूसरे और सातवें भाव के पाप ग्रहों के लिए कहता है।')}</p>}
-      <Held id="kl-mars" text={marsVerses.map((v) => <div key={v.id} className="kl-verse"><blockquote className="km-q">{v.gist} {ref(v)}</blockquote><Extra v={v} /></div>)}>
+      <Held id="kl-mars" text={marsVerses.map((v) => <div key={v.id} className="kl-verse"><blockquote className="km-q">{gist(v)} {ref(v)}</blockquote><Extra v={v} /></div>)}>
         {W('Verses 34 to 36 tie these placements to the loss of a spouse, so they are not shown unasked.', 'श्लोक 34 से 36 इन स्थितियों को जीवनसाथी के खोने से जोड़ते हैं, इसलिए बिना पूछे नहीं दिखाए गए।')}
       </Held>
 
@@ -208,7 +212,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
 
       <details className="kl-out">
         <summary>{W('Verses of the two chapters that are not registered, and why', 'दोनों अध्यायों के श्लोक जो दर्ज नहीं हैं, और क्यों')}</summary>
-        <ul>{kb.not_registered.map((n) => <li key={n.citation}><b>{n.citation}</b>: {n.reason}</li>)}</ul>
+        <ul>{kb.not_registered.map((n) => <li key={n.citation}><b>{n.citation}</b>: {(hi && n.reason_hi) || n.reason}</li>)}</ul>
         <p className="km-small">{W('Strength, combustion and the higher divisional dignities are not assessed here. A clause that needs one is skipped, and its verse says so.', 'बल, अस्त और ऊँचे वर्गों की स्थिति यहाँ नहीं आँकी गई। जिस खंड को इनकी ज़रूरत है वह छोड़ा गया है, और उसका श्लोक यह बताता है।')}</p>
       </details>
     </section>

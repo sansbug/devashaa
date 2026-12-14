@@ -4226,3 +4226,7 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .kf-foot { margin-top: .8rem; }
 .kf-form .place-field .picked { position: static; margin-top: 0; white-space: normal; }
 .kf .kf-btn { width: auto; flex: 0 0 auto; }
+/* Chart matrix: the houses an area is built from (owner 2026-12-14: the column showed row numbers) */
+.ld-houses { white-space: nowrap; }
+.ld-houses small { margin-left: .25rem; font-size: .72rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ld-houses small + small::before { content: '·'; margin-right: .25rem; }

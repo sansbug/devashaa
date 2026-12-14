@@ -1672,32 +1672,64 @@ export const CHROME = {
     "hi": "जीवन-रेखा"
   },
   "pj.balance.title": {
-    "en": "Your natal balance",
-    "hi": "आपका जन्म-संतुलन"
+    "en": "Life areas at a glance",
+    "hi": "जीवन-क्षेत्र एक नज़र में"
   },
   "pj.balance.prose": {
-    "en": "The chart shows support for {up}, with pressure around {down}. {near} sit near balance.",
-    "hi": "कुंडली {up} को सहारा देती है, जबकि {down} पर दबाव है। {near} लगभग संतुलन में हैं।"
+    "en": "In our weighting, {up} lean favourable and {down} lean difficult. {near} sit near balance.",
+    "hi": "हमारे भार में {up} अनुकूल झुकते हैं और {down} कठिन झुकते हैं। {near} लगभग संतुलन में हैं।"
   },
   "pj.balance.prose.nonear": {
-    "en": "The chart shows support for {up}, with pressure around {down}.",
-    "hi": "कुंडली {up} को सहारा देती है, जबकि {down} पर दबाव है।"
+    "en": "In our weighting, {up} lean favourable and {down} lean difficult.",
+    "hi": "हमारे भार में {up} अनुकूल झुकते हैं और {down} कठिन झुकते हैं।"
   },
   "pj.balance.strong": {
-    "en": "Strongest support",
-    "hi": "सबसे मज़बूत सहारा"
+    "en": "Leans most favourable",
+    "hi": "सबसे अनुकूल झुकाव"
   },
   "pj.balance.near": {
     "en": "Near balance",
     "hi": "लगभग संतुलन"
   },
   "pj.balance.weak": {
-    "en": "Most challenged",
-    "hi": "सबसे अधिक चुनौती"
+    "en": "Leans most difficult",
+    "hi": "सबसे कठिन झुकाव"
   },
   "pj.wheel.title": {
     "en": "Life domains",
     "hi": "जीवन-क्षेत्र"
+  },
+  "pj.balance.up": {
+    "en": "In our weighting, {up} lean favourable.",
+    "hi": "हमारे भार में {up} अनुकूल झुकते हैं।"
+  },
+  "pj.balance.down": {
+    "en": "In our weighting, {down} lean difficult.",
+    "hi": "हमारे भार में {down} कठिन झुकते हैं।"
+  },
+  "pj.balance.nearonly": {
+    "en": "{near} sit near balance.",
+    "hi": "{near} लगभग संतुलन में हैं।"
+  },
+  "pj.balance.none": {
+    "en": "None in this chart",
+    "hi": "इस कुंडली में कोई नहीं"
+  },
+  "pj.wheel.sub2": {
+    "en": "Each life area gets its own number from −1 to +1. The areas are never averaged together. Open a row to see how its number is built.",
+    "hi": "हर जीवन-क्षेत्र का अपना अंक है, −1 से +1 तक। क्षेत्रों का औसत कभी नहीं निकाला जाता। किसी पंक्ति को खोलें और देखें कि उसका अंक कैसे बना।"
+  },
+  "pj.ld.houses": {
+    "en": "Houses",
+    "hi": "भाव"
+  },
+  "pj.detail.adds": {
+    "en": "Adds",
+    "hi": "जोड़"
+  },
+  "pj.why.sum": {
+    "en": "Each row adds its value times its weight. The area’s number is the sum of the main rows. A house’s value is the sum of the indented rows under it.",
+    "hi": "हर पंक्ति अपना मान गुणा अपना भार जोड़ती है। क्षेत्र का अंक मुख्य पंक्तियों का जोड़ है। भाव का मान उसके नीचे की भीतरी पंक्तियों का जोड़ है।"
   },
   "pj.wheel.sub": {
     "en": "Twelve life domains from the natal chart, each a net indication from −1 to +1. Open a row to see how its number is built.",

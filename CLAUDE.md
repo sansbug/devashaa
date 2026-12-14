@@ -217,6 +217,17 @@ The owner's answers, the design record:
 - Test: `node web/test_kmatch_worker.mjs [worker] [api]` against a local `wrangler dev --var KMATCH_API:<local api>`
   (local hosts only; makes and deletes throwaway accounts). `api/test_ashtakoota.py` pins `rank`.
 
+## Chart matrix (`MatrixPanel.jsx`, Full analysis › Projection)
+
+Owner, 2026-12-14 ("how should a user interpret this?"). It is OUR weighted model (`api/matrix.py compose`: value × weight,
+summed) and the page now says so in its title and first line. Each area shows the HOUSES it is built from (the old
+column showed row numbers under a "House" heading). No average of the areas (the old "natal balance, mean of the twelve"
+was a blended score). The band words are leans ("leans favourable", "balanced", "leans difficult"), and the summary
+lists an area on a side only when its number is at least ±0.12. The breakdown's "Adds" column shows value × weight, so
+the rows visibly sum to the area's number. ⚠ The engine still computes a Longevity theme: `HIDDEN_THEMES` drops it from
+the overview, the forecast events and the calibration list (lifespan is never judged or dated). ⚠ With references off,
+`scrubProse` rewrites "not a verdict from a classical text": say "our own model", not what it is not.
+
 ## Dasha board (`DashaBoard.jsx`, Full analysis › Dasha)
 
 Owner, 2026-12-14, from a mockup: "i want the one attached. with meaning of dashas … what that dasha brings current

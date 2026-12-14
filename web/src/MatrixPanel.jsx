@@ -41,7 +41,19 @@ const ym = (d) => (d || '').slice(0, 7)
 
 const GRAHAS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu']
 const THEME_KEYS = ['self', 'wealth', 'career', 'marriage', 'children', 'health',
-  'education', 'home', 'fortune', 'enemies', 'foreign', 'longevity']
+  'education', 'home', 'fortune', 'enemies', 'foreign']
+// Longevity is computed by the engine but never shown (owner's rule: lifespan is never judged or dated).
+const HIDDEN_THEMES = new Set(['longevity'])
+const NEAR = 0.12   // |net| below this is "near balance" (the overview's existing line)
+const withoutHidden = (j) => {
+  if (!j || !Array.isArray(j.themes)) return j
+  const out = { ...j, themes: j.themes.filter((th) => !HIDDEN_THEMES.has(th.key)) }
+  if (j.timeline && Array.isArray(j.timeline.events)) out.timeline = { ...j.timeline, events: j.timeline.events.filter((e) => !HIDDEN_THEMES.has(e.key)) }
+  return out
+}
+/** The houses an area is built from, the heaviest first (its bhava factors). */
+const housesOf = (th) => (th.components || []).filter((c) => c.factor === 'bhava' && c.house)
+  .sort((a, b) => (b.weight || 0) - (a.weight || 0)).map((c) => c.house)
 const CLOCK_LABEL = { vims: 'Viṁśottarī', goch: 'gochara', chara: 'chara daśā', trig: 'double transit' }
 const CHANGE_DIR = { up: '▲', down: '▼', shift: '↻', care: '♥' }
 
@@ -84,8 +96,6 @@ const LD_C = {
 const ldSign = (v) => (v == null ? 'var(--dim)' : v > 0.02 ? 'var(--accent)' : v < -0.02 ? 'var(--rx)' : 'var(--deck-gold)')
 
 function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
-  const N = themes.length || 1
-  const mean = themes.reduce((s, th) => s + (th.net || 0), 0) / N
   const top = (th) => [...(th.components || [])]
     .filter((c) => c.value != null)
     .sort((x, y) => Math.abs((y.value || 0) * (y.effWeight ?? y.weight ?? 1)) - Math.abs((x.value || 0) * (x.effWeight ?? x.weight ?? 1)))
@@ -94,19 +104,14 @@ function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
     <section className="dk-card ld-card">
       <h4 className="dk-head">
         <span>{t('pj.wheel.title', 'Life domains')}</span>
-        <span className="dk-head-right ld-mean">
-          <span>{t('pj.wheel.centre', 'Natal balance')}</span>
-          <b>{sv(mean)}</b>
-          <i>{t('pj.wheel.centre.note', 'mean of the twelve')}</i>
-        </span>
       </h4>
       <div className="dk-body">
-        <p className="vp-sub">{t('pj.wheel.sub', 'Twelve life domains from the natal chart, each a net indication from −1 to +1. Open a row to see how its number is built.')}</p>
+        <p className="vp-sub">{t('pj.wheel.sub2', 'Each life area gets its own number from −1 to +1. The areas are never averaged together. Open a row to see how its number is built.')}</p>
         <div className="dk-table-wrap">
           <table className="dk-table ld-table">
             <thead>
               <tr>
-                <th>{t('matrix.hcol', 'House')}</th>
+                <th>{t('pj.ld.houses', 'Houses')}</th>
                 <th>{t('pj.ld.domain', 'Domain')}</th>
                 <th className="ld-th-bar"><span>−1</span><span>0</span><span>+1</span></th>
                 <th>{t('pj.ld.value', 'Value')}</th>
@@ -115,7 +120,7 @@ function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
               </tr>
             </thead>
             <tbody>
-              {themes.map((th, i) => {
+              {themes.map((th) => {
                 const on = open === th.key
                 const [name, ...subs] = String(th.name || th.key).split(' · ')
                 const col = LD_C[th.band] || ldSign(th.net)
@@ -125,7 +130,7 @@ function LifeLedger({ themes, open, onOpen, nm, rs, data, t, bandLbl }) {
                   <Fragment key={th.key}>
                     <tr className={`ld-row${on ? ' on' : ''}`} onClick={toggle} role="button" tabIndex={0} aria-expanded={on}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle() } }}>
-                      <td><span className="dk-rbub">{i + 1}</span></td>
+                      <td className="ld-houses">{housesOf(th).map((h, j) => j === 0 ? <span key={h} className="dk-rbub">{h}</span> : <small key={h}>{h}</small>)}</td>
                       <td className="ld-dom"><DomainIcon k={th.key} size={16} /><span><b>{name}</b>{subs.length > 0 && <span className="dk-en">{subs.join(' · ')}</span>}</span></td>
                       <td className="ld-barcell">
                         <div className="ld-bar" aria-hidden="true">
@@ -250,6 +255,7 @@ function DomainDetail({ th, nm, rs, data, t, bandLbl, onClose }) {
       default: return c.detail || null
     }
   }
+  const adds = (c, weightOf) => (c.value == null ? null : c.value * (weightOf != null ? weightOf : (c.effWeight != null ? c.effWeight : c.weight || 0)))
   const Row = ({ c, sub, weightOf }) => (
     <tr className={sub ? 'pj-sub-row' : ''} title={c.detail || ''}>
       <td>
@@ -258,6 +264,7 @@ function DomainDetail({ th, nm, rs, data, t, bandLbl, onClose }) {
       <td className="n" style={{ color: ldSign(c.value) }}>{sv(c.value)}</td>
       <td><div className="pj-bar"><i style={{ width: `${Math.round(Math.abs(c.value || 0) * 100)}%`, background: ldSign(c.value) }} /></div></td>
       <td className="n">{pct(weightOf != null ? weightOf : (c.effWeight != null ? c.effWeight : c.weight))}</td>
+      <td className="n" style={{ color: ldSign(adds(c, weightOf)) }}>{c.value == null ? '–' : sv(adds(c, weightOf))}</td>
     </tr>
   )
   return (
@@ -278,8 +285,9 @@ function DomainDetail({ th, nm, rs, data, t, bandLbl, onClose }) {
       {tab === 'breakdown' ? (
         <>
           <p className="pj-why pj-why-lead">{t('pj.why.lead', 'Each factor is signed by what it is for this lagna: a functional benefic counts for the domain, a functional malefic against it, scaled by its strength. A house unfolds into the four things that build it.')}</p>
+          <p className="pj-why pj-why-lead">{t('pj.why.sum', 'Each row adds its value times its weight. The area’s number is the sum of the main rows. A house’s value is the sum of the indented rows under it.')}</p>
           <table className="pj-ledger pj-ledger-why">
-            <thead><tr><th>{t('pj.detail.factor', 'Factor')}</th><th>{t('pj.detail.contrib', 'Contribution')}</th><th /><th>{t('pj.detail.weight', 'Weight')}</th></tr></thead>
+            <thead><tr><th>{t('pj.detail.factor', 'Factor')}</th><th>{t('pj.detail.contrib', 'Contribution')}</th><th /><th>{t('pj.detail.weight', 'Weight')}</th><th>{t('pj.detail.adds', 'Adds')}</th></tr></thead>
             <tbody>
               {th.components.map((c, i) => {
                 const hb = c.factor === 'bhava' ? houseOf(c.house) : null
@@ -395,23 +403,26 @@ function AspectMatrix({ edges, nodes, nm, t }) {
 
 function Overview({ data, nm, rs, t, bandLbl, open, setOpen }) {
   const themes = data.themes
+  // A side lists only areas that really lean its way (owner 2026-12-14: Health at +0.06 was called "difficult").
   const sorted = [...themes].sort((a, b) => b.net - a.net)
-  const strong = sorted.slice(0, 3)
-  const weak = sorted.slice(-3).reverse()
+  const strong = sorted.filter((x) => x.net >= NEAR).slice(0, 3)
+  const weak = [...sorted].reverse().filter((x) => x.net <= -NEAR).slice(0, 3)
   const near = [...themes].sort((a, b) => Math.abs(a.net) - Math.abs(b.net)).slice(0, 3)
   const names = (l) => l.map((x) => x.name.split(' · ')[0].toLowerCase()).join(', ')
-  const nearNames = themes.filter((x) => Math.abs(x.net) < 0.12).map((x) => x.name.split(' · ')[0].toLowerCase())
-  const prose = (nearNames.length
-    ? t('pj.balance.prose', 'The chart shows support for {up}, with pressure around {down}. {near} sit near balance.')
-    : t('pj.balance.prose.nonear', 'The chart shows support for {up}, with pressure around {down}.'))
-    .replace('{up}', names(strong)).replace('{down}', names(weak))
-    .replace('{near}', nearNames.join(', ').replace(/^./, (c) => c.toUpperCase()))
+  const nearNames = themes.filter((x) => Math.abs(x.net) < NEAR).map((x) => x.name.split(' · ')[0].toLowerCase())
+  const cap = (x) => x.replace(/^./, (c) => c.toUpperCase())
+  const prose = [
+    strong.length ? cap(t('pj.balance.up', 'In our weighting, {up} lean favourable.').replace('{up}', names(strong))) : '',
+    weak.length ? cap(t('pj.balance.down', 'In our weighting, {down} lean difficult.').replace('{down}', names(weak))) : '',
+    nearNames.length ? cap(t('pj.balance.nearonly', '{near} sit near balance.').replace('{near}', nearNames.join(', '))) : '',
+  ].filter(Boolean).join(' ')
     // open on the most challenged domain: an empty detail panel next to a wheel
   // answers a question nobody asked
   useEffect(() => { if (open == null && weak.length) setOpen(weak[0].key) }, [])  // eslint-disable-line react-hooks/exhaustive-deps
   const Kpi = ({ title, glyph, color, list }) => (
     <div className="pj-card pj-kpi">
       <h5><span className="pj-kpi-dot" style={{ background: color }}>{glyph}</span>{title}</h5>
+      {list.length === 0 && <div className="pj-kpi-row"><span>{t('pj.balance.none', 'None in this chart')}</span></div>}
       {list.map((x) => (
         <div className="pj-kpi-row" key={x.key}>
           <span><DomainIcon k={x.key} size={13} />{x.name.split(' · ')[0]}</span>
@@ -1011,7 +1022,7 @@ export default function MatrixPanel({ date, time, place, namer }) {
       body: JSON.stringify({ date, time, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone }),
     })
       .then((r) => r.json())
-      .then((j) => { if (!alive) return; if (j.error) setErr(j.error); else setData(j) })
+      .then((j) => { if (!alive) return; if (j.error) setErr(j.error); else setData(withoutHidden(j)) })
       .catch((e) => alive && setErr(String(e)))
       .finally(() => alive && setBusy(false))
     return () => { alive = false }

@@ -14,6 +14,7 @@ string, falling back to English wherever a translation is missing.
 """
 import saravali_rules as sv
 import saravali_aspect_rules as sva
+import saravali_dignity_rules as svd
 
 _SOURCES = [sv]
 _HI = {}        # source id -> {graha: {sign: hi_gist}}
@@ -226,6 +227,31 @@ def _aspect_readings(positions: dict) -> list:
     return out
 
 
+def _dignity_src(e: dict) -> dict:
+    adapt = dict(e["adaptation"])
+    adapt["classes"] = _norm_classes(adapt.get("classes"))
+    src = {"source": svd.SOURCE, "citation": e["citation"], "gist": e["gist"],
+           "adaptation": adapt, "confidence": e["confidence"]}
+    if e.get("sensitive"):
+        # shown whole, and only on request
+        src["sensitive"] = True
+    return src
+
+
+def _dignity_readings(positions: dict) -> tuple[list, list]:
+    """Sārāvalī ch.45: each graha's place by this text's own lists, and the counts (vv.23-45)."""
+    hits = svd.dignities_for(positions)
+    planets = []
+    for h in hits["planets"]:
+        row = {"graha": h["graha"], "sign": h["sign"], "state": h["state"], "sources": [_dignity_src(h["entry"])]}
+        if h.get("lord"):
+            row["lord"], row["relation"] = h["lord"], h["relation"]
+        planets.append(row)
+    counts = [{"state": c["state"], "count": c["count"], "grahas": c["grahas"],
+               "sources": [_dignity_src(c["entry"])]} for c in hits["counts"]]
+    return planets, counts
+
+
 def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
     """`positions` maps graha key -> {"rasi": int, ...}. Returns the classical
     concordance on two axes — planet-in-sign (`readings`) and, when ``lagna`` is
@@ -253,6 +279,7 @@ def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
             if hsrc:
                 house_readings.append({"graha": g, "house": house, "sources": hsrc})
 
+    dignity_readings, dignity_counts = _dignity_readings(positions)
     return {
         "readings": readings,
         "house_readings": house_readings,
@@ -267,6 +294,11 @@ def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
         "aspect_readings": _aspect_readings(positions),
         "aspect_note": sva.ASPECT_NOTE.get(lang, sva.ASPECT_NOTE["en"]),
         "moon_aspect_note": sva.MOON_NOTE,
+        # Sārāvalī ch.45: each graha by dignity, and two to seven grahas in the same kind of place.
+        "dignity_readings": dignity_readings,
+        "dignity_counts": dignity_counts,
+        "dignity_note": svd.DIGNITY_NOTE.get(lang, svd.DIGNITY_NOTE["en"]),
+        "navamsa_note": svd.NAVAMSA_NOTE,
     }
 
 

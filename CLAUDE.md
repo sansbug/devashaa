@@ -319,6 +319,16 @@ its source beside it:
     lack of a parent, spouse or child, a spouse's character or adultery is `sensitive` and says why in its
     `adaptation.note`: held until asked. ⚠ Not registered: 23.15, ch.24, the Notes. English gists only.
     `test_saravali_aspects.py`. Checked against another program's citations for one chart: same verses.
+  - `api/saravali_dignity_rules.py` — Sārāvalī ch.45 (Santhanam), from the PAGE IMAGES, 2026-12-14: each of the
+    seven grahas in its exaltation, Mūlatrikoṇa, own sign, a friend's sign, fall and an enemy's sign (42 entries),
+    and two to seven grahas in the same kind of place (36). Cited by the verse GROUP as printed ("45.12-14½").
+    ⚠ The chart test uses THIS text's definitions, not `dignity.py`'s BPHS arcs: 3.34 gives the Mūlatrikoṇa as
+    whole signs, so Mars in Aries meets the Mūlatrikoṇa verse AND the own-sign verse. Friend / enemy = the
+    five-fold relation to the sign's lord (4.28-31); a neutral lord meets no verse. Ours, declared: no friend /
+    enemy verse for a graha in its exaltation or fall. `classical.dignity_readings`, `dignity_counts`,
+    `dignity_note` (ours), `navamsa_note` (45.22): a fourth axis of the Classical panel, and each planet's
+    finding (the counts are in the panel only). Four entries are `sensitive`. English gists only.
+    `test_saravali_dignity.py`. Checked against another program's citations for one chart: same verses.
 - References: Settings › References (off by default; the same `refs` switch as /references).
   Off — a passage carries NO attribution line at all (the owner asked for the "A classical
   text" label to go), no tier names and no reference list; on — everything is named. Either

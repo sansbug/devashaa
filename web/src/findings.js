@@ -138,6 +138,9 @@ export function buildFindings(chart, namer = makeNamer('common')) {
   /** Registered passages on a graha in its sign aspected by another graha (a full aspect by sign). */
   const aspectVerses = (k) => (cls.aspect_readings || []).filter((r) => r.graha === k)
     .flatMap((r) => (r.sources || []).map((src) => ({ src, by: r.aspector, sign: r.sign, n: r.house_from })))
+  /** Registered passages on a graha by the standing of its sign (exaltation, Mul-Trikon, own, friend, fall, enemy). */
+  const dignityVerses = (k) => (cls.dignity_readings || []).filter((r) => r.graha === k)
+    .flatMap((r) => (r.sources || []).map((src) => ({ src, state: r.state, sign: r.sign, lord: r.lord, relation: r.relation })))
   /** One passage, as the finding carries it. `says` is null when the passage is SENSITIVE. */
   const passage = ({ says, source, cite, kind, applies, house, flag }) => ({
     ...(house ? { house } : {}),
@@ -379,6 +382,35 @@ export function buildFindings(chart, namer = makeNamer('common')) {
         applies: both((l) => (l === 'hi'
           ? `${nm(l, k)} ${sign(l, sg)} राशि में हैं। ${nm(l, by)} की पूर्ण दृष्टि उन पर है, अपने स्थान से ${HI_ORD[n]} स्थान पर।`
           : `${nm(l, k)} is in ${sign(l, sg)}. ${nm(l, by)} casts a full aspect on it, on the ${EN_ORD(n)} sign from its own place.`)),
+      }))
+    }
+
+    // the same text on this graha by the standing of its sign (its own lists of signs, and the five-fold relation)
+    for (const { src, state, sign: sg, lord, relation } of dignityVerses(k)) {
+      if (!src || !src.gist) continue
+      const REL = {
+        en: { friend: 'a friend', great_friend: 'a great friend', enemy: 'an enemy', great_enemy: 'a great enemy' },
+        hi: { friend: 'मित्र', great_friend: 'अधिमित्र', enemy: 'शत्रु', great_enemy: 'अधिशत्रु' },
+      }
+      const why = (l) => {
+        const here = l === 'hi' ? `${nm(l, k)} ${sign(l, sg)} राशि में हैं` : `${nm(l, k)} is in ${sign(l, sg)}`
+        if (state === 'own') return l === 'hi' ? `${here}, जो उनकी अपनी राशि है।` : `${here}, a sign it rules.`
+        if (state === 'friend' || state === 'enemy') {
+          return l === 'hi'
+            ? `${here}। उस राशि के स्वामी ${nm(l, lord)} इस कुंडली में पंचधा संबंध से ${nm(l, k)} के ${REL.hi[relation]} हैं।`
+            : `${here}. ${nm(l, lord)} rules that sign and is ${REL.en[relation]} to ${nm(l, k)} in this chart, by the five-fold relation.`
+        }
+        const what = {
+          exalted: { en: 'its sign of exaltation', hi: 'उनकी उच्च राशि' },
+          moolatrikona: { en: 'its Mul-Trikon', hi: 'उनका मूल-त्रिकोण' },
+          debilitated: { en: 'its sign of fall', hi: 'उनकी नीच राशि' },
+        }[state]
+        if (!what) return ''
+        return l === 'hi' ? `${here}। यह ग्रंथ उस राशि को ${what.hi} बताता है।` : `${here}. This text names that sign as ${what.en}.`
+      }
+      texts.push(passage({
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
+        applies: both(why),
       }))
     }
 

@@ -9,6 +9,7 @@
  *   • planet-in-house (data.house_readings)  — Sārāvalī Ch.30 + Bṛhat Jātaka Ch.20
  *                                              + Phaladīpikā + Chamatkāra Cintāmaṇi
  *   • planet aspected by planet (data.aspect_readings) — Sārāvalī chs 22-29
+ *   • planet by dignity (data.dignity_readings, data.dignity_counts) — Sārāvalī ch.45
  */
 import { useState } from 'react'
 import Cite from './Cite.jsx'
@@ -74,7 +75,14 @@ export default function ClassicalPanel({ data, namer }) {
   const signReadings = (data && !data.error && data.readings) || []
   const houseReadings = (data && !data.error && data.house_readings) || []
   const aspectReadings = (data && !data.error && data.aspect_readings) || []
-  if (!signReadings.length && !houseReadings.length && !aspectReadings.length) return null
+  const dignityReadings = (data && !data.error && data.dignity_readings) || []
+  const dignityCounts = (data && !data.error && data.dignity_counts) || []
+  const DIG = {
+    exalted: t('classical.dig.exalted', 'sign of exaltation'), moolatrikona: t('classical.dig.moolatrikona', 'Mul-Trikon'),
+    own: t('classical.dig.own', 'own sign'), friend: t('classical.dig.friend', 'a friend\u2019s sign'),
+    debilitated: t('classical.dig.debilitated', 'sign of fall'), enemy: t('classical.dig.enemy', 'an enemy\u2019s sign'),
+  }
+  if (!signReadings.length && !houseReadings.length && !aspectReadings.length && !dignityReadings.length) return null
   return (
     <section className="table-panel classical-panel" id="rg-classical">
       <h3>{t('classical.title', 'Classical sources')}</h3>
@@ -123,6 +131,32 @@ export default function ClassicalPanel({ data, namer }) {
             <div className="cl-reading" key={`asp-${r.graha}-${r.aspector}`}>
               <h4 className="cl-place">
                 {namer.grahaKey(r.graha)} {t('classical.in', 'in')} {namer.rasiFull(r.sign)} · {t('classical.aspectedBy', 'aspected by')} {namer.grahaKey(r.aspector)}
+              </h4>
+              {r.sources.map((s, i) => <SourceLine key={i} s={s} />)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {dignityReadings.length > 0 && (
+        <div className="cl-house-axis">
+          <h4 className="cl-axis-title">{t('classical.dignityTitle', 'A planet by the standing of its sign')}</h4>
+          {data.dignity_note && <p className="rc-note">{data.dignity_note}</p>}
+          {data.navamsa_note && (
+            <p className="rc-note">{data.navamsa_note.text} <span className="cl-src-name">({data.navamsa_note.citation})</span></p>
+          )}
+          {dignityReadings.map((r) => (
+            <div className="cl-reading" key={`dig-${r.graha}-${r.state}`}>
+              <h4 className="cl-place">
+                {namer.grahaKey(r.graha)} {t('classical.in', 'in')} {namer.rasiFull(r.sign)} · {DIG[r.state] || r.state}
+              </h4>
+              {r.sources.map((s, i) => <SourceLine key={i} s={s} />)}
+            </div>
+          ))}
+          {dignityCounts.map((r) => (
+            <div className="cl-reading" key={`digc-${r.state}`}>
+              <h4 className="cl-place">
+                {r.count} {t('classical.dignityCount', 'planets, each in')} {DIG[r.state] || r.state}: {r.grahas.map((k) => namer.grahaKey(k)).join(', ')}
               </h4>
               {r.sources.map((s, i) => <SourceLine key={i} s={s} />)}
             </div>

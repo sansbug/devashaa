@@ -3,7 +3,7 @@
  * the owner's family patrika: the birth and calendar page, the charts, the planets' places, the twelve Bhaavs, the
  * Chalit chakra, the round varga chakras, the three friendship tables, the Ashtakavarg tables, the Vimsottari
  * table and an Antar-Dasha page for every Maha-Dasha, each dated by the Vikram year and the Sun's place.
- * Then the readings the site already gives (Yogs, doshas, rins, the Dasha reading, the life areas, nature).
+ * Then the readings as running text, only what the chart has (PatrikaText.jsx).
  *
  * The headings are the patrika's own Sanskrit titles (॥ अथ … ॥), with a line in the reader's language under each.
  * The phal VERSES of a patrika (tithi, vaar, nakshatr, yog, karan, Lagn, graha-in-Bhaav) are not shown: their
@@ -19,12 +19,7 @@ import { API } from './config.js'
 import { makeNamer } from './naming.js'
 import NorthDeckChart from './NorthDeckChart.jsx'
 import PatrikaCover from './PatrikaCover.jsx'
-import { WhoCard } from './SimpleView.jsx'
-import DashaReading from './DashaReading.jsx'
-import AreaSummary from './AreaSummary.jsx'
-import YogaPanel from './YogaPanel.jsx'
-import { RavanYogs, Doshas } from './YogRinPanel.jsx'
-import { rinChecks, LK_SOURCE, YOG_NOTE } from './lalkitab.js'
+import PatrikaText from './PatrikaText.jsx'
 import { buildWalkthrough } from './walkthrough.js'
 import {
   dev, num, ORDER, SEVEN, ABBR, ABBR_EN, RASI_SA, houseOf, vimsottari, mahaRows, antarRows, allStarts,
@@ -201,9 +196,7 @@ export default function JanmPatrika({ chart, name, date, time, place, namer, ref
   const lagna = chart.lagna_rasi
   const planets = useMemo(() => buildWalkthrough(dated ? chart : { ...chart, dasha: undefined }, namer).steps.filter((s) => s.key.startsWith('graha_')), [chart, dated, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
   const M = maitri(chart)
-  const rins = rinChecks(chart)
   const sarva = sarvaRow(chart)
-  const analysis = chart.analysis && !chart.analysis.error ? chart.analysis : null
 
   /* ── the cover: birth and the calendar ── */
   const hn = (x) => (x ? (L === 'hi' ? x.name_hi : `${x.name_hi} (${x.name})`) : '')
@@ -433,58 +426,8 @@ export default function JanmPatrika({ chart, name, date, time, place, namer, ref
           </>
         )}
 
-        {/* 8. the readings: nature, Yogs, doshas, rins, the Dasha reading, the life areas, each planet */}
-        <Page sa="फलादेशः" sub={W('The readings: what the texts and the chart say', 'फलादेश: ग्रंथ और कुंडली क्या कहते हैं')} className="jp-read">
-          <div className="jp-notice">
-            <p>{W('A family patrika also carries verses of phal for the tithi, vaar, nakshatr, yog, karan and Lagn, and for each planet in its Bhaav. Those verses are not shown here yet. Their source edition is not registered on this site, and we do not translate Sanskrit ourselves.', 'पारिवारिक पत्रिका में तिथि, वार, नक्षत्र, योग, करण, लग्न और भाव में हर ग्रह के फल के श्लोक भी होते हैं। वे श्लोक अभी यहाँ नहीं हैं। उनका स्रोत-संस्करण इस साइट पर दर्ज नहीं है, और हम संस्कृत का अनुवाद स्वयं नहीं करते।')}</p>
-            <p>{W('What follows is from the texts this site has registered, each named with References on.', 'आगे जो है वह इस साइट पर दर्ज ग्रंथों से है। संदर्भ चालू होने पर हर ग्रंथ का नाम दिखता है।')}</p>
-          </div>
-          <WhoCard chart={chart} namer={namer} refs={refs} />
-        </Page>
-
-        {analysis?.yogas && !analysis.yogas.error && (
-          <Page sa="योगफलम्" sub={W('The Yogs in the chart', 'कुंडली के योग')}>
-            <p className="rc-note">{YOG_NOTE[L]}</p>
-            <YogaPanel data={analysis.yogas} namer={namer} />
-            <RavanYogs chart={chart} l={L} W={W} />
-          </Page>
-        )}
-
-        <Page sa="दोषविचारः" sub={W('The popular doshas, each checked and labelled by its source', 'प्रचलित दोष, हर एक जाँचा हुआ और स्रोत सहित')}>
-          <Doshas chart={dated ? chart : { ...chart, dasha: undefined }} transit={dated ? transit : null} l={L} W={W} />
-        </Page>
-
-        {rins.length > 0 && (
-          <Page sa="ऋणविचारः" sub={W('Rin in Lal Kitab (1952): the conditions the book states', 'लाल किताब (1952) में ऋण: पुस्तक की शर्तें')}>
-            {rins.map((r) => (
-              <div key={r.id} className={'lk-check ' + (r.met ? 'met' : 'not')}>
-                <span className="lk-mark">{r.met ? W('Met', 'है') : W('Not met', 'नहीं')}</span>
-                <div><p>{r.rule[L]} <span className="lk-pg">{L === 'hi' ? 'पृ.' : 'p.'}{r.p}</span></p><p className="lk-chart">{r.chart[L]}</p></div>
-              </div>
-            ))}
-            <p className="src">{LK_SOURCE[L]}</p>
-          </Page>
-        )}
-
-        {dated && hasBirth && (
-          <Page sa="दशाफलम्" sub={W('The Dasha reading: now and next', 'दशा फल: अभी और आगे')}>
-            <DashaReading chart={chart} namer={namer} refs={refs} goFull={() => {}} report />
-          </Page>
-        )}
-
-        <Page sa="भावफलम्" sub={W('Each planet in its Bhaav, and life area by area', 'भाव में हर ग्रह, और जीवन क्षेत्र-दर-क्षेत्र')}>
-          <div className="rp-cols">
-            {planets.map((s) => (
-              <div className="rp-step" key={s.key}>
-                <h5>{s.title[L]}</h5>
-                <ol className="sv-lines">{s.lines[L].map((x, i) => <li key={i}>{x}</li>)}</ol>
-                {s.text && s.text[L].quote && <p className="rp-quote"><i>{W('What the classical text says:', 'शास्त्र क्या कहता है:')}</i> “{s.text[L].quote}”</p>}
-                {refs && s.cite && <p className="fd-attr"><b>{s.cite}</b></p>}
-              </div>
-            ))}
-          </div>
-          <AreaSummary chart={dated ? chart : { ...chart, dasha: undefined }} namer={namer} refs={refs} report />
-        </Page>
+        {/* 8. the readings, as running text: only what this chart has (PatrikaText.jsx) */}
+        <PatrikaText chart={chart} namer={namer} refs={refs} dated={dated && hasBirth} transit={transit} L={L} W={W} Page={Page} planets={planets} />
 
         <p className="jp-colophon">॥ शुभं भवतु ॥ · devashaa.com · {W('signs, not promises', 'संकेत, वचन नहीं')}</p>
       </div>

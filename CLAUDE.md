@@ -169,8 +169,11 @@ The pages follow that patrika: birth + calendar page, Lagn and Moon charts + gra
 (Surya face) + the twelve Bhaav middles, the round varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30
 lotuses, each with the line printed on traditional patrika forms and its BPHS ch.7 topic), the three Maitri
 tables, the seven Ashtakavarg tables (rows from the graha's own sign, giver columns from the graha itself, Lagn
-last) + Sarva, the Vimsottari table and one Antar-Dasha page per Maha-Dasha. Then the site's own readings
-(nature, Yogs, doshas, Lal Kitab rins, the Dasha reading, each planet, the life areas). Opened by the "ॐ Janm
+last) + Sarva, the Vimsottari table and one Antar-Dasha page per Maha-Dasha. Then the readings as RUNNING TEXT (`PatrikaText.jsx`; owner: "like interpretations in p9 software"): a heading per
+item and paragraphs, ONLY what this chart has (owner: "the yogs and rins that are not in the kundli why show?"):
+nature, each planet (Surya first) with the texts' passages, the Yogs formed, the doshas present or running, the
+rins met, the Dasha reading, the life areas. A page with nothing in it is left out. Built from the simple view's
+builders, so a sensitive passage is never printed (only a line saying one was held). Opened by the "ॐ Janm
 Patrika" button in both views; printed like the report (`rp` print rules).
 - Each period is dated as the patrika does: the Vikram (Chaitradi) year and the Sun's sidereal place at its
   start, from `POST /api/patrika/marks` (times + zone only; listed on /privacy). The rows of words above them

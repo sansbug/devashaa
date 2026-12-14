@@ -2024,14 +2024,14 @@ footer a:hover { color: var(--accent); }
 .dk-inline .dk-sb { width: 10px; height: 10px; }
 .dk-casts td:last-child { white-space: nowrap; }
 /* aspects */
-.dk-asp-row { display: flex; align-items: center; gap: .6rem; padding: .45rem .3rem; font-size: .82rem; }
+.dk-asp-row { display: flex; align-items: center; gap: .4rem; padding: .2rem .3rem; font-size: .74rem; } /* owner 2026-12-14: compact */
 .dk-asp-row + .dk-asp-row { border-top: 1px solid var(--line); }
-.dk-asp-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem; line-height: 1.6; }
-.dk-chip { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--sunken); font-size: .76rem; }
+.dk-asp-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .15rem .3rem; line-height: 1.3; }
+.dk-chip { display: inline-block; padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--sunken); font-size: .7rem; }
 .dk-chip:hover { border-color: var(--accent); }
-.dk-mutual { color: var(--dim); font-size: .72rem; }
+.dk-mutual { color: var(--dim); font-size: .66rem; }
 .dk-note { margin: .5rem .3rem .3rem; font-size: .76rem; color: var(--ink); line-height: 1.6; }
-.dk-asym { padding: .7rem .9rem; border-radius: 10px; background: linear-gradient(135deg, color-mix(in oklab, var(--deck-gold-soft) 30%, var(--panel)), color-mix(in oklab, var(--deck-gold-soft) 70%, var(--panel))); color: var(--ink); }
+.dk-asym { font-size: .7rem; line-height: 1.4; margin-top: .3rem; padding: .4rem .55rem; border-radius: 10px; background: linear-gradient(135deg, color-mix(in oklab, var(--deck-gold-soft) 30%, var(--panel)), color-mix(in oklab, var(--deck-gold-soft) 70%, var(--panel))); color: var(--ink); }
 /* the banner above the chart */
 .dk-banner { max-width: 480px; margin: 0 auto .6rem; padding: .5rem 1rem .55rem; border-radius: 12px; text-align: center; background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 78%, var(--ink)), var(--accent)); color: var(--on-accent); border: 1px solid color-mix(in oklab, var(--deck-gold) 70%, var(--accent)); }
 .dk-banner-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in oklab, var(--deck-gold-soft) 85%, var(--on-accent)); }

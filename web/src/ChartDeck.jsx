@@ -367,7 +367,7 @@ export default function ChartDeck({
           {d1 ? (
             <>
               <div className="dk-asp-row">
-                <Bubble lord={subject} size="m" />
+                <Bubble lord={subject} size="s" />
                 <span className="dk-asp-text">
                   <b>{namer.rasi(subjSign)}</b> ↔{' '}
                   {(r.sign_table?.[String(subjSign)] ?? []).map((s) => (
@@ -389,7 +389,7 @@ export default function ChartDeck({
                   const h = from === undefined ? null : houseDistance(from, subjSign)
                   return (
                     <div key={k} className="dk-asp-row" onPointerEnter={() => onHoverSign?.(from)} onPointerLeave={() => onHoverSign?.(null)}>
-                      <Bubble lord={k} size="m" />
+                      <Bubble lord={k} size="s" />
                       <span className="dk-asp-text">
                         <b>{namer.grahaKey(k)}{h ? `’s ${t(ORDINAL[h])}` : ''}</b> → {t('deck.from', 'from')} {namer.rasiFull(from)} <span className="dk-strength dk-inline"><Meter value={v} /><b>{t(FRACTION[v] ?? String(v))}</b></span>
                       </span>

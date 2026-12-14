@@ -4152,3 +4152,38 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .btt-time { font-weight: 400; font-size: .7rem; opacity: .75; font-variant-numeric: tabular-nums; }
 .btt-table .btt-given { background: var(--accent-soft); font-weight: 600; }
 .btt-table td.btt-diff { background: color-mix(in srgb, var(--btt-n10) 22%, var(--panel)); }
+
+/* Kundli Milan forms: the look of the home page's chart card (owner 2026-12-14) */
+.km-forms { gap: 1.2rem; }
+.km-person {
+  background: linear-gradient(180deg, #fffaf0, #fbf3e2); border: 1px solid #e6d3a8; border-radius: 14px;
+  padding: 1rem 1.1rem 1.1rem; box-shadow: 0 1px 2px rgba(120, 90, 30, .06), 0 6px 18px rgba(120, 90, 30, .06);
+}
+.km-person legend {
+  float: left; width: 100%; padding: 0; margin: 0 0 .1rem; font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem; font-weight: 600; color: #3a2e1f;
+}
+.km-person-sub { display: block; clear: both; font-size: .8rem; color: #7a6a52; margin-bottom: .35rem; }
+.km-person label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b5c45; gap: .3rem;
+}
+.km-person input, .km-person select, .km-person .place-field input {
+  height: 2.6rem; padding: 0 .75rem; border: 1px solid #e0cfa6; border-radius: 9px; background: #fff;
+  font-size: .95rem; color: #2c2418; text-transform: none; letter-spacing: 0; font-weight: 400; width: 100%; box-sizing: border-box;
+}
+.km-person input:focus, .km-person select:focus { outline: none; border-color: #c99a2e; box-shadow: 0 0 0 3px rgba(201, 154, 46, .2); }
+.km-person .km-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.km-person .place-field label, .km-person .place-field .lbl { font-size: .68rem; letter-spacing: .08em; }
+.km-go-wrap { display: flex; flex-direction: column; align-items: center; gap: .45rem; margin: 1rem auto .6rem; max-width: 520px; }
+.km-go {
+  width: 100%; margin: 0; padding: .85rem 1.2rem; border: 1px solid #b8912f; border-radius: 10px;
+  background: linear-gradient(180deg, #e9c766, #cfa13c); color: #2c2110; font-size: 1rem; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 2px 6px rgba(150, 110, 30, .25); cursor: pointer;
+}
+.km-go:hover:not(:disabled) { background: linear-gradient(180deg, #f0d27a, #d6aa45); }
+.km-go:disabled { opacity: .55; cursor: not-allowed; }
+.km-go-sub { font-size: .76rem; color: #7a6a52; text-align: center; }
+:root[data-theme='midnight'] .km-person { background: var(--panel); border-color: var(--line); box-shadow: none; }
+:root[data-theme='midnight'] .km-person legend { color: var(--ink); }
+:root[data-theme='midnight'] .km-person-sub, :root[data-theme='midnight'] .km-person label, :root[data-theme='midnight'] .km-go-sub { color: var(--dim); }
+:root[data-theme='midnight'] .km-person input, :root[data-theme='midnight'] .km-person select { background: var(--sunken); border-color: var(--line); color: var(--ink); }

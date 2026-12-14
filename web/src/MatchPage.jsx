@@ -39,6 +39,7 @@ function Person({ who, label, value, onChange, profiles }) {
   return (
     <fieldset className="km-person">
       <legend>{label}</legend>
+      <span className="km-person-sub">{who === 'bride' ? W('Date, time and place of birth.', 'जन्म की तिथि, समय और स्थान।') : W('Date, time and place of birth.', 'जन्म की तिथि, समय और स्थान।')}</span>
       {profiles.length > 0 && (
         <label className="km-pick">{W('A saved chart', 'सहेजी कुंडली')}
           <select value="" onChange={(e) => { const p = profiles.find((x) => x.id === e.target.value); if (p) onChange({ name: p.name || '', date: p.date, time: p.time, place: p.place }) }}>
@@ -130,9 +131,13 @@ export default function MatchPage({ onBack, refs, setLang }) {
       </div>
       <p className="km-note">{W('The text writes its method for a bride and a groom. Several Kootas are counted from the bride’s side, so the two roles are not interchangeable.',
         'ग्रंथ अपनी विधि वधू और वर के लिए लिखता है। कई कूट वधू की ओर से गिने जाते हैं, इसलिए दोनों भूमिकाएँ आपस में बदली नहीं जा सकतीं।')}</p>
-      <button type="button" className="km-go" disabled={busy || !ready(bride) || !ready(groom)} onClick={run}>
-        {busy ? W('Making both charts…', 'दोनों कुंडलियाँ बन रही हैं…') : W('Match the two charts', 'दोनों कुंडलियाँ मिलाएँ')}
-      </button>
+      <div className="km-go-wrap">
+        <button type="button" className="km-go" disabled={busy || !ready(bride) || !ready(groom)} onClick={run}>
+          {busy ? W('Making both charts…', 'दोनों कुंडलियाँ बन रही हैं…') : W('Match the two charts', 'दोनों कुंडलियाँ मिलाएँ')}
+        </button>
+        <span className="km-go-sub">{W('Birth details make the two charts. Only the two Moon positions are sent to count the Kootas.',
+          'जन्म विवरण से दोनों कुंडलियाँ बनती हैं। कूट गिनने के लिए केवल दोनों चंद्र स्थितियाँ भेजी जाती हैं।')}</span>
+      </div>
       {err && <p className="error">{err}</p>}
 
       {res && <Results res={res} L={L} W={W} N={N} who={who} cite={cite} Held={Held} />}

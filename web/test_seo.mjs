@@ -1,0 +1,76 @@
+// The static learning pages (web/seo): node web/test_seo.mjs
+// Pins: the site's sentence style on every sentence WE wrote (EN + HI), unique titles and descriptions,
+// a tool link and canonical/hreflang on every page, references named, sensitive passages only behind
+// <details>, nothing sold or prescribed, the owner's spellings, the sitemap, and /c/<id> kept out of search.
+import { readFileSync } from 'node:fs'
+import { PAGES, DATA } from './seo/pages.mjs'
+import { render, sitemap, urlOf } from './seo/build.mjs'
+
+let fails = 0
+const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
+const styleBreak = (lines) => {
+  for (const raw of lines.flat(Infinity).filter(Boolean)) for (const q of String(raw).split(/(?<=[.?।])\s+/)) {
+    if (q.split(/\s+/).length > 25) return `too long: ${q}`
+    if (/[;—–]/.test(q)) return `semicolon or dash: ${q}`
+  }
+  return null
+}
+// Every sentence of ours: p, ours, list, formula (not a text's passage, not a table cell).
+const ourText = (l) => PAGES.flatMap((pg) => [pg.h1[l], pg.sections.flatMap((s) => [s.h[l], s.body.map((b) =>
+  b.p ? b.p[l] : b.ours ? b.ours[l] : b.list ? b.list[l] : b.formula ? b.formula[l] : null)])])
+
+console.log('The words:')
+ok('our English sentences: one idea, 25 words at most, no semicolon or dash', !styleBreak(ourText('en')), styleBreak(ourText('en')))
+ok('the Hindi too', !styleBreak(ourText('hi')), styleBreak(ourText('hi')))
+ok('every block has both languages', PAGES.every((pg) => pg.sections.every((s) => s.h.en && s.h.hi && s.body.every((b) => {
+  const v = b.p || b.ours || b.list || b.formula; return v ? (v.en && v.hi) : true }))))
+const ourEn = JSON.stringify(ourText('en'))
+ok('the owner\'s spellings in our English', !/\b(Jupiter|Mercury|Venus|Saturn|Mars|Lagna|Nakshatra|Vimshottari|Mangala|Budha|Shukra)\b/.test(ourEn),
+  ourEn.match(/\b(Jupiter|Mercury|Venus|Saturn|Mars|Lagna|Nakshatra|Vimshottari|Mangala|Budha|Shukra)\b/)?.[0])
+ok('common Hindi (anusvara): no मङ्गल, चन्द्र, कुम्भ, पञ्चांग', !/मङ्गल|चन्द्र|कुम्भ|पञ्च|अन्तर/.test(JSON.stringify(ourText('hi'))))
+const all = JSON.stringify(PAGES.map((pg) => [pg.title, pg.desc, ourText('en'), ourText('hi')]))
+ok('nothing sold or prescribed', !/\byou should\b|\bbuy\b|₹|\bwear\b|gemstone|remedy for|पहनें|खरीदें/i.test(all))
+
+console.log('The pages:')
+const titles = PAGES.flatMap((pg) => [pg.title.en, pg.title.hi]), descs = PAGES.flatMap((pg) => [pg.desc.en, pg.desc.hi])
+ok('every title is unique', new Set(titles).size === titles.length)
+ok('every description is unique', new Set(descs).size === descs.length)
+ok('descriptions fit a search result (70 to 260 characters)', descs.every((d) => d.length >= 70 && d.length <= 260), descs.find((d) => d.length < 70 || d.length > 260))
+ok('every page links to its interactive tool', PAGES.every((pg) => pg.tool && /^\//.test(pg.tool.href)))
+ok('the asked-for pages exist', ['learn/vimshottari-dasha', 'learn/navamsa-d9', 'learn/graha-drishti', 'learn/ashtakavarga', 'tools/kundli-matching',
+  'tools/dasha-calculator', 'tools/panchang', 'learn/nakshatra/ashwini', 'learn/nakshatra/revati'].every((s) => PAGES.some((pg) => pg.slug === s)))
+ok('27 Nakshatr pages', PAGES.filter((pg) => pg.slug.startsWith('learn/nakshatra/')).length === 27)
+const nak = PAGES.filter((pg) => pg.slug.startsWith('learn/nakshatra/'))
+ok('no two Nakshatr pages share a text passage', new Set(nak.map((pg) => JSON.stringify(pg.sections[3].body.filter((b) => b.passage && !b.passage.ours)))).size === 27)
+ok('the seven missing Brihat Jataka stanzas are declared, never filled', nak.slice(0, 7).every((pg) => /p\.186/.test(JSON.stringify(pg.sections[3].body))) && DATA.nakshatras.slice(0, 7).every((n) => n.brihat_jataka === null))
+const pages = PAGES.flatMap((pg) => ['en', 'hi'].map((l) => ({ pg, l, html: render(pg, l) })))
+ok('each page has its canonical and both hreflangs', pages.every(({ pg, l, html }) => html.includes(`<link rel="canonical" href="https://devashaa.com${urlOf(pg.slug, l)}">`)
+  && html.includes('hreflang="en"') && html.includes('hreflang="hi"') && html.includes('hreflang="x-default"')))
+ok('no page carries a script to run (JSON-LD only)', pages.every(({ html }) => !/<script(?![^>]*application\/ld\+json)/.test(html)))
+ok('no page is noindex', pages.every(({ html }) => /<meta name="robots" content="index, follow/.test(html)))
+ok('pages that state a text\'s rule list their references', PAGES.filter((pg) => !['learn', 'tools/panchang'].includes(pg.slug)).every((pg) => pg.refs.length > 0))
+ok('the Panchang page claims no verse and marks its convention as ours', (() => { const pg = PAGES.find((x) => x.slug === 'tools/panchang'); return pg.refs.length === 0 && pg.sections.some((s) => s.body.some((b) => b.ours && /not registered a verse/.test(b.ours.en))) })())
+// A sensitive passage is in <details>, and its words appear nowhere outside one.
+const sens = PAGES.flatMap((pg) => pg.sections.flatMap((s) => s.body.filter((b) => b.passage?.sensitive)))
+ok('the sensitive passages: Rohini, Dhanishta, Shatabhisha and three matching verses', sens.length === 6, sens.length)
+ok('each sensitive passage sits only inside <details>', pages.every(({ html }) => sens.every((b) => {
+  const t = (b.passage.text.en).replace(/&/g, '&amp;').replace(/'/g, "'"), i = html.indexOf(t.slice(0, 40))
+  return i < 0 || html.lastIndexOf('<details>', i) > html.lastIndexOf('</details>', i)
+})))
+ok('Graha Drishti says what the text does not', /does not say that the 3rd, 5th and 7th aspects are good/.test(render(PAGES.find((x) => x.slug === 'learn/graha-drishti'), 'en')) && /Rahu or Ketu/.test(render(PAGES.find((x) => x.slug === 'learn/graha-drishti'), 'en')))
+ok('Kundli matching gives no overall percentage', /no overall compatibility percentage/.test(render(PAGES.find((x) => x.slug === 'tools/kundli-matching'), 'en')))
+
+console.log('Sitemap and private pages:')
+const sm = sitemap(readFileSync(new URL('./public/sitemap.xml', import.meta.url), 'utf8'))
+ok('the sitemap keeps the old pages and lists every new one in both languages', sm.includes('<loc>https://devashaa.com/privacy</loc>')
+  && PAGES.every((pg) => sm.includes(`<loc>https://devashaa.com/${pg.slug}</loc>`) && sm.includes(`<loc>https://devashaa.com/hi/${pg.slug}</loc>`)))
+ok('the sitemap never lists a shared chart', !/devashaa\.com\/c\//.test(sm))
+const worker = readFileSync(new URL('./worker.js', import.meta.url), 'utf8'), wr = readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8')
+ok('/c/<id> answers with X-Robots-Tag noindex', /X-Robots-Tag/.test(worker) && /"\/c\/\*"/.test(wr))
+const app = readFileSync(new URL('./src/App.jsx', import.meta.url), 'utf8')
+ok('the app marks a shared chart noindex in the page too', /SHARE_ID_RE[\s\S]{0,400}noindex/.test(app))
+const sw = readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8')
+ok('the service worker never stores a learning page as the app shell', /learn\|tools\|hi/.test(sw))
+
+console.log(fails ? `\n${fails} FAILED` : '\nall passed')
+process.exit(fails ? 1 : 0)

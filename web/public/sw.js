@@ -63,8 +63,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put('/', copy));
+          // Only the app shell is kept as '/'. The static learning pages (/learn, /tools, /hi) are
+          // whole pages of their own: storing one as '/' would show it in place of the app offline.
+          if (!/^\/(?:learn|tools|hi)(?:\/|$)/.test(url.pathname)) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put('/', copy));
+          }
           return res;
         })
         .catch(() => caches.match(request).then((m) => m || caches.match('/'))),

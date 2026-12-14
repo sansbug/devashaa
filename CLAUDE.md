@@ -592,6 +592,29 @@ field in `/api/chart` is NOT shared until it is added to `SNAPSHOT_KEYS`. The
 recipient's view (`snap` in `App.jsx`) hides every panel that needs the birth
 details. Test: `node web/test_share.mjs` (with the local API up it checks the
 real reference chart).
+- ⚠ A shared chart is never indexed: the Worker answers `/c/*` (in `run_worker_first`) with
+  `X-Robots-Tag: noindex, nofollow`, and App.jsx sets the page's robots meta the same way.
+
+## Learning pages for search (`/learn/*`, `/tools/*`, `/hi/...`; `web/seo/`)
+
+Owner's brief, 2026-12-14: be findable against big sites with a few well-researched, crawlable pages, not
+thousands of generated articles. Plain HTML written into `dist/` after `vite build` (`npm run build` and
+`npm run deploy` both run `node seo/build.mjs`): no script, so a crawler with JavaScript off gets the
+whole page. `x.html` is served at `/x` with no redirect. 36 pages × EN + HI (`/hi/<same path>`, hreflang
+both ways): /learn hub, Vimsottari Dasha, Navamsa D9, Graha Drishti, Ashtakavarga, the 27 Nakshatrs (hub +
+one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matching (→ /match),
+/tools/panchang (→ /pooja/calendar). `dist/sitemap.xml` = `public/sitemap.xml` + these.
+- **Facts come from the engine**: `tools/seo_export.py` writes `web/seo/data.json` from the registered
+  modules (Nakshatr passages, Muhurta Chintamani classes and verses, Vimsottari years, Ashtakavarga
+  tables, aspect fractions). Re-run it when one of those modules changes; never retype a fact into
+  `pages.mjs`.
+- `pages.mjs` blocks: `p` / `ours` / `list` / `formula` are OUR sentences (site style, EN + HI);
+  `passage` is a text's rendering, shown as registered; `sensitive` passages sit in `<details>`.
+  Every rule names its verse; what the text does not say gets its own section.
+- The Panchang page cites no verse: its time windows are the almanac convention and say so.
+- ⚠ `public/sw.js` never stores a /learn, /tools or /hi page as the app shell '/'.
+- `node web/test_seo.mjs` pins style, unique titles/descriptions, canonicals, references, the sensitive
+  passages, the sitemap and the `/c/` noindex.
 
 ## Deploying
 

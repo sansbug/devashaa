@@ -114,6 +114,13 @@ export default {
     // Vedela (Kitchen, Shop, the owner's Wellness) is its own server, shown here as a tab (vedela-worker.js).
     if (path === '/vedela' || path.startsWith('/vedela/')) return handleVedela(request, env)
 
+    // A shared chart (/c/<id>) is someone's own: the app page is served, marked never to be indexed.
+    if (path.startsWith('/c/')) {
+      const res = await env.ASSETS.fetch(request)
+      const out = new Response(res.body, res)
+      out.headers.set('X-Robots-Tag', 'noindex, nofollow')
+      return out
+    }
     if (!path.startsWith('/api/account') && !path.startsWith('/api/share')) return env.ASSETS.fetch(request)
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(request) })

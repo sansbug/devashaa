@@ -208,6 +208,8 @@ export default function App() {
   // the fragment, load the form and cast — then offer to keep the chart.
   useEffect(() => {
     const m = SHARE_ID_RE.exec(location.pathname)
+    // A shared chart is someone's own: never in a search index (the Worker also sends X-Robots-Tag).
+    if (m) document.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex, nofollow')
     const key = location.hash.slice(1)
     if (!m || !key) return
     let dead = false

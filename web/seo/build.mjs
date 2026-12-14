@@ -1,0 +1,198 @@
+/**
+ * Writes the static learning pages into dist/ after `vite build`:
+ *   dist/learn.html, dist/learn/<x>.html, dist/tools/<x>.html  (English)
+ *   dist/hi/learn.html, dist/hi/learn/<x>.html, dist/hi/tools/<x>.html  (Hindi)
+ * and dist/sitemap.xml (public/sitemap.xml's pages + these).
+ *
+ * A file named `x.html` is served by Cloudflare's assets at `/x` with no redirect, so the
+ * page URL has no trailing slash and no extension. The pages are plain HTML and CSS: no
+ * script, nothing to run, so a crawler and a reader with JavaScript off get the whole page.
+ * Content and rules: pages.mjs. Test: node web/test_seo.mjs.
+ */
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { PAGES, LASTMOD } from './pages.mjs'
+
+const WEB = join(dirname(fileURLToPath(import.meta.url)), '..')
+const SITE = 'https://devashaa.com'
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const BY_SLUG = Object.fromEntries(PAGES.map((pg) => [pg.slug, pg]))
+export const urlOf = (slug, l) => `${l === 'hi' ? '/hi' : ''}/${slug}`
+const UI = {
+  en: { home: 'Home', learn: 'Learn', match: 'Kundli Milan', chart: 'Make a chart', panchang: 'Panchang', other: 'हिंदी में पढ़ें',
+    refs: 'References', related: 'Read next', ours: 'Ours', oursNote: 'Our step, not a text\'s', passageNote: 'The text, rendered closely from its translation',
+    show: 'Show this passage', sensitive: 'This passage names a loss or a death. It is shown whole when you open it.',
+    footer: 'Devashaa is free and educational. Nothing is sold, and no remedy is prescribed.', method: 'Methodology', all: 'All references',
+    noJs: 'This page needs no JavaScript. The interactive tools do.', facts: 'At a glance', try: 'Try it' },
+  hi: { home: 'होम', learn: 'सीखें', match: 'कुंडली मिलान', chart: 'कुंडली बनाएँ', panchang: 'पंचांग', other: 'Read in English',
+    refs: 'संदर्भ', related: 'आगे पढ़ें', ours: 'हमारा', oursNote: 'हमारा कदम, किसी ग्रंथ का नहीं', passageNote: 'ग्रंथ का पाठ, उसके अनुवाद से निकट से',
+    show: 'यह अंश दिखाएँ', sensitive: 'यह अंश किसी हानि या मृत्यु की बात करता है। खोलने पर यह पूरा दिखता है।',
+    footer: 'देवाशा मुफ़्त और शैक्षिक है। कुछ बेचा नहीं जाता, और कोई उपाय नहीं बताया जाता।', method: 'कार्यप्रणाली', all: 'सभी संदर्भ',
+    noJs: 'इस पेज को JavaScript की ज़रूरत नहीं। इंटरैक्टिव टूल को है।', facts: 'एक नज़र में', try: 'आज़माएँ' },
+}
+
+const CSS = `
+:root{--ink:#1d1b2f;--muted:#5b5872;--saffron:#e8730c;--indigo:#3b3f9e;--leaf:#1f8a5b;--paper:#fffdf8;--card:#fff;--line:#ece6da;--soft:#fff4e6}
+@media (prefers-color-scheme:dark){:root{--ink:#eeeaf8;--muted:#b4b0c8;--paper:#15141f;--card:#1f1d2c;--line:#34314a;--soft:#2a2333}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+a{color:var(--indigo)}@media (prefers-color-scheme:dark){a{color:#9da3ff}}
+header.top{background:linear-gradient(90deg,#3b3f9e,#7a3fa0 55%,#e8730c);color:#fff}
+header.top .in{max-width:980px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
+header.top a{color:#fff;text-decoration:none;font-weight:600}header.top .brand{font-size:1.2rem;margin-right:auto}
+header.top .lang{background:rgba(255,255,255,.18);padding:.15rem .6rem;border-radius:99px}
+main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 3rem}
+nav.crumbs{font-size:.9rem;color:var(--muted)}nav.crumbs a{color:var(--muted)}
+h1{font-size:2rem;line-height:1.2;margin:.4rem 0 .6rem;color:var(--indigo)}@media (prefers-color-scheme:dark){h1{color:#c4c7ff}}
+h2{font-size:1.3rem;margin:2rem 0 .6rem;padding-left:.6rem;border-left:5px solid var(--saffron)}
+.lead{font-size:1.1rem;color:var(--muted)}
+.cta{display:inline-block;margin:.6rem 0 1rem;background:var(--saffron);color:#fff!important;text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:1rem 0}
+.fact{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--indigo);border-radius:10px;padding:.55rem .75rem}
+.fact:nth-child(3n+2){border-top-color:var(--saffron)}.fact:nth-child(3n){border-top-color:var(--leaf)}
+.fact b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.fact span{font-size:1.05rem;font-weight:650}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;background:var(--card);border-radius:10px;overflow:hidden;font-size:.95rem}
+th{background:var(--indigo);color:#fff;text-align:left;padding:.45rem .6rem;font-weight:650}
+td{padding:.4rem .6rem;border-top:1px solid var(--line)}tr:nth-child(even) td{background:var(--soft)}
+.scroll{overflow-x:auto}caption{caption-side:bottom;text-align:left;font-size:.85rem;color:var(--muted);padding:.35rem .1rem}
+.formula{background:var(--soft);border:1px dashed var(--saffron);border-radius:10px;padding:.6rem .9rem;font-weight:600}
+.passage{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0}
+.passage .cite{font-size:.85rem;color:var(--muted);margin-top:.35rem}.passage .note{font-size:.82rem;color:var(--muted);font-style:italic}
+.ours{background:var(--soft);border-radius:10px;padding:.6rem .9rem;margin:.7rem 0}.tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--saffron);color:#fff;border-radius:6px;padding:.05rem .4rem;margin-right:.4rem}
+details{margin:.7rem 0}details summary{cursor:pointer;font-weight:650;color:var(--indigo)}
+ul.hub{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.7rem}
+ul.hub li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem}ul.hub a{font-weight:700;text-decoration:none}ul.hub p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
+ol.refs{font-size:.92rem}.related a{margin-right:1rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:980px;margin:0 auto;padding:1rem}
+`
+
+function cell(c) {
+  if (c && typeof c === 'object') return `<a href="${esc(c.href)}">${esc(c.text)}</a>`
+  return esc(c)
+}
+
+function block(b, l, u) {
+  if (b.p) return `<p>${esc(b.p[l])}</p>`
+  if (b.ours) return `<div class="ours"><span class="tag" title="${esc(u.oursNote)}">${u.ours}</span>${esc(b.ours[l])}</div>`
+  if (b.list) return `<ul>${b.list[l].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+  if (b.formula) return `<p class="formula">${esc(b.formula[l])}</p>`
+  if (b.table) {
+    const t = b.table, rows = t.rows(l)
+    return `<div class="scroll"><table>${t.caption ? `<caption>${esc(t.caption[l])}</caption>` : ''}<thead><tr>${t.head[l].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  }
+  if (b.passage) {
+    const q = b.passage
+    // A text's rendering: shown in the page's language when one is registered, else in English and marked so.
+    const text = q.text[l] || q.text.en
+    const lang = q.text[l] ? l : 'en'
+    const inner = `<div class="passage" lang="${lang}"><div>${esc(text)}</div><div class="cite">${esc(q.cite)}${q.ours ? (l === 'hi' ? ' · हमारे शब्दों में' : ' · in our words') : ` · ${u.passageNote}`}${lang !== l ? ' · अंग्रेज़ी में' : ''}</div>${q.note && !/^Rendered closely from the translation/.test(q.note) ? `<div class="note" lang="en">${esc(q.note)}</div>` : ''}</div>`
+    return q.sensitive ? `<details><summary>${u.show}: ${esc(q.cite)}</summary><p>${u.sensitive}</p>${inner}</details>` : inner
+  }
+  throw new Error(`unknown block ${JSON.stringify(b).slice(0, 80)}`)
+}
+
+const crumbsOf = (pg) => {
+  const out = []
+  let s = pg.crumb || (pg.slug === 'learn' ? null : 'learn')
+  while (s) { out.unshift(s); s = BY_SLUG[s].crumb || (s === 'learn' ? null : 'learn') }
+  return out
+}
+
+export function render(pg, l) {
+  const u = UI[l], other = l === 'hi' ? 'en' : 'hi'
+  const canon = SITE + urlOf(pg.slug, l)
+  const title = `${pg.title[l]} | ${l === 'hi' ? 'देवाशा' : 'Devashaa'}`
+  const crumbs = crumbsOf(pg)
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Article', headline: pg.h1[l], description: pg.desc[l], inLanguage: l, url: canon, dateModified: LASTMOD,
+        isAccessibleForFree: true, publisher: { '@type': 'Organization', name: 'Devashaa', url: SITE + '/' },
+        ...(pg.refs.length ? { citation: pg.refs.map(([book, where]) => `${book}: ${where}`) } : {}) },
+      { '@type': 'BreadcrumbList', itemListElement: [...crumbs, pg.slug].map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: BY_SLUG[s].h1[l], item: SITE + urlOf(s, l) })) },
+    ],
+  }
+  const body = pg.sections.map((s) => `<section><h2>${esc(s.h[l])}</h2>${s.body.map((b) => block(b, l, u)).join('\n')}</section>`).join('\n')
+  const hub = pg.hubList ? `<ul class="hub">${pg.hubList.map((s) => `<li><a href="${urlOf(s, l)}">${esc(BY_SLUG[s].h1[l])}</a><p>${esc(BY_SLUG[s].desc[l])}</p></li>`).join('')}</ul>` : ''
+  const facts = pg.facts ? `<section aria-label="${u.facts}"><div class="facts">${pg.facts(l).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div></section>` : ''
+  const refs = pg.refs.length ? `<section><h2>${u.refs}</h2><ol class="refs">${pg.refs.map(([book, where]) => `<li>${esc(book)}: ${esc(where)}.</li>`).join('')}</ol><p><a href="/references">${u.all}</a> · <a href="/methodology">${u.method}</a></p></section>` : ''
+  const related = pg.related.length ? `<section class="related"><h2>${u.related}</h2>${pg.related.map((s) => `<a href="${urlOf(s, l)}">${esc((pg.relatedLabel?.[s] || BY_SLUG[s].h1)[l])}</a>`).join(' ')}</section>` : ''
+  return `<!doctype html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(pg.desc[l])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="${canon}">
+<link rel="alternate" hreflang="en" href="${SITE + urlOf(pg.slug, 'en')}">
+<link rel="alternate" hreflang="hi" href="${SITE + urlOf(pg.slug, 'hi')}">
+<link rel="alternate" hreflang="x-default" href="${SITE + urlOf(pg.slug, 'en')}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="Devashaa">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(pg.title[l])}">
+<meta property="og:description" content="${esc(pg.desc[l])}">
+<meta property="og:url" content="${canon}">
+<meta property="og:locale" content="${l === 'hi' ? 'hi_IN' : 'en_US'}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<style>${CSS.trim()}</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">${l === 'hi' ? 'देवाशा' : 'Devashaa'}</a><a href="${urlOf('learn', l)}">${u.learn}</a><a href="/">${u.chart}</a><a href="${urlOf('tools/kundli-matching', l)}">${u.match}</a><a href="${urlOf('tools/panchang', l)}">${u.panchang}</a><a class="lang" hreflang="${other}" lang="${other}" href="${urlOf(pg.slug, other)}">${u.other}</a></div></header>
+<main>
+${crumbs.length ? `<nav class="crumbs" aria-label="breadcrumb">${[...crumbs.map((s) => `<a href="${urlOf(s, l)}">${esc(BY_SLUG[s].h1[l])}</a>`), esc(pg.h1[l])].join(' › ')}</nav>` : ''}
+<article>
+<h1>${esc(pg.h1[l])}</h1>
+<p class="lead">${esc(pg.desc[l])}</p>
+<a class="cta" href="${esc(pg.tool.href)}">${esc(pg.tool.label[l])} →</a>
+${facts}
+${hub}
+${body}
+<p><a class="cta" href="${esc(pg.tool.href)}">${esc(pg.tool.label[l])} →</a></p>
+${refs}
+${related}
+</article>
+</main>
+<footer>${u.footer} ${u.noJs} <a href="/privacy">Privacy</a></footer>
+</body>
+</html>
+`
+}
+
+export function sitemap(baseXml) {
+  const urls = PAGES.flatMap((pg) => ['en', 'hi'].map((l) => `  <url>
+    <loc>${SITE + urlOf(pg.slug, l)}</loc>
+    <lastmod>${LASTMOD}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE + urlOf(pg.slug, 'en')}"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="${SITE + urlOf(pg.slug, 'hi')}"/>
+    <changefreq>monthly</changefreq>
+    <priority>${pg.slug.split('/').length > 2 ? '0.6' : '0.8'}</priority>
+  </url>`))
+  return baseXml
+    .replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">')
+    .replace('</urlset>', `${urls.join('\n')}\n</urlset>`)
+}
+
+export function build(outDir = join(WEB, 'dist')) {
+  if (!existsSync(outDir)) throw new Error(`${outDir} does not exist: run vite build first`)
+  let n = 0
+  for (const pg of PAGES) for (const l of ['en', 'hi']) {
+    const file = join(outDir, `${urlOf(pg.slug, l).slice(1)}.html`)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, render(pg, l))
+    n++
+  }
+  writeFileSync(join(outDir, 'sitemap.xml'), sitemap(readFileSync(join(WEB, 'public', 'sitemap.xml'), 'utf8')))
+  return n
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const n = build(process.argv[2] || undefined)
+  console.log(`seo: wrote ${n} pages and sitemap.xml`)
+}

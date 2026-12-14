@@ -1,0 +1,2374 @@
+{
+ "nakshatras": [
+  {
+   "index": 0,
+   "name": "Ashwini",
+   "start": 0.0,
+   "end": 13.3333,
+   "signs": [
+    0
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 0.0,
+     "sign": 0
+    },
+    {
+     "pada": 2,
+     "start": 3.3333,
+     "sign": 0
+    },
+    {
+     "pada": 3,
+     "start": 6.6667,
+     "sign": 0
+    },
+    {
+     "pada": 4,
+     "start": 10.0,
+     "sign": 0
+    }
+   ],
+   "lord": "ketu",
+   "deity": "Dastra (Ashwini Kumara)",
+   "gana": "deva",
+   "yoni": "ashwa",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.1",
+    "gist": "Scholarly; steady; expert; faithful to one's duties; an important person of the family; self-respecting; a small eater; much respected; of medium standing.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 1,
+   "name": "Bharani",
+   "start": 13.3333,
+   "end": 26.6667,
+   "signs": [
+    0
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 13.3333,
+     "sign": 0
+    },
+    {
+     "pada": 2,
+     "start": 16.6667,
+     "sign": 0
+    },
+    {
+     "pada": 3,
+     "start": 20.0,
+     "sign": 0
+    },
+    {
+     "pada": 4,
+     "start": 23.3333,
+     "sign": 0
+    }
+   ],
+   "lord": "venus",
+   "deity": "Yama",
+   "gana": "manushya",
+   "yoni": "gaja",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.2",
+    "gist": "A quiet mind; unsteady in thinking; amorous; dear to siblings; self-respecting; courageous; helpful to friends; long-lived; few children.",
+    "sensitive": false,
+    "note": "'After women' rendered as amorous; 'brothers' as siblings; 'sons' as children."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 2,
+   "name": "Krittika",
+   "start": 26.6667,
+   "end": 40.0,
+   "signs": [
+    0,
+    1
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 26.6667,
+     "sign": 0
+    },
+    {
+     "pada": 2,
+     "start": 30.0,
+     "sign": 1
+    },
+    {
+     "pada": 3,
+     "start": 33.3333,
+     "sign": 1
+    },
+    {
+     "pada": 4,
+     "start": 36.6667,
+     "sign": 1
+    }
+   ],
+   "lord": "sun",
+   "deity": "Agni",
+   "gana": "rakshasa",
+   "yoni": "mesha",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.3",
+    "gist": "Unable to correct a wrong course; strong; fickle-minded; many kinds of food at hand; extremely brilliant; many dwelling places; very talkative.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 3,
+   "name": "Rohini",
+   "start": 40.0,
+   "end": 53.3333,
+   "signs": [
+    1
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 40.0,
+     "sign": 1
+    },
+    {
+     "pada": 2,
+     "start": 43.3333,
+     "sign": 1
+    },
+    {
+     "pada": 3,
+     "start": 46.6667,
+     "sign": 1
+    },
+    {
+     "pada": 4,
+     "start": 50.0,
+     "sign": 1
+    }
+   ],
+   "lord": "moon",
+   "deity": "Brahma",
+   "gana": "manushya",
+   "yoni": "sarpa",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.4",
+    "gist": "Plenty of hair on the upper part of the body; the head of a group; marks on the back, face and sides; a cheat of others; ominous to the mother; wealthy; learned.",
+    "sensitive": true,
+    "note": "Kept whole. It names harm to the mother, so it is shown only on request."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 4,
+   "name": "Mrigashira",
+   "start": 53.3333,
+   "end": 66.6667,
+   "signs": [
+    1,
+    2
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 53.3333,
+     "sign": 1
+    },
+    {
+     "pada": 2,
+     "start": 56.6667,
+     "sign": 1
+    },
+    {
+     "pada": 3,
+     "start": 60.0,
+     "sign": 2
+    },
+    {
+     "pada": 4,
+     "start": 63.3333,
+     "sign": 2
+    }
+   ],
+   "lord": "mars",
+   "deity": "Chandra",
+   "gana": "deva",
+   "yoni": "sarpa",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.5",
+    "gist": "Fickle-minded; broad-bodied; sickly; prone to several accidents in childhood; enthusiastic; many enemies and miseries.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 5,
+   "name": "Ardra",
+   "start": 66.6667,
+   "end": 80.0,
+   "signs": [
+    2
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 66.6667,
+     "sign": 2
+    },
+    {
+     "pada": 2,
+     "start": 70.0,
+     "sign": 2
+    },
+    {
+     "pada": 3,
+     "start": 73.3333,
+     "sign": 2
+    },
+    {
+     "pada": 4,
+     "start": 76.6667,
+     "sign": 2
+    }
+   ],
+   "lord": "rahu",
+   "deity": "Isha (Rudra)",
+   "gana": "manushya",
+   "yoni": "swana",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.6",
+    "gist": "A wavering mind; a crafty speaker; one who takes others' money by theft; self-respecting; few children; long-lived; money from the ruler.",
+    "sensitive": false,
+    "note": "'Sons' rendered as children; 'royal money' as money from the ruler."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 6,
+   "name": "Punarvasu",
+   "start": 80.0,
+   "end": 93.3333,
+   "signs": [
+    2,
+    3
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 80.0,
+     "sign": 2
+    },
+    {
+     "pada": 2,
+     "start": 83.3333,
+     "sign": 2
+    },
+    {
+     "pada": 3,
+     "start": 86.6667,
+     "sign": 2
+    },
+    {
+     "pada": 4,
+     "start": 90.0,
+     "sign": 3
+    }
+   ],
+   "lord": "jupiter",
+   "deity": "Aditi",
+   "gana": "deva",
+   "yoni": "marjara",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.7",
+    "gist": "Liberal in giving; happy; of good qualities; a dunce; sick, and troubled by thirst; satisfied with a small income; of little wisdom.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": null
+  },
+  {
+   "index": 7,
+   "name": "Pushya",
+   "start": 93.3333,
+   "end": 106.6667,
+   "signs": [
+    3
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 93.3333,
+     "sign": 3
+    },
+    {
+     "pada": 2,
+     "start": 96.6667,
+     "sign": 3
+    },
+    {
+     "pada": 3,
+     "start": 100.0,
+     "sign": 3
+    },
+    {
+     "pada": 4,
+     "start": 103.3333,
+     "sign": 3
+    }
+   ],
+   "lord": "saturn",
+   "deity": "Jiva (Brihaspati)",
+   "gana": "deva",
+   "yoni": "mesha",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.8",
+    "gist": "Very quick to anger; intelligent; bold; talkative; learned in many branches; helpful to relatives; a thief; wealthy; independent.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.5",
+    "gist": "Control over the passions; popular; learned; rich; charitable.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 8,
+   "name": "Ashlesha",
+   "start": 106.6667,
+   "end": 120.0,
+   "signs": [
+    3
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 106.6667,
+     "sign": 3
+    },
+    {
+     "pada": 2,
+     "start": 110.0,
+     "sign": 3
+    },
+    {
+     "pada": 3,
+     "start": 113.3333,
+     "sign": 3
+    },
+    {
+     "pada": 4,
+     "start": 116.6667,
+     "sign": 3
+    }
+   ],
+   "lord": "mercury",
+   "deity": "Ahi (Sarpa)",
+   "gana": "rakshasa",
+   "yoni": "marjara",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.9",
+    "gist": "Cruel, or of harmful tendencies; fickle-minded; eloquent; a leader of people; wise; much money, with income in several ways; few children; cunning.",
+    "sensitive": false,
+    "note": "'Sons' rendered as children; 'lead men' as a leader of people."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.5",
+    "gist": "A dissembler; clever in selfishness; sinful; ungrateful; a cheat.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 9,
+   "name": "Magha",
+   "start": 120.0,
+   "end": 133.3333,
+   "signs": [
+    4
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 120.0,
+     "sign": 4
+    },
+    {
+     "pada": 2,
+     "start": 123.3333,
+     "sign": 4
+    },
+    {
+     "pada": 3,
+     "start": 126.6667,
+     "sign": 4
+    },
+    {
+     "pada": 4,
+     "start": 130.0,
+     "sign": 4
+    }
+   ],
+   "lord": "ketu",
+   "deity": "Pitara",
+   "gana": "rakshasa",
+   "yoni": "mushaka",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.10",
+    "gist": "Wise; modest; lasting enemies; praised by the virtuous; cruel; many people in service; an enjoyer of luxuries; respectful to the gods and to the father; very industrious.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.6",
+    "gist": "Many people in service and great wealth; an enjoyer; respectful to elders and to the gods; very enterprising.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 10,
+   "name": "Purva Phalguni",
+   "start": 133.3333,
+   "end": 146.6667,
+   "signs": [
+    4
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 133.3333,
+     "sign": 4
+    },
+    {
+     "pada": 2,
+     "start": 136.6667,
+     "sign": 4
+    },
+    {
+     "pada": 3,
+     "start": 140.0,
+     "sign": 4
+    },
+    {
+     "pada": 4,
+     "start": 143.3333,
+     "sign": 4
+    }
+   ],
+   "lord": "venus",
+   "deity": "Bhaga",
+   "gana": "manushya",
+   "yoni": "mushaka",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.11",
+    "gist": "An affable speaker; liberal in giving; mean-minded, or depressed; burdened with varied expenses; obedient helpers; famous; dear to the ruler; afraid of war.",
+    "sensitive": false,
+    "note": "'Servants' rendered as helpers; 'king' as the ruler."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.6",
+    "gist": "Sweet in speech; liberal; handsome; fond of travelling; in the service of the ruler.",
+    "note": "'Royal servant' rendered as in the service of the ruler."
+   }
+  },
+  {
+   "index": 11,
+   "name": "Uttara Phalguni",
+   "start": 146.6667,
+   "end": 160.0,
+   "signs": [
+    4,
+    5
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 146.6667,
+     "sign": 4
+    },
+    {
+     "pada": 2,
+     "start": 150.0,
+     "sign": 5
+    },
+    {
+     "pada": 3,
+     "start": 153.3333,
+     "sign": 5
+    },
+    {
+     "pada": 4,
+     "start": 156.6667,
+     "sign": 5
+    }
+   ],
+   "lord": "sun",
+   "deity": "Aryama",
+   "gana": "manushya",
+   "yoni": "gau",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.12",
+    "gist": "Liked by the spouse, or by the opposite sex; fortunate; a leader of people; wise; income from the ruler; more than one marriage; a liberal mind; fond of luxury; talks much.",
+    "sensitive": false,
+    "note": "'Many wives' rendered as more than one marriage; 'wife (or women)' as the spouse, or the opposite sex."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.7",
+    "gist": "Popular; property earned by one's own effort; an enjoyer; happy.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 12,
+   "name": "Hasta",
+   "start": 160.0,
+   "end": 173.3333,
+   "signs": [
+    5
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 160.0,
+     "sign": 5
+    },
+    {
+     "pada": 2,
+     "start": 163.3333,
+     "sign": 5
+    },
+    {
+     "pada": 3,
+     "start": 166.6667,
+     "sign": 5
+    },
+    {
+     "pada": 4,
+     "start": 170.0,
+     "sign": 5
+    }
+   ],
+   "lord": "moon",
+   "deity": "Surya",
+   "gana": "deva",
+   "yoni": "mahisha",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.13",
+    "gist": "Sensually disposed; clever; good at speaking; thievishly disposed; rich; intent on living in foreign places; eager in war; very expert; an overcomer of enemies.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.7",
+    "gist": "Enterprising; intelligent, or by the other sense the translator prints, shameless; given to drink; cruel; thievish.",
+    "note": "The translator prints 'intelligent or (shameless)'. Both are kept."
+   }
+  },
+  {
+   "index": 13,
+   "name": "Chitra",
+   "start": 173.3333,
+   "end": 186.6667,
+   "signs": [
+    5,
+    6
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 173.3333,
+     "sign": 5
+    },
+    {
+     "pada": 2,
+     "start": 176.6667,
+     "sign": 5
+    },
+    {
+     "pada": 3,
+     "start": 180.0,
+     "sign": 6
+    },
+    {
+     "pada": 4,
+     "start": 183.3333,
+     "sign": 6
+    }
+   ],
+   "lord": "mars",
+   "deity": "Tvashta",
+   "gana": "rakshasa",
+   "yoni": "vyaghra",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.14",
+    "gist": "A liking for bad company in love; sinful; enthusiastic in several ways; argumentative; luxurious robes; a life in foreign countries; happy.",
+    "sensitive": false,
+    "note": "'Will like bad women' rendered as a liking for bad company in love."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.8",
+    "gist": "A wearer of varied clothes and garlands; good looks and well-formed limbs.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 14,
+   "name": "Swati",
+   "start": 186.6667,
+   "end": 200.0,
+   "signs": [
+    6
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 186.6667,
+     "sign": 6
+    },
+    {
+     "pada": 2,
+     "start": 190.0,
+     "sign": 6
+    },
+    {
+     "pada": 3,
+     "start": 193.3333,
+     "sign": 6
+    },
+    {
+     "pada": 4,
+     "start": 196.6667,
+     "sign": 6
+    }
+   ],
+   "lord": "rahu",
+   "deity": "Marut",
+   "gana": "deva",
+   "yoni": "mahisha",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.15",
+    "gist": "Mild; happy; compassionate; affable; virtuous; in debt; a life in foreign places; hateful towards relatives; simple in dress; few children.",
+    "sensitive": false,
+    "note": "'Sons' rendered as children."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.8",
+    "gist": "Polite; a merchant; kind-hearted, or by another reading unable to bear thirst; sweet-tongued; generous.",
+    "note": "The translator notes two readings in this stanza: generous, and thirsty. Both are kept."
+   }
+  },
+  {
+   "index": 15,
+   "name": "Vishakha",
+   "start": 200.0,
+   "end": 213.3333,
+   "signs": [
+    6,
+    7
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 200.0,
+     "sign": 6
+    },
+    {
+     "pada": 2,
+     "start": 203.3333,
+     "sign": 6
+    },
+    {
+     "pada": 3,
+     "start": 206.6667,
+     "sign": 6
+    },
+    {
+     "pada": 4,
+     "start": 210.0,
+     "sign": 7
+    }
+   ],
+   "lord": "jupiter",
+   "deity": "Shakragni",
+   "gana": "rakshasa",
+   "yoni": "vyaghra",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.16",
+    "gist": "Jealous; talks too much; with children, a spouse, money and much wisdom; respectful to the learned and to teachers; liberal in giving; subject to eye disease.",
+    "sensitive": false,
+    "note": "'Brahmins' glossed as the learned; 'sons, wife' as children, a spouse."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.9",
+    "gist": "Jealous; avaricious; handsome; a clever speaker, or by another reading clever at earning money; quarrelsome.",
+    "note": "The translator notes two readings: a clever speaker, and clever in earning money. Both are kept."
+   }
+  },
+  {
+   "index": 16,
+   "name": "Anuradha",
+   "start": 213.3333,
+   "end": 226.6667,
+   "signs": [
+    7
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 213.3333,
+     "sign": 7
+    },
+    {
+     "pada": 2,
+     "start": 216.6667,
+     "sign": 7
+    },
+    {
+     "pada": 3,
+     "start": 220.0,
+     "sign": 7
+    },
+    {
+     "pada": 4,
+     "start": 223.3333,
+     "sign": 7
+    }
+   ],
+   "lord": "saturn",
+   "deity": "Mitra",
+   "gana": "deva",
+   "yoni": "mriga",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.17",
+    "gist": "Troubled by hunger and thirst; sorrowful; kind; virtuous; fortunate; wandering, with a life in foreign places.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.9",
+    "gist": "A master or chief; a life in foreign countries; unable to bear hunger; fond of travelling.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 17,
+   "name": "Jyeshtha",
+   "start": 226.6667,
+   "end": 240.0,
+   "signs": [
+    7
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 226.6667,
+     "sign": 7
+    },
+    {
+     "pada": 2,
+     "start": 230.0,
+     "sign": 7
+    },
+    {
+     "pada": 3,
+     "start": 233.3333,
+     "sign": 7
+    },
+    {
+     "pada": 4,
+     "start": 236.6667,
+     "sign": 7
+    }
+   ],
+   "lord": "mercury",
+   "deity": "Vasava (Indra)",
+   "gana": "rakshasa",
+   "yoni": "mriga",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.18",
+    "gist": "Contented; virtuous; many children and friends; quite quick to anger; troubled by relatives; foremost in the family.",
+    "sensitive": false,
+    "note": "'Sons' rendered as children."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.10",
+    "gist": "Few friends; contented; charitable; very irritable.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 18,
+   "name": "Mula",
+   "start": 240.0,
+   "end": 253.3333,
+   "signs": [
+    8
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 240.0,
+     "sign": 8
+    },
+    {
+     "pada": 2,
+     "start": 243.3333,
+     "sign": 8
+    },
+    {
+     "pada": 3,
+     "start": 246.6667,
+     "sign": 8
+    },
+    {
+     "pada": 4,
+     "start": 250.0,
+     "sign": 8
+    }
+   ],
+   "lord": "ketu",
+   "deity": "Rakshasa (Nirriti)",
+   "gana": "rakshasa",
+   "yoni": "swana",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.19",
+    "gist": "Wise; happy; rich; prone to disease; a great thief; fortunate; unsteady in mind; the eldest among the siblings; a ruler.",
+    "sensitive": false,
+    "note": "'A king' kept as a ruler: the text's idiom for authority."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.10",
+    "gist": "Proud; rich; happy; good; steady; an enjoyer.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 19,
+   "name": "Purva Ashadha",
+   "start": 253.3333,
+   "end": 266.6667,
+   "signs": [
+    8
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 253.3333,
+     "sign": 8
+    },
+    {
+     "pada": 2,
+     "start": 256.6667,
+     "sign": 8
+    },
+    {
+     "pada": 3,
+     "start": 260.0,
+     "sign": 8
+    },
+    {
+     "pada": 4,
+     "start": 263.3333,
+     "sign": 8
+    }
+   ],
+   "lord": "venus",
+   "deity": "Varuna",
+   "gana": "manushya",
+   "yoni": "vanara",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.20",
+    "gist": "Firm in friendship; modest; many children; a leader of people; intelligent; an eater of savoury food; pleasure from the spouse; dear to the ruler.",
+    "sensitive": false,
+    "note": "'Sons' rendered as children; 'wife' as spouse; 'king' as the ruler."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.11",
+    "gist": "A good and pleasant spouse; proud; a steady friend.",
+    "note": "'Wife' rendered as spouse."
+   }
+  },
+  {
+   "index": 20,
+   "name": "Uttara Ashadha",
+   "start": 266.6667,
+   "end": 280.0,
+   "signs": [
+    8,
+    9
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 266.6667,
+     "sign": 8
+    },
+    {
+     "pada": 2,
+     "start": 270.0,
+     "sign": 9
+    },
+    {
+     "pada": 3,
+     "start": 273.3333,
+     "sign": 9
+    },
+    {
+     "pada": 4,
+     "start": 276.6667,
+     "sign": 9
+    }
+   ],
+   "lord": "sun",
+   "deity": "Vishvadeva",
+   "gana": "manushya",
+   "yoni": "nakula",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.21",
+    "gist": "Fond of fun; modest; many enemies; distressed; distinguished knowledge; wandering; more than one marriage; kind.",
+    "sensitive": false,
+    "note": "'Many wives' rendered as more than one marriage."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.11",
+    "gist": "Polite; knowing; virtuous; many friends; grateful; popular.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 21,
+   "name": "Shravana",
+   "start": 280.0,
+   "end": 293.3333,
+   "signs": [
+    9
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 280.0,
+     "sign": 9
+    },
+    {
+     "pada": 2,
+     "start": 283.3333,
+     "sign": 9
+    },
+    {
+     "pada": 3,
+     "start": 286.6667,
+     "sign": 9
+    },
+    {
+     "pada": 4,
+     "start": 290.0,
+     "sign": 9
+    }
+   ],
+   "lord": "moon",
+   "deity": "Govinda (Vishnu)",
+   "gana": "deva",
+   "yoni": "vanara",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.22",
+    "gist": "Knowledge of the sacred learning; a life in foreign countries; an excellent spouse; wealthy and famous; few children; many enemies; troubled by many expenses; a person of authority; happy.",
+    "sensitive": false,
+    "note": "'Vedas' glossed as the sacred learning, the translator's own alternative; 'a lord' as a person of authority."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.12",
+    "gist": "Prosperous surroundings; learned; good; liberal, or by the other sense the translator prints, liberal to the spouse; wealthy; renowned.",
+    "note": "The translator prints 'liberal or liberal to wife'. Both are kept; 'wife' rendered as spouse."
+   }
+  },
+  {
+   "index": 22,
+   "name": "Dhanishta",
+   "start": 293.3333,
+   "end": 306.6667,
+   "signs": [
+    9,
+    10
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 293.3333,
+     "sign": 9
+    },
+    {
+     "pada": 2,
+     "start": 296.6667,
+     "sign": 9
+    },
+    {
+     "pada": 3,
+     "start": 300.0,
+     "sign": 10
+    },
+    {
+     "pada": 4,
+     "start": 303.3333,
+     "sign": 10
+    }
+   ],
+   "lord": "mars",
+   "deity": "Vasu",
+   "gana": "rakshasa",
+   "yoni": "singha",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.23",
+    "gist": "Wealthy; liberal in giving; courageous; loss of the spouse; happy in foreign countries; untruthful; talkative; fond of dancing and singing.",
+    "sensitive": true,
+    "note": "Kept whole. It names the loss of the spouse, so it is shown only on request."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.12",
+    "gist": "Liberal; rich; courageous; fond of music; fond of money.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 23,
+   "name": "Shatabhisha",
+   "start": 306.6667,
+   "end": 320.0,
+   "signs": [
+    10
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 306.6667,
+     "sign": 10
+    },
+    {
+     "pada": 2,
+     "start": 310.0,
+     "sign": 10
+    },
+    {
+     "pada": 3,
+     "start": 313.3333,
+     "sign": 10
+    },
+    {
+     "pada": 4,
+     "start": 316.6667,
+     "sign": 10
+    }
+   ],
+   "lord": "rahu",
+   "deity": "Varuna",
+   "gana": "rakshasa",
+   "yoni": "ashwa",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.24",
+    "gist": "Foul-mouthed or garrulous; a cheat; dependent on others; loss of children and siblings; wealthy; fickle-minded; miserly; cunning; an overcomer of enemies.",
+    "sensitive": true,
+    "note": "Kept whole. It names the loss of children and siblings, so it is shown only on request."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.13",
+    "gist": "Plain and truthful; struck by sorrow through the opposite sex; an overcomer of enemies; adventurous; irreconcilable.",
+    "note": "'Through females, etc.' rendered as through the opposite sex; 'killer of enemies' as an overcomer of enemies."
+   }
+  },
+  {
+   "index": 24,
+   "name": "Purva Bhadrapada",
+   "start": 320.0,
+   "end": 333.3333,
+   "signs": [
+    10,
+    11
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 320.0,
+     "sign": 10
+    },
+    {
+     "pada": 2,
+     "start": 323.3333,
+     "sign": 10
+    },
+    {
+     "pada": 3,
+     "start": 326.6667,
+     "sign": 10
+    },
+    {
+     "pada": 4,
+     "start": 330.0,
+     "sign": 11
+    }
+   ],
+   "lord": "jupiter",
+   "deity": "Ajapa",
+   "gana": "manushya",
+   "yoni": "singha",
+   "nadi": "adi",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.25",
+    "gist": "Unfaithful in love; no fixed home; hard to win over; an enjoyer; money from the ruler; base; dutiful; long-lived.",
+    "sensitive": false,
+    "note": "'Adulterous' rendered as unfaithful in love: it is the text's word about the person described."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.13",
+    "gist": "Sorrowful; loss of money through the opposite sex; skilful; miserly.",
+    "note": "The translator notes two readings here: overcome by the opposite sex and wealthy and clever, or one whose wealth is won away by them. His printed text is the second."
+   }
+  },
+  {
+   "index": 25,
+   "name": "Uttara Bhadrapada",
+   "start": 333.3333,
+   "end": 346.6667,
+   "signs": [
+    11
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 333.3333,
+     "sign": 11
+    },
+    {
+     "pada": 2,
+     "start": 336.6667,
+     "sign": 11
+    },
+    {
+     "pada": 3,
+     "start": 340.0,
+     "sign": 11
+    },
+    {
+     "pada": 4,
+     "start": 343.3333,
+     "sign": 11
+    }
+   ],
+   "lord": "saturn",
+   "deity": "Ahirbudhanya",
+   "gana": "manushya",
+   "yoni": "gau",
+   "nadi": "madhya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.26",
+    "gist": "A good speaker; happy; with children; lasting enemies; virtuous; timid; greedy; intent on amassing money.",
+    "sensitive": false,
+    "note": "Rendered closely from the translation; the whole description is kept."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.14",
+    "gist": "A good speaker; happy; many children and grandchildren; successful over enemies; charitable.",
+    "note": "Rendered closely from the translation; the whole description is kept."
+   }
+  },
+  {
+   "index": 26,
+   "name": "Revati",
+   "start": 346.6667,
+   "end": 360.0,
+   "signs": [
+    11
+   ],
+   "padas": [
+    {
+     "pada": 1,
+     "start": 346.6667,
+     "sign": 11
+    },
+    {
+     "pada": 2,
+     "start": 350.0,
+     "sign": 11
+    },
+    {
+     "pada": 3,
+     "start": 353.3333,
+     "sign": 11
+    },
+    {
+     "pada": 4,
+     "start": 356.6667,
+     "sign": 11
+    }
+   ],
+   "lord": "mercury",
+   "deity": "Pusha",
+   "gana": "deva",
+   "yoni": "gaja",
+   "nadi": "antya",
+   "hora_sara": {
+    "citation": "Horā Sāra 28.27",
+    "gist": "A full span of life; fortunate; led by the opposite sex; self-respect and pride; spirited; very courageous; spiteful.",
+    "sensitive": false,
+    "note": "'At the disposal of women' rendered as led by the opposite sex."
+   },
+   "brihat_jataka": {
+    "citation": "Bṛhat Jātaka 16.14",
+    "gist": "Well-formed limbs; popular; courageous; clean; wealthy.",
+    "note": "'Well developed organs' rendered as well-formed limbs."
+   }
+  }
+ ],
+ "nakshatra_sources": {
+  "brihat_jataka": {
+   "id": "brihat_jataka",
+   "text": "Bṛhat Jātaka",
+   "author": "Varāhamihira",
+   "date": "~550 CE",
+   "translator": "B. Suryanarain Row, 1919 (public domain)",
+   "tier": "classical"
+  },
+  "hora_sara": {
+   "id": "hora_sara",
+   "text": "Horā Sāra",
+   "author": "Pṛthuyaśas",
+   "date": "after Varāhamihira (traditionally his son)",
+   "translator": "R. Santhanam",
+   "tier": "classical"
+  }
+ },
+ "bj_missing": "The registered scan of this edition lacks printed p.186, which carries stanzas 1-4 (Ashwini to Punarvasu).",
+ "bj_strength_note": {
+  "source": "brihat_jataka",
+  "citation": "Bṛhat Jātaka ch.16, translator's note (p.188)",
+  "gist": "These results follow the strength of the Moon. A weak Moon gives faint traces of them. A strong Moon gives them more fully.",
+  "confidence": "page_image"
+ },
+ "vimshottari": [
+  {
+   "key": "ketu",
+   "name": "Ketu",
+   "years": 7
+  },
+  {
+   "key": "venus",
+   "name": "Shukr",
+   "years": 20
+  },
+  {
+   "key": "sun",
+   "name": "Surya",
+   "years": 6
+  },
+  {
+   "key": "moon",
+   "name": "Chandra",
+   "years": 10
+  },
+  {
+   "key": "mars",
+   "name": "Mangal",
+   "years": 7
+  },
+  {
+   "key": "rahu",
+   "name": "Rahu",
+   "years": 18
+  },
+  {
+   "key": "jupiter",
+   "name": "Guru",
+   "years": 16
+  },
+  {
+   "key": "saturn",
+   "name": "Shani",
+   "years": 19
+  },
+  {
+   "key": "mercury",
+   "name": "Budh",
+   "years": 17
+  }
+ ],
+ "ashtakavarga": {
+  "benefic": {
+   "sun": {
+    "sun": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "moon": [
+     3,
+     6,
+     10,
+     11
+    ],
+    "mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mercury": [
+     3,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ],
+    "jupiter": [
+     5,
+     6,
+     9,
+     11
+    ],
+    "venus": [
+     6,
+     7,
+     12
+    ],
+    "saturn": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "lagna": [
+     3,
+     4,
+     6,
+     10,
+     11,
+     12
+    ]
+   },
+   "moon": {
+    "sun": [
+     3,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "moon": [
+     1,
+     3,
+     6,
+     7,
+     10,
+     11
+    ],
+    "mars": [
+     2,
+     3,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "mercury": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8,
+     10,
+     11
+    ],
+    "jupiter": [
+     1,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12
+    ],
+    "venus": [
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11
+    ],
+    "saturn": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "lagna": [
+     3,
+     6,
+     10,
+     11
+    ]
+   },
+   "mars": {
+    "sun": [
+     3,
+     5,
+     6,
+     10,
+     11
+    ],
+    "moon": [
+     3,
+     6,
+     11
+    ],
+    "mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "mercury": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "jupiter": [
+     6,
+     10,
+     11,
+     12
+    ],
+    "venus": [
+     6,
+     8,
+     11,
+     12
+    ],
+    "saturn": [
+     1,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "lagna": [
+     1,
+     3,
+     6,
+     10,
+     11
+    ]
+   },
+   "mercury": {
+    "sun": [
+     5,
+     6,
+     9,
+     11,
+     12
+    ],
+    "moon": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     11
+    ],
+    "mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "mercury": [
+     1,
+     3,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ],
+    "jupiter": [
+     6,
+     8,
+     11,
+     12
+    ],
+    "venus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11
+    ],
+    "saturn": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "lagna": [
+     1,
+     2,
+     4,
+     6,
+     8,
+     10,
+     11
+    ]
+   },
+   "jupiter": {
+    "sun": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "moon": [
+     2,
+     5,
+     7,
+     9,
+     11
+    ],
+    "mars": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "mercury": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "jupiter": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "venus": [
+     2,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "saturn": [
+     3,
+     5,
+     6,
+     12
+    ],
+    "lagna": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     11
+    ]
+   },
+   "venus": {
+    "sun": [
+     8,
+     11,
+     12
+    ],
+    "moon": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12
+    ],
+    "mars": [
+     3,
+     5,
+     6,
+     9,
+     11,
+     12
+    ],
+    "mercury": [
+     3,
+     5,
+     6,
+     9,
+     11
+    ],
+    "jupiter": [
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "venus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "saturn": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     11
+    ],
+    "lagna": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     11
+    ]
+   },
+   "saturn": {
+    "sun": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    "moon": [
+     3,
+     6,
+     11
+    ],
+    "mars": [
+     3,
+     5,
+     6,
+     10,
+     11,
+     12
+    ],
+    "mercury": [
+     6,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "jupiter": [
+     5,
+     6,
+     11,
+     12
+    ],
+    "venus": [
+     6,
+     11,
+     12
+    ],
+    "saturn": [
+     3,
+     5,
+     6,
+     11
+    ],
+    "lagna": [
+     1,
+     3,
+     4,
+     6,
+     10,
+     11
+    ]
+   }
+  },
+  "totals": {
+   "sun": 48,
+   "moon": 49,
+   "mars": 39,
+   "mercury": 54,
+   "jupiter": 56,
+   "venus": 52,
+   "saturn": 39
+  },
+  "sarva_total": 337
+ },
+ "drishti": {
+  "fraction": {
+   "3": 0.25,
+   "10": 0.25,
+   "5": 0.5,
+   "9": 0.5,
+   "4": 0.75,
+   "8": 0.75,
+   "7": 1.0
+  },
+  "special": {
+   "saturn": [
+    3,
+    10
+   ],
+   "jupiter": [
+    5,
+    9
+   ],
+   "mars": [
+    4,
+    8
+   ]
+  },
+  "gaps": "Three angles where ch.26's own special ślokas do not join up: Mars at 210° (45 -> 60 virūpas, because v.11 covers 210-240 but nothing covers 180-210), Jupiter at 150° (30 -> 0) and Jupiter at 270° (30 -> 15). Saturn's vv.9-10 are continuous everywhere. The steps are the text's, not this transcription's, and are left visible rather than smoothed."
+ },
+ "varga_uses": {
+  "D1": "the body",
+  "D2": "wealth",
+  "D3": "siblings",
+  "D4": "fortune",
+  "D7": "children and grandchildren",
+  "D9": "spouse",
+  "D10": "power and position",
+  "D12": "parents",
+  "D16": "vehicles",
+  "D20": "worship",
+  "D24": "learning",
+  "D27": "strength and weakness",
+  "D30": "evil effects",
+  "D40": "auspicious and inauspicious effects",
+  "D45": "all indications",
+  "D60": "all indications"
+ },
+ "varga_uses_citation": "BPHS I ch.7 vv.1-5 (pp.91-92)",
+ "navamsa_note": {
+  "text": "The text adds that the navamsa changes the measure. The good results are full in the exaltation navamsa. In its own navamsa a planet gives the results of its own sign. They are moderate in a friend's navamsa and quite little in an enemy's navamsa or the navamsa of fall.",
+  "citation": "Sārāvalī 45.22"
+ },
+ "ashtakoota": {
+  "source": {
+   "id": "muhurta_cintamani",
+   "text": "Muhūrta Cintāmaṇi",
+   "author": "Daivajña Rāma",
+   "date": "1600 CE",
+   "translator": "Girish Chand Sharma",
+   "sanskrit_edition": "with the Pīyūṣadhārā commentary",
+   "tier": "classical"
+  },
+  "verses": {
+   "21": {
+    "citation": "Muhūrta Cintāmaṇi 6.21",
+    "verse": 21,
+    "page": 156,
+    "sanskrit": {
+     "verse": 21,
+     "page": 245
+    },
+    "gist": {
+     "en": "The eight Kootas are Varna, Vashya, Tara, Yoni, Graha-maitri, Gana, Bhakoot and Nadi. Each counts more than the one before it.",
+     "hi": "आठ कूट हैं वर्ण, वश्य, तारा, योनि, ग्रह मैत्री, गण, भकूट और नाड़ी। हर कूट पिछले से अधिक गिना जाता है।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "22": {
+    "citation": "Muhūrta Cintāmaṇi 6.22",
+    "verse": 22,
+    "page": 157,
+    "sanskrit": {
+     "verse": 22,
+     "page": 245
+    },
+    "gist": {
+     "en": "The signs are grouped into four Varnas. A bride whose Varna is higher than the groom's is not praised.",
+     "hi": "राशियाँ चार वर्णों में बँटी हैं। वधू का वर्ण वर से ऊँचा हो तो इसे अच्छा नहीं माना गया।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "23": {
+    "citation": "Muhūrta Cintāmaṇi 6.23",
+    "verse": 23,
+    "page": 159,
+    "sanskrit": {
+     "verse": 23,
+     "page": 245
+    },
+    "gist": {
+     "en": "Every sign but Leo is Vashya to the human signs, and the watery signs are their food. Every sign but Scorpio is Vashya to Leo.",
+     "hi": "सिंह को छोड़ सभी राशियाँ मनुष्य राशियों की वश्य हैं, और जलचर राशियाँ उनका भक्ष्य हैं। वृश्चिक को छोड़ सभी राशियाँ सिंह की वश्य हैं।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "24": {
+    "citation": "Muhūrta Cintāmaṇi 6.24",
+    "verse": 24,
+    "page": 162,
+    "sanskrit": {
+     "verse": 24,
+     "page": 246
+    },
+    "gist": {
+     "en": "Count from the girl's Nakshatr to the boy's, and back, and divide each count by 9. A remainder of 3, 5 or 7 is inauspicious.",
+     "hi": "कन्या के नक्षत्र से वर के नक्षत्र तक गिनें, और उलटे भी, फिर हर गिनती को 9 से भाग दें। शेष 3, 5 या 7 अशुभ है।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "25": {
+    "citation": "Muhūrta Cintāmaṇi 6.25",
+    "verse": 25,
+    "page": 163,
+    "sanskrit": {
+     "verse": 25,
+     "page": 247
+    },
+    "gist": {
+     "en": "Each Nakshatr has a Yoni, an animal. Two Nakshatrs share each animal.",
+     "hi": "हर नक्षत्र की एक योनि है, एक पशु। हर पशु दो नक्षत्रों का है।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "26": {
+    "citation": "Muhūrta Cintāmaṇi 6.26",
+    "verse": 26,
+    "page": 163,
+    "sanskrit": {
+     "verse": 26,
+     "page": 247
+    },
+    "gist": {
+     "en": "The two animals named in each quarter of the verse are great enemies. Such a pair should be left out.",
+     "hi": "श्लोक के हर चरण में आए दो पशु आपस में महावैरी हैं। ऐसी जोड़ी छोड़ देनी चाहिए।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "27": {
+    "citation": "Muhūrta Cintāmaṇi 6.27",
+    "verse": 27,
+    "page": 165,
+    "sanskrit": {
+     "verse": 27,
+     "page": 248
+    },
+    "gist": {
+     "en": "The friends, neutrals and enemies of the Sun, the Moon, Mars and Mercury.",
+     "hi": "सूर्य, चंद्र, मंगल और बुध के मित्र, सम और शत्रु।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "28": {
+    "citation": "Muhūrta Cintāmaṇi 6.28",
+    "verse": 28,
+    "page": 166,
+    "sanskrit": {
+     "verse": 28,
+     "page": 248
+    },
+    "gist": {
+     "en": "The friends, neutrals and enemies of Jupiter, Venus and Saturn.",
+     "hi": "गुरु, शुक्र और शनि के मित्र, सम और शत्रु।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "29": {
+    "citation": "Muhūrta Cintāmaṇi 6.29",
+    "verse": 29,
+    "page": 168,
+    "sanskrit": {
+     "verse": 29,
+     "page": 249
+    },
+    "gist": {
+     "en": "The Nakshatrs are grouped into three Ganas: Rakshasa, Manushya and Deva.",
+     "hi": "नक्षत्र तीन गणों में बँटे हैं: राक्षस, मनुष्य और देव।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "30": {
+    "citation": "Muhūrta Cintāmaṇi 6.30",
+    "verse": 30,
+    "page": 168,
+    "sanskrit": {
+     "verse": 30,
+     "page": 249
+    },
+    "gist": {
+     "en": "The same Gana brings great love. Deva with Manushya brings middling love. Rakshasa with Manushya brings death. Deva with Rakshasa brings quarrels.",
+     "hi": "एक ही गण से बहुत प्रेम होता है। देव और मनुष्य से मध्यम प्रेम। राक्षस और मनुष्य से मृत्यु। देव और राक्षस से कलह।"
+    },
+    "sensitive": true,
+    "confidence": "page_image"
+   },
+   "31": {
+    "citation": "Muhūrta Cintāmaṇi 6.31",
+    "verse": 31,
+    "page": 169,
+    "sanskrit": {
+     "verse": 31,
+     "page": 251
+    },
+    "gist": {
+     "en": "Moon signs sixth and eighth from each other bring death. Fifth and ninth bring loss of children. Second and twelfth bring poverty. Other places bring happiness.",
+     "hi": "जन्म राशियाँ आपस में छठी आठवीं हों तो मृत्यु। पाँचवीं नौवीं हों तो संतान की हानि। दूसरी बारहवीं हों तो निर्धनता। अन्य स्थानों में सुख।"
+    },
+    "sensitive": true,
+    "confidence": "page_image"
+   },
+   "32": {
+    "citation": "Muhūrta Cintāmaṇi 6.32",
+    "verse": 32,
+    "page": 171,
+    "sanskrit": {
+     "verse": 32,
+     "page": 251
+    },
+    "gist": {
+     "en": "A bad Bhakoot is removed in five ways. The sign lords are one planet, or friends. The Navamsha lords are strong friends. The Tara is good. The bride's sign is Vashya to the groom's. In each case the Nadi must be clean.",
+     "hi": "दुष्ट भकूट पाँच तरह से दूर होता है। राशि स्वामी एक ग्रह हों, या मित्र हों। नवांश स्वामी बली मित्र हों। तारा शुभ हो। वधू की राशि वर की राशि की वश्य हो। हर स्थिति में नाड़ी शुद्ध होनी चाहिए।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "33": {
+    "citation": "Muhūrta Cintāmaṇi 6.33",
+    "verse": 33,
+    "page": 173,
+    "sanskrit": {
+     "verse": 33,
+     "page": 257
+    },
+    "gist": {
+     "en": "Friendship of the sign lords, or of the Navamsha lords, removes the Gana defect. A good Bhakoot removes the defect of enmity between the lords. Friendship of the lords removes a bad Bhakoot.",
+     "hi": "राशि स्वामियों की, या नवांश स्वामियों की मैत्री गण दोष दूर करती है। शुभ भकूट ग्रह शत्रुता का दोष दूर करता है। ग्रह मैत्री दुष्ट भकूट दूर करती है।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   },
+   "34": {
+    "citation": "Muhūrta Cintāmaṇi 6.34",
+    "verse": 34,
+    "page": 173,
+    "sanskrit": {
+     "verse": 34,
+     "page": 257
+    },
+    "gist": {
+     "en": "The Nakshatrs are grouped into three Nadis. The same Nadi for both is inauspicious. Both in the middle Nadi brings death.",
+     "hi": "नक्षत्र तीन नाड़ियों में बँटे हैं। दोनों की एक नाड़ी अशुभ है। दोनों मध्य नाड़ी में हों तो मृत्यु।"
+    },
+    "sensitive": true,
+    "confidence": "page_image"
+   },
+   "37": {
+    "citation": "Muhūrta Cintāmaṇi 6.37",
+    "verse": 37,
+    "page": 176,
+    "sanskrit": {
+     "verse": 36,
+     "page": 261
+    },
+    "gist": {
+     "en": "With one Moon sign and two Nakshatrs, or one Nakshatr and two signs, there is no Nadi or Gana defect. With one Nakshatr in two different Padas, it is also auspicious.",
+     "hi": "राशि एक हो और नक्षत्र दो, या नक्षत्र एक हो और राशियाँ दो, तो नाड़ी और गण दोष नहीं। नक्षत्र एक हो पर चरण अलग हों, तो भी शुभ।"
+    },
+    "sensitive": false,
+    "confidence": "page_image"
+   }
+  },
+  "notes": {
+   "points": {
+    "page": 156,
+    "en": "The translator gives each Koota its points: Varna 1, Vashya 2, Tara 3, Yoni 4, Graha-maitri 5, Gana 6, Bhakoot 7, Nadi 8. That is 36 in all.",
+    "hi": "अनुवादक हर कूट के गुण देते हैं: वर्ण 1, वश्य 2, तारा 3, योनि 4, ग्रह मैत्री 5, गण 6, भकूट 7, नाड़ी 8। कुल 36।"
+   },
+   "bands": {
+    "page": 157,
+    "en": "The translator quotes Jyotirnibandha: 16 or fewer is not suitable, 17 to 20 middling, 21 to 31 excellent, 31 to 36 most excellent.",
+    "hi": "अनुवादक ज्योतिर्निबंध से बताते हैं: 16 या कम उचित नहीं, 17 से 20 मध्यम, 21 से 31 उत्तम, 31 से 36 अति उत्तम।"
+   },
+   "bands_bad_bhakoot": {
+    "page": 157,
+    "en": "With a bad Bhakoot the same quotation sets higher bars: up to 20 inauspicious, 21 to 25 middling, 26 to 30 excellent, 30 to 36 most excellent.",
+    "hi": "दुष्ट भकूट हो तो वही उद्धरण ऊँची सीमा रखता है: 20 तक अशुभ, 21 से 25 मध्यम, 26 से 30 उत्तम, 30 से 36 अति उत्तम।"
+   },
+   "varna": {
+    "page": 157,
+    "en": "The translator scores 1 when the groom's Varna is the same as the bride's or higher, and 0 otherwise.",
+    "hi": "अनुवादक के अनुसार वर का वर्ण वधू के बराबर या ऊँचा हो तो 1 गुण, नहीं तो 0।"
+   },
+   "varna_lords": {
+    "page": 158,
+    "en": "The translator adds that the Varna defect is removed when the groom's sign lord has a higher Varna than the bride's sign lord.",
+    "hi": "अनुवादक जोड़ते हैं कि वर की राशि के स्वामी का वर्ण वधू की राशि के स्वामी से ऊँचा हो तो वर्ण दोष दूर होता है।"
+   },
+   "vashya": {
+    "page": 160,
+    "en": "The translator's point table uses five Vashya classes, taken, he says, from another book.",
+    "hi": "अनुवादक की गुण सारणी पाँच वश्य वर्गों पर है, जो उनके अनुसार किसी अन्य ग्रंथ से है।"
+   },
+   "tara": {
+    "page": 162,
+    "en": "The translator scores 3 when both counts are auspicious, 1½ when one is, and 0 when neither is.",
+    "hi": "अनुवादक के अनुसार दोनों गिनतियाँ शुभ हों तो 3, एक शुभ हो तो 1½, कोई नहीं तो 0।"
+   },
+   "yoni": {
+    "page": 164,
+    "en": "The translator scores great enemies 0, enemies 1, neutrals 2, friends 3 and the same Yoni 4.",
+    "hi": "अनुवादक के अनुसार महावैर 0, वैर 1, उदासीन 2, मित्र 3 और एक ही योनि 4।"
+   },
+   "maitri": {
+    "page": 168,
+    "en": "The translator's note gives 5 for one lord or two friends, and 4 for friend and neutral. It gives 3 for two neutrals, 2 for friend and enemy, and 0 for neutral and enemy.",
+    "hi": "अनुवादक की टिप्पणी: स्वामी एक हो या दोनों मित्र तो 5, मित्र और सम 4, दोनों सम 3, मित्र और शत्रु 2, सम और शत्रु 0।"
+   },
+   "maitri_navamsa": {
+    "page": 167,
+    "en": "The translator adds that the Maitri defect is cancelled when the lords of the two Moons' Navamshas are friends.",
+    "hi": "अनुवादक जोड़ते हैं कि दोनों चंद्र के नवांश स्वामी मित्र हों तो मैत्री दोष मिट जाता है।"
+   },
+   "gana": {
+    "page": 169,
+    "en": "The translator's Gana table gives 6, 5, 1 or 0 by the two Ganas.",
+    "hi": "अनुवादक की गण सारणी दोनों गणों के अनुसार 6, 5, 1 या 0 देती है।"
+   },
+   "bhakoot": {
+    "page": 170,
+    "en": "The translator gives Bhakoot 7 points, and 0 when the distance is a bad one.",
+    "hi": "अनुवादक भकूट को 7 गुण देते हैं, और दुष्ट दूरी पर 0।"
+   },
+   "nadi": {
+    "page": 174,
+    "en": "The translator gives Nadi 8 points, and 0 when both are in the same Nadi.",
+    "hi": "अनुवादक नाड़ी को 8 गुण देते हैं, और एक ही नाड़ी पर 0।"
+   }
+  },
+  "silent": {
+   "en": "This text does not discuss Mangal dosh, Rajju, Mahendra, Stree-Deergha or the South Indian Poruthams.",
+   "hi": "यह ग्रंथ मंगल दोष, रज्जु, माहेंद्र, स्त्री दीर्घ या दक्षिण भारत के पोरुत्तम की चर्चा नहीं करता।"
+  },
+  "kootas": [
+   {
+    "key": "varna",
+    "points": 1,
+    "verses": [
+     22
+    ]
+   },
+   {
+    "key": "vashya",
+    "points": 2,
+    "verses": [
+     23
+    ]
+   },
+   {
+    "key": "tara",
+    "points": 3,
+    "verses": [
+     24
+    ]
+   },
+   {
+    "key": "yoni",
+    "points": 4,
+    "verses": [
+     25,
+     26
+    ]
+   },
+   {
+    "key": "maitri",
+    "points": 5,
+    "verses": [
+     27,
+     28
+    ]
+   },
+   {
+    "key": "gana",
+    "points": 6,
+    "verses": [
+     29,
+     30
+    ]
+   },
+   {
+    "key": "bhakoot",
+    "points": 7,
+    "verses": [
+     31
+    ]
+   },
+   {
+    "key": "nadi",
+    "points": 8,
+    "verses": [
+     34
+    ]
+   }
+  ],
+  "names": {
+   "varna": {
+    "en": "Varna",
+    "hi": "वर्ण"
+   },
+   "vashya": {
+    "en": "Vashya",
+    "hi": "वश्य"
+   },
+   "tara": {
+    "en": "Tara",
+    "hi": "तारा"
+   },
+   "yoni": {
+    "en": "Yoni",
+    "hi": "योनि"
+   },
+   "maitri": {
+    "en": "Graha-maitri",
+    "hi": "ग्रह मैत्री"
+   },
+   "gana": {
+    "en": "Gana",
+    "hi": "गण"
+   },
+   "bhakoot": {
+    "en": "Bhakoot",
+    "hi": "भकूट"
+   },
+   "nadi": {
+    "en": "Nadi",
+    "hi": "नाड़ी"
+   }
+  },
+  "class_names": {
+   "brahmin": [
+    "Brahmin",
+    "ब्राह्मण"
+   ],
+   "kshatriya": [
+    "Kshatriya",
+    "क्षत्रिय"
+   ],
+   "vaishya": [
+    "Vaishya",
+    "वैश्य"
+   ],
+   "shudra": [
+    "Shudra",
+    "शूद्र"
+   ],
+   "chatushpada": [
+    "Chatushpada",
+    "चतुष्पद"
+   ],
+   "nara": [
+    "Nara",
+    "नर"
+   ],
+   "jalachara": [
+    "Jalachara",
+    "जलचर"
+   ],
+   "banachara": [
+    "Banachara",
+    "वनचर"
+   ],
+   "keeta": [
+    "Keeta",
+    "कीट"
+   ],
+   "ashwa": [
+    "Ashwa",
+    "अश्व"
+   ],
+   "gaja": [
+    "Gaja",
+    "गज"
+   ],
+   "mesha": [
+    "Mesha",
+    "मेष"
+   ],
+   "sarpa": [
+    "Sarpa",
+    "सर्प"
+   ],
+   "swana": [
+    "Swana",
+    "श्वान"
+   ],
+   "marjara": [
+    "Marjara",
+    "मार्जार"
+   ],
+   "mushaka": [
+    "Mushaka",
+    "मूषक"
+   ],
+   "gau": [
+    "Gau",
+    "गौ"
+   ],
+   "mahisha": [
+    "Mahisha",
+    "महिष"
+   ],
+   "vyaghra": [
+    "Vyaghra",
+    "व्याघ्र"
+   ],
+   "mriga": [
+    "Mriga",
+    "मृग"
+   ],
+   "vanara": [
+    "Vanara",
+    "वानर"
+   ],
+   "nakula": [
+    "Nakula",
+    "नकुल"
+   ],
+   "singha": [
+    "Singha",
+    "सिंह"
+   ],
+   "deva": [
+    "Deva",
+    "देव"
+   ],
+   "manushya": [
+    "Manushya",
+    "मनुष्य"
+   ],
+   "rakshasa": [
+    "Rakshasa",
+    "राक्षस"
+   ],
+   "adi": [
+    "Adi",
+    "आदि"
+   ],
+   "madhya": [
+    "Madhya",
+    "मध्य"
+   ],
+   "antya": [
+    "Antya",
+    "अंत्य"
+   ]
+  }
+ }
+}

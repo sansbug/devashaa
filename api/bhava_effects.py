@@ -42,8 +42,11 @@ WHAT IS NOT REGISTERED, and why (so an absence is not "fixed" later):
     the translator's NOTES on p.144, and the Notes are not used as text.
   * ch.17 vv.3-5 — harm to a RELATIVE named through the table of ch.32, joined to
     a limb table for the native.
-  * ch.23 v.9 — "will go to hell": a fate after death (CLAUDE.md rule 2, no fear).
-    Ask the owner before registering it. vv.7-8 are general rules, not chart tests.
+  * ch.23 vv.7-8 are general rules, not chart tests.
+
+SHOWN ONLY ON REQUEST: ch.23 v.9 ("will go to hell", a fate after death). Owner,
+2026-12-14: "Show on request". The verse carries `sensitive: True`; the page lists it
+with its reference and shows it whole only when the reader asks.
 
 HOW A CONDITION IS READ (the same definitions throughout):
   * houses are whole-sign from the lagna; "angle" = 1/4/7/10, "trine" = 1/5/9;
@@ -675,6 +678,18 @@ def v23_5_6(c):
     return []
 
 
+def v23_9(c):
+    out = []
+    four = ("rahu", "mars", "saturn", "sun")
+    if all(c.house.get(g) == 12 for g in four):
+        out.append(C(ADV, list(four), w_in(list(four), 12)))
+    l = c.lord(12)
+    if l != "sun" and "sun" in c.rasi and c.rasi[l] == c.rasi["sun"]:
+        out.append(C(ADV, [l, "sun"], (f"your 12th lord, {_g(l)}, is with {_g('sun')}",
+                                       f"आपके बारहवें भाव के स्वामी {_g(l)} {_g('sun')} के साथ हैं")))
+    return out
+
+
 def v23_10(c):
     l = c.lord(12); bo = c.ben(c.occ(12))
     if not bo:
@@ -791,8 +806,8 @@ def v22_8(c):
     return []
 
 
-def _V(ch, verse, pages, house, fn, text, *notes):
-    return {"chapter": ch, "verse": verse, "house": house, "fn": fn, "text": text,
+def _V(ch, verse, pages, house, fn, text, *notes, sensitive=False):
+    return {"chapter": ch, "verse": verse, "house": house, "fn": fn, "text": text, "sensitive": sensitive,
             "citation": f"BPHS I ch.{ch} v{'v' if '-' in verse else ''}.{verse} ({'pp' if '-' in pages else 'p'}.{pages})",
             "notes": {"en": [n[0] for n in notes], "hi": [n[1] for n in notes]}}
 
@@ -861,6 +876,7 @@ VERSES = [
     _V(22, "11", "185", 11, v22_11, "There will be no gains in spite of numerous efforts if the 11th lord is in fall, in combustion or be in the 6th/8th/12th with a malefic.", N_COMBUST),
     _V(23, "1-4", "186", 12, v23_1_4, "O Brahmin, now I tell you about the effects of the 12th house. There will be expenses on good accounts if the 12th lord is with a benefic, or be in own house or be exalted or if a benefic occupies the 12th. One will own beautiful houses and beds and be endowed with superior scented articles and pleasures if the Moon happens to be the 12th lord and be exalted or be in own sign/Navamsa or in the 11th/9th/5th in Rasi/Navamsa. The said native will live with rich clothes, and ornaments, be learned and lordly.", N_NAVAMSA),
     _V(23, "5-6", "186", 12, v23_5_6, "And if the 12th lord is in the 6th/8th or be in enemy's Navamsa, debilitation Navamsa or in 8th in Navamsa, one will be devoid of happiness from wife, be troubled by expenses and deprived of general happiness. If he be in an angle/trine, the native will beget a spouse.", N_NAVAMSA),
+    _V(23, "9", "187", 12, v23_9, "If Rahu is in the 12th along with Mars, Saturn and the Sun, the native will go to hell. Similar effect will occur if the 12th lord is with the Sun.", sensitive=True),
     _V(23, "10", "188", 12, v23_10, "If there is a benefic in the 12th while its lord is exalted or is conjunct or aspected by a benefic, one will attain final emancipation.", N_FULL),
     _V(23, "11", "188", 12, v23_11, "One will wander from country to country if the 12th lord and 12th house are with malefics and be in aspect to malefics.", N_FULL),
     _V(23, "12", "188", 12, v23_12, "One will move in his own country if the 12th lord and 12th house are with benefics and be in aspect to benefics.", N_FULL),
@@ -882,5 +898,7 @@ def evaluate(positions: dict, lagna: int, moon_waxing=None) -> dict:
         if clauses:
             matches.append({"chapter": v["chapter"], "verse": v["verse"], "house": v["house"],
                             "citation": v["citation"], "text": v["text"], "clauses": clauses, "notes": v["notes"],
-                            "dated": any(cl.get("age") for cl in clauses)})
+                            "dated": any(cl.get("age") for cl in clauses),
+                            # shown whole, and only when the reader asks
+                            "sensitive": bool(v.get("sensitive"))})
     return {"source": SOURCE, "registered": len(VERSES), "matches": matches, "errors": errors}

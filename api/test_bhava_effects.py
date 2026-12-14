@@ -24,7 +24,7 @@ def got(res):
 
 
 print("The registry:")
-check("67 verses are registered (54 + the 9 dated ones of 2026-11-27 + ch.13 vv.8-10, 12 of 2026-12-14)", len(B.VERSES) == 67, str(len(B.VERSES)))
+check("68 verses are registered (54 + the 9 dated ones of 2026-11-27 + ch.13 vv.8-10, 12 and ch.23 v.9 of 2026-12-14)", len(B.VERSES) == 68, str(len(B.VERSES)))
 check("every verse has its text, a locus with a printed page, and a house",
       all(v["text"] and re.search(r"BPHS I ch\.\d+ vv?\.[\d-]+ \(pp?\.[\d-]+\)", v["citation"]) and 1 <= v["house"] <= 12 for v in B.VERSES))
 check("ch.19 (longevity) is not registered", not any(v["chapter"] == 19 for v in B.VERSES))
@@ -76,6 +76,7 @@ r = B.evaluate(pos(**{**base, "sun": (CANCER, 5), "moon": (SAG, 9), "saturn": (S
 check("ch.15 v.8: the four-planet yoga", "15.8" in got(r))
 check("…and it does not fire on the base chart", "15.8" not in got(B.evaluate(pos(**base), ARIES, moon_waxing=True)))
 
+base_got0 = got(B.evaluate(pos(**base), ARIES, moon_waxing=True))
 print("\nch.13 vv.8-12 (the 2nd house; Aries: 2nd lord Venus, 11th lord Saturn):")
 owner = B.evaluate(pos(sun=(GEMINI, 10), moon=(CAP, 3), mars=(ARIES, 2), mercury=(TAURUS, 21), jupiter=(PISCES, 27),
                        venus=(CANCER, 25), saturn=(GEMINI, 26), rahu=(SCORPIO, 8), ketu=(TAURUS, 8)), AQU, moon_waxing=False)
@@ -98,6 +99,19 @@ r = B.evaluate(pos(**{**base, "jupiter": (AQU, 5), "venus": (TAURUS, 9), "mercur
 check("v.9: Jupiter 11th, Venus 2nd, a benefic in the 12th, the 2nd lord with a benefic", "13.9" in got(r))
 r = B.evaluate(pos(**{**base, "jupiter": (AQU, 5), "venus": (TAURUS, 9)}), ARIES, moon_waxing=True)
 check("v.9 needs the benefic in the 12th", "13.9" not in got(r))
+
+print("\nch.23 v.9 (shown only on request):")
+check("it is the one verse marked sensitive", [f"{v['chapter']}.{v['verse']}" for v in B.VERSES if v["sensitive"]] == ["23.9"])
+m = next((m for m in owner["matches"] if m["chapter"] == 23 and m["verse"] == "9"), None)
+check("the 12th lord with the Sun meets it, and the match is marked sensitive (Saturn with the Sun, Aquarius rising)",
+      bool(m) and m["sensitive"] is True and m["clauses"][0]["grahas"] == ["saturn", "sun"])
+check("no other match is marked sensitive", all(not x["sensitive"] for x in owner["matches"] if x is not m))
+check("it does not fire on the base chart (Aries: the 12th lord Jupiter is apart from the Sun)", "23.9" not in base_got0)
+r = B.evaluate(pos(**{**base, "rahu": (PISCES, 5), "ketu": (VIRGO, 5), "mars": (PISCES, 9), "saturn": (PISCES, 12), "sun": (PISCES, 20)}),
+               ARIES, moon_waxing=True)
+check("Rahu, Mars, Saturn and the Sun in the 12th meet it", "23.9" in got(r))
+r = B.evaluate(pos(**{**base, "sun": (LEO, 5)}), VIRGO, moon_waxing=True)
+check("the Sun as the 12th lord is not with itself", "23.9" not in got(r))
 
 print("\nDated verses (each fires on its own condition, carries its age, and not on the base chart):")
 base_got = got(B.evaluate(pos(**base), ARIES, moon_waxing=True))

@@ -275,7 +275,8 @@ its source beside it:
     against the page images (the Sastri PDF is mixed-raster and nothing here can render it —
     no poppler / PyMuPDF) nor adversarially verified like the seven-graha entries.
   - The running daśā lords' findings carry BPHS Vol II ch.47 vv.5-6 (`dasha.verdicts`).
-  - `api/bhava_effects.py` — BPHS chs 12, 14–18, 20–23 (and ch.13 vv.8-12): 67 verses read from the PAGE IMAGES,
+  - `api/bhava_effects.py` — BPHS chs 12, 14–18, 20–23 (and ch.13 vv.8-12): 68 verses read from the PAGE IMAGES
+    (ch.23 v.9, "will go to hell", is `sensitive`: owner 2026-12-14 "Show on request"),
     each matched on its own condition and returned whole with the clause that fired and a
     "why it applies" line in EN + HI (`analysis.bhava_effects`; graha names travel as
     `{g:key}` placeholders the page fills). Its docstring is the register of what is NOT

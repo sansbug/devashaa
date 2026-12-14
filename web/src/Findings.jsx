@@ -50,7 +50,7 @@ export function Passage({ t, L, refs }) {
         ? <blockquote>{body}</blockquote>
         : (
           <p className="fd-held">
-            {W('This passage matches your chart. Part of it speaks of a death, a lifespan, a bereavement or a partner’s fidelity, so it is not shown unasked. It is an old text’s statement about a placement, not a forecast for you.', 'यह पाठ आपकी कुंडली पर लागू होता है। इसका एक अंश मृत्यु, आयु, वियोग या जीवनसाथी की निष्ठा की बात करता है, इसलिए बिना पूछे नहीं दिखाया जाता। यह एक पुराने ग्रंथ का एक स्थिति पर कथन है, आपके लिए भविष्यवाणी नहीं।')}
+            {W('This passage matches your chart. Part of it speaks of a death, a lifespan, a bereavement, a partner’s fidelity or a fate after death. It is not shown unasked. It is an old text’s statement about a placement, not a forecast for you.', 'यह पाठ आपकी कुंडली पर लागू होता है। इसका एक अंश मृत्यु, आयु, वियोग, जीवनसाथी की निष्ठा या मृत्यु के बाद की गति की बात करता है, इसलिए बिना पूछे नहीं दिखाया जाता। यह एक पुराने ग्रंथ का एक स्थिति पर कथन है, आपके लिए भविष्यवाणी नहीं।')}
             {t.full && <> <button type="button" className="sv-link" onClick={() => setAsked(true)}>{W('Show the whole passage', 'पूरा पाठ दिखाएँ')}</button></>}
           </p>
         )}

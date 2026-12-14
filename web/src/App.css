@@ -3153,14 +3153,15 @@ html[data-refs="1"] .cl-src-plain { display: none; }
 .dk-order button { border: 0; background: transparent; color: var(--on-accent); font: inherit; font-size: .68rem; padding: .18rem .5rem; cursor: pointer; white-space: nowrap; }
 .dk-order button.on { background: var(--on-accent); color: var(--accent); font-weight: 600; }
 .dk-pos { font-size: .72rem; }
-.dk-pos th { padding: .3rem .24rem; font-size: .66rem; text-transform: none; letter-spacing: 0; white-space: normal; line-height: 1.15; }
-.dk-pos td { padding: .24rem; line-height: 1.25; }
-.dk-pos .dk-en { display: block; font-size: .62rem; }
+.dk-pos th { padding: .2rem .24rem; font-size: .66rem; text-transform: none; letter-spacing: 0; white-space: normal; line-height: 1.1; }
+.dk-pos td { padding: .12rem .24rem; line-height: 1.15; }
+.dk-pos .dk-en { display: block; font-size: .58rem; }
 .dk-pos .dk-planet { gap: .3rem; }
 .dk-pos .dk-h { font-weight: var(--strong-weight, 600); }
 .dk-pos .dk-empty td { color: var(--dim); }
-.dk-nak { font-weight: var(--strong-weight, 600); white-space: normal; }
-.dk-nak small { display: block; font-size: .62rem; font-weight: 400; }
+/* owner 2026-12-13: compact. The name stays on one line, so a row is two lines at most. */
+.dk-nak { font-weight: var(--strong-weight, 600); white-space: nowrap; }
+.dk-nak small { display: block; font-size: .58rem; font-weight: 400; }
 .dk-nak.good { color: var(--ok-ink); }
 .dk-nak.hard { color: var(--err-ink); }
 :root[data-theme='tulasi'] .dk-nak.hard, :root[data-theme='blossom'] .dk-nak.hard { color: #b0131e; } /* their --err-ink is brick, and this must read red */
@@ -3173,7 +3174,8 @@ html[data-refs="1"] .cl-src-plain { display: none; }
   .dk-body:has(> .dk-pos) { padding-left: .3rem; padding-right: .3rem; }
   .dk-pos { font-size: .64rem; }
   .dk-pos th { font-size: .6rem; padding: .24rem .12rem; }
-  .dk-pos td { padding: .2rem .12rem; }
+  .dk-pos td { padding: .14rem .12rem; }
+  .dk-nak { white-space: normal; }
   .dk-pos .gbub { display: none; }
   .dk-pos .dk-en, .dk-nak small { font-size: .56rem; }
 }

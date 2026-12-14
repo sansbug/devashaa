@@ -135,6 +135,9 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     ...((cls.house_readings || []).filter((r) => r.graha === k && r.house === h).flatMap((r) => (r.sources || []).map((src) => ({ src, on: 'house' })))),
     ...((cls.readings || []).filter((r) => r.graha === k && r.sign === s).flatMap((r) => (r.sources || []).map((src) => ({ src, on: 'sign' })))),
   ]
+  /** Registered passages on a graha in its sign aspected by another graha (a full aspect by sign). */
+  const aspectVerses = (k) => (cls.aspect_readings || []).filter((r) => r.graha === k)
+    .flatMap((r) => (r.sources || []).map((src) => ({ src, by: r.aspector, sign: r.sign, n: r.house_from })))
   /** One passage, as the finding carries it. `says` is null when the passage is SENSITIVE. */
   const passage = ({ says, source, cite, kind, applies, house, flag }) => ({
     ...(house ? { house } : {}),
@@ -366,6 +369,16 @@ export function buildFindings(chart, namer = makeNamer('common')) {
         applies: both((l) => (on === 'house'
           ? (l === 'hi' ? `${nm(l, k)} आपके ${HI_ORD[h]} भाव में हैं।` : `${nm(l, k)} is in your ${EN_ORD(h)} house.`)
           : (l === 'hi' ? `${nm(l, k)} ${sign(l, x.rasi)} राशि में हैं।` : `${nm(l, k)} is in ${sign(l, x.rasi)}.`))),
+      }))
+    }
+    // the same texts on this graha in its sign, aspected by another graha
+    for (const { src, by, sign: sg, n } of aspectVerses(k)) {
+      if (!src || !src.gist) continue
+      texts.push(passage({
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
+        applies: both((l) => (l === 'hi'
+          ? `${nm(l, k)} ${sign(l, sg)} राशि में हैं। ${nm(l, by)} की पूर्ण दृष्टि उन पर है, अपने स्थान से ${HI_ORD[n]} स्थान पर।`
+          : `${nm(l, k)} is in ${sign(l, sg)}. ${nm(l, by)} casts a full aspect on it, on the ${EN_ORD(n)} sign from its own place.`)),
       }))
     }
 

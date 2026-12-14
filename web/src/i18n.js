@@ -65,7 +65,10 @@ const MANUAL = {
 
   // ── classical concordance panel ───────────────────────────────────────────
   'classical.plainName': { en: 'Classical reading', hi: 'शास्त्रीय पाठ' },
-  'classical.held': { en: 'This passage speaks of a death, a short life or the loss of a loved one. It is shown whole, and only when you ask.', hi: 'यह पाठ मृत्यु, अल्प आयु या किसी प्रिय के वियोग की बात करता है। यह पूरा दिखाया जाता है, और केवल आपके कहने पर।' },
+  'classical.held': { en: 'This passage speaks of a death, a loss in the family or conduct in marriage. It is shown whole, and only when you ask.', hi: 'यह पाठ मृत्यु, परिवार में किसी के वियोग या दांपत्य के आचरण की बात करता है। यह पूरा दिखाया जाता है, और केवल आपके कहने पर।' },
+  'classical.aspectTitle': { en: 'A planet aspected by another', hi: 'ग्रह पर दूसरे ग्रह की दृष्टि' },
+  'classical.aspectedBy': { en: 'aspected by', hi: 'पर दृष्टि:' },
+  'classical.moonAspectLead': { en: 'The text adds a condition for the Moon.', hi: 'ग्रंथ चंद्र के लिए एक शर्त जोड़ता है।' },
   'classical.showWhole': { en: 'Show the whole passage', hi: 'पूरा पाठ दिखाएँ' },
   'classical.caveatLead': { en: 'One of these texts adds a rule of its own.', hi: 'इनमें से एक ग्रंथ अपना एक नियम जोड़ता है।' },
   'classical.title': { en: 'Classical readings', hi: 'शास्त्रीय पाठ' },

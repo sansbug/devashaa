@@ -310,6 +310,15 @@ its source beside it:
     carries only what the translation prints. The text's own conditions travel as
     `classical.moon_sign_note` (29.13) and `classical.house_caveat` (21.47). ⚠ The house gists have
     no semicolon (they sit inside our sentences); the Moon-sign gists are split at theirs.
+  - `api/saravali_aspect_rules.py` — Sārāvalī chs 22-29 (Santhanam), the ASPECT verses, from the PAGE
+    IMAGES, 2026-12-14: each of the seven grahas in a sign (or in one lord's two signs), aspected by each
+    of the other six. 282 verses, one a cell (`ASPECTS[graha][signs][aspector]`). The chart test
+    (`aspects_for`) is strict: a FULL graha dṛṣṭi by sign (ch.26 vv.2-5); a conjunction is not an aspect;
+    no Rahu or Ketu. `classical.aspect_readings` (+ `aspect_note`, ours, and `moon_aspect_note`, 23.86)
+    feeds a third axis of the Classical panel and each planet's finding. An entry on a death, the loss or
+    lack of a parent, spouse or child, a spouse's character or adultery is `sensitive` and says why in its
+    `adaptation.note`: held until asked. ⚠ Not registered: 23.15, ch.24, the Notes. English gists only.
+    `test_saravali_aspects.py`. Checked against another program's citations for one chart: same verses.
 - References: Settings › References (off by default; the same `refs` switch as /references).
   Off — a passage carries NO attribution line at all (the owner asked for the "A classical
   text" label to go), no tier names and no reference list; on — everything is named. Either

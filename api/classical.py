@@ -13,6 +13,7 @@ sibling `*_hi` module (GIST_HI = {graha: {sign: hi}}); `lang='hi'` swaps them in
 string, falling back to English wherever a translation is missing.
 """
 import saravali_rules as sv
+import saravali_aspect_rules as sva
 
 _SOURCES = [sv]
 _HI = {}        # source id -> {graha: {sign: hi_gist}}
@@ -208,6 +209,23 @@ def _house_reading(module, graha: str, house: int, lang: str) -> dict | None:
     return out
 
 
+def _aspect_readings(positions: dict) -> list:
+    """Sārāvalī chs 22-29: a graha in a sign, aspected by another (a FULL aspect by sign)."""
+    out = []
+    for hit in sva.aspects_for(positions):
+        e = hit["entry"]
+        adapt = dict(e["adaptation"])
+        adapt["classes"] = _norm_classes(adapt.get("classes"))
+        src = {"source": sva.SOURCE, "citation": e["citation"], "gist": e["gist"],
+               "adaptation": adapt, "confidence": e["confidence"]}
+        if e.get("sensitive"):
+            # shown whole, and only on request
+            src["sensitive"] = True
+        out.append({"graha": hit["graha"], "sign": hit["sign"], "aspector": hit["aspector"],
+                    "from_sign": hit["from_sign"], "house_from": hit["house_from"], "sources": [src]})
+    return out
+
+
 def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
     """`positions` maps graha key -> {"rasi": int, ...}. Returns the classical
     concordance on two axes — planet-in-sign (`readings`) and, when ``lagna`` is
@@ -245,6 +263,10 @@ def build(positions: dict, lagna: int | None = None, lang: str = "en") -> dict:
         # Horā Sāra's own conditions on its two chapters (29.13 and 21.47), in our words.
         "moon_sign_note": getattr(hs, "MOON_SIGN_NOTE", None),
         "house_caveat": getattr(hs, "HOUSE_NOTE", None),
+        # Sārāvalī chs 22-29: each graha in its sign, aspected by another. English gists only so far.
+        "aspect_readings": _aspect_readings(positions),
+        "aspect_note": sva.ASPECT_NOTE.get(lang, sva.ASPECT_NOTE["en"]),
+        "moon_aspect_note": sva.MOON_NOTE,
     }
 
 

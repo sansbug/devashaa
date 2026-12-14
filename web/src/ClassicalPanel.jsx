@@ -8,6 +8,7 @@
  *   • planet-in-sign  (data.readings)       — Sārāvalī + Bṛhat Jātaka
  *   • planet-in-house (data.house_readings)  — Sārāvalī Ch.30 + Bṛhat Jātaka Ch.20
  *                                              + Phaladīpikā + Chamatkāra Cintāmaṇi
+ *   • planet aspected by planet (data.aspect_readings) — Sārāvalī chs 22-29
  */
 import { useState } from 'react'
 import Cite from './Cite.jsx'
@@ -72,7 +73,8 @@ export default function ClassicalPanel({ data, namer }) {
   const { t } = useLang()
   const signReadings = (data && !data.error && data.readings) || []
   const houseReadings = (data && !data.error && data.house_readings) || []
-  if (!signReadings.length && !houseReadings.length) return null
+  const aspectReadings = (data && !data.error && data.aspect_readings) || []
+  if (!signReadings.length && !houseReadings.length && !aspectReadings.length) return null
   return (
     <section className="table-panel classical-panel" id="rg-classical">
       <h3>{t('classical.title', 'Classical sources')}</h3>
@@ -103,6 +105,24 @@ export default function ClassicalPanel({ data, namer }) {
             <div className="cl-reading" key={`house-${r.graha}-${r.house}`}>
               <h4 className="cl-place">
                 {namer.grahaKey(r.graha)} · {t('classical.bhava', 'bhāva')} {r.house}
+              </h4>
+              {r.sources.map((s, i) => <SourceLine key={i} s={s} />)}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {aspectReadings.length > 0 && (
+        <div className="cl-house-axis">
+          <h4 className="cl-axis-title">{t('classical.aspectTitle', 'A planet aspected by another')}</h4>
+          {data.aspect_note && <p className="rc-note">{data.aspect_note}</p>}
+          {data.moon_aspect_note && aspectReadings.some((r) => r.graha === 'moon') && (
+            <p className="rc-note">{t('classical.moonAspectLead', 'The text adds a condition for the Moon.')} {data.moon_aspect_note.text} <span className="cl-src-name">({data.moon_aspect_note.citation})</span></p>
+          )}
+          {aspectReadings.map((r) => (
+            <div className="cl-reading" key={`asp-${r.graha}-${r.aspector}`}>
+              <h4 className="cl-place">
+                {namer.grahaKey(r.graha)} {t('classical.in', 'in')} {namer.rasiFull(r.sign)} · {t('classical.aspectedBy', 'aspected by')} {namer.grahaKey(r.aspector)}
               </h4>
               {r.sources.map((s, i) => <SourceLine key={i} s={s} />)}
             </div>

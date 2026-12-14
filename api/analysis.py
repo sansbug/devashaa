@@ -47,6 +47,7 @@ import bhava_phala as bhp
 import dhana_bhava
 import bhava_effects
 import phaladipika_lagna_rules
+import nakshatra_birth_rules
 import yogas as yg
 import classical
 import planet_matrix
@@ -439,6 +440,10 @@ def analyse(chart_positions, lagna, moon_waxing=None, lagna_d9=None, shadbala=No
     # The classical description of the rising sign and (Phaladīpikā 9.13) of the Moon's sign.
     try:
         out["character"] = phaladipika_lagna_rules.character(lagna, rasi_positions.get("moon"))
+        # The birth Nakshatr (the Moon's), by Bṛhat Jātaka ch.16 and Horā Sāra ch.28.
+        if "moon" in chart_positions and "longitude" in chart_positions["moon"]:
+            nk = int((chart_positions["moon"]["longitude"] % 360.0) // (360.0 / 27.0))
+            out["character"]["nakshatra"] = nakshatra_birth_rules.birth_nakshatra(min(nk, 26))
     except Exception as e:  # noqa: BLE001
         out["character"] = {"error": f"character failed: {e}"}
 

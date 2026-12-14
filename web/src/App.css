@@ -3857,3 +3857,10 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .bp-panel .bp-table th { text-align: left; font-weight: 400; color: var(--dim); text-transform: none; letter-spacing: 0; font-size: .74rem; width: 1%; white-space: nowrap; }
 .bp-panel .bp-table td { font-variant-numeric: tabular-nums; }
 .bp-panel .up-note { font-size: .7rem; margin: .15rem 0; }
+
+/* Nature and temperament: the numbered list (WhoCard) */
+.sv-who-lead { margin: 0 0 .5rem; }
+.sv-nat { margin: 0 0 .25rem; padding: .4rem .7rem .4rem 2.4rem; border-left: 3px solid var(--accent); background: var(--quote-bg); border-radius: 0 6px 6px 0; font-size: .84rem; line-height: 1.5; }
+.sv-who-more .sv-nat { border-left-color: var(--line); }
+.sv-nat li { padding-left: .15rem; }
+.sv-nat li::marker { color: var(--dim); font-variant-numeric: tabular-nums; }

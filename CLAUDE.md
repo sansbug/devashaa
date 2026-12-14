@@ -291,6 +291,15 @@ its source beside it:
     lists the registered Moon-in-sign readings. ⚠ confidence `ocr_text`, like the node
     verses. ⚠ The descriptions are shown WHOLE — these texts are often unflattering
     ("a doer of wrong in secret"); do not trim them into praise. English only so far.
+    The card is now a NUMBERED list, "Nature and temperament" (owner 2026-12-14, after Parashara's
+    Light's page of that name): `web/src/nature.js` splits each passage at its semicolons, one
+    clause a line, each text in its own block, nothing dropped (`node web/test_nature.mjs`). It
+    also carries the BIRTH NAKSHATR: `api/nakshatra_birth_rules.py` (Bṛhat Jātaka ch.16 and Horā
+    Sāra ch.28, both from the PAGE IMAGES; `analysis.character.nakshatra`; `test_nakshatra_birth.py`).
+    ⚠ The Bṛhat Jātaka scan lacks printed p.186 (Ashwini to Punarvasu): those seven are declared
+    missing, never filled. Three Horā Sāra verses name harm to a loved one: `sensitive`, shown
+    whole and only on request. ⚠ A dict of sources must travel under the key `source`: the
+    references-off scrub (`prose.py`) rewrites author names under any other key.
 - References: Settings › References (off by default; the same `refs` switch as /references).
   Off — a passage carries NO attribution line at all (the owner asked for the "A classical
   text" label to go), no tier names and no reference list; on — everything is named. Either

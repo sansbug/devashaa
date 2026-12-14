@@ -6,6 +6,7 @@
  * which daśā periods are current and when they end. Every reading, strength and
  * verdict stays in the full analysis, where it carries its source.
  */
+import { buildNature } from './nature.js'
 import { useEffect, useMemo, useState } from 'react'
 import { buildWalkthrough, HOUSE } from './walkthrough.js'
 import { useLang } from './LangContext.jsx'
@@ -226,39 +227,57 @@ export function HouseExplorer({ story, house, setHouse, onFull }) {
 export function WhoCard({ chart, namer, refs }) {
   const { lang } = useLang()
   const W = (en, hi) => (lang === 'hi' ? hi : en)
-  const a = chart.analysis && !chart.analysis.error ? chart.analysis : null
-  const ch = a && a.character && !a.character.error ? a.character : null
-  if (!ch || !ch.lagna) return null
-  const src = ch.source || {}
-  const attr = (e) => `${e.citation} — ${[src.author, src.translator && `tr. ${src.translator}`].filter(Boolean).join(', ')}`
+  const [asked, setAsked] = useState(() => new Set())
+  const nat = buildNature(chart, asked)
+  if (!nat) return null
   const sign = (i) => (namer.rasiFull ? namer.rasiFull(i) : namer.rasi(i))
-  // the other registered texts on the Moon in this sign (already in the payload's concordance)
-  const moonRows = ((a.classical && a.classical.readings) || []).filter((r) => r.graha === 'moon' && ch.moon && r.sign === ch.moon.sign).flatMap((r) => r.sources || [])
-  const same = ch.moon && ch.moon.sign === ch.lagna.sign
+  const moon = (chart.grahas || []).find((g) => g.key === 'moon')
+  const head = (g) => {
+    if (g.factor === 'lagna') return `${W('Your Lagn', 'आपका लग्न')}: ${sign(g.sign)}`
+    if (g.factor === 'moon') return `${W('Your Moon sign', 'आपकी चंद्र राशि')}: ${sign(g.sign)}`
+    const nk = moon && moon.nakshatra && namer.nakshatra ? namer.nakshatra(moon.nakshatra) : g.name
+    return `${W('Your birth Nakshatr', 'आपका जन्म नक्षत्र')}: ${nk}`
+  }
+  const open = (id) => setAsked((prev) => new Set(prev).add(id))
   return (
-    <section className="dk-card sv-who">
-      <h4 className="dk-head"><span>{W('Who you are, as the texts describe it', 'आप कैसे हैं, ग्रंथों के शब्दों में')}</span></h4>
+    <section className="dk-card sv-who" id="rg-nature">
+      <h4 className="dk-head"><span>{W('Nature and temperament, as the texts describe it', 'स्वभाव और प्रकृति, ग्रंथों के शब्दों में')}</span></h4>
       <div className="dk-body">
-        <div className="sv-who-block">
-          <h5>{W('Your ascendant', 'आपका लग्न')}: {sign(ch.lagna.sign)}</h5>
-          <blockquote>{ch.lagna.gist}</blockquote>
-          {refs && <p className="fd-attr"><b>{attr(ch.lagna)}</b><span>{W(' · our rendering of the passage', ' · पाठ का हमारा भावार्थ')}</span></p>}
-        </div>
-        {ch.moon && (
-          <div className="sv-who-block">
-            <h5>{W('Your Moon sign', 'आपकी चंद्र राशि')}: {sign(ch.moon.sign)}</h5>
-            {same
-              ? <p className="sv-note">{W('Your Moon is in your rising sign, so the same description applies twice over.', 'आपका चंद्र लग्न की ही राशि में है, इसलिए वही वर्णन दोहरा लागू होता है।')}</p>
-              : <blockquote>{ch.moon.gist}</blockquote>}
-            <p className="fd-attr">{refs && <b>{attr(ch.moon)} · </b>}<span>{W('The description of a rising sign is applied to the Moon’s sign as well.', 'लग्न की राशि का वर्णन चंद्र की राशि पर भी लागू किया जाता है।')}{refs && ch.moon.basis ? ` (${ch.moon.basis.citation})` : ''}</span></p>
-            {moonRows.map((r, i) => (
-              <div key={i} className="sv-who-more">
-                <blockquote>{r.gist}</blockquote>
-                {refs && <p className="fd-attr"><b>{`${r.citation} — ${[r.source && r.source.author, r.source && r.source.translator && `tr. ${r.source.translator}`].filter(Boolean).join(', ')}`}</b></p>}
+        <p className="sv-note sv-who-lead">
+          {W('Each numbered line is one clause of a classical passage. Nothing is left out.', 'हर क्रमांक वाली पंक्ति किसी शास्त्रीय पाठ का एक अंश है। कुछ भी छोड़ा नहीं गया है।')}
+        </p>
+        {nat.groups.map((g) => (
+          <div key={g.factor} className="sv-who-block">
+            <h5>{head(g)}</h5>
+            {g.factor === 'moon' && g.same && (
+              <p className="sv-note">{W('Your Moon is in your rising sign, so the description above applies twice over.', 'आपका चंद्र लग्न की ही राशि में है, इसलिए ऊपर का वर्णन दोहरा लागू होता है।')}</p>
+            )}
+            {g.blocks.map((b, bi) => (
+              <div key={b.id} className={bi ? 'sv-who-more' : undefined}>
+                {b.hidden ? (
+                  <p className="sv-note">
+                    {W('One passage here names harm to a loved one. It is shown only when you ask.', 'यहाँ एक पाठ किसी प्रियजन की हानि का उल्लेख करता है। यह केवल आपके कहने पर दिखाया जाता है।')}
+                    {' '}<button type="button" className="sv-link" onClick={() => open(b.id)}>{W('Show the whole passage', 'पूरा पाठ दिखाएँ')}</button>
+                  </p>
+                ) : (
+                  <ol className="sv-nat" start={b.lines.length ? b.lines[0].n : 1}>
+                    {b.lines.map((l) => <li key={l.n}>{l.text}</li>)}
+                  </ol>
+                )}
+                {refs && <p className="fd-attr"><b>{b.attr}</b><span>{W(' · our rendering of the passage', ' · पाठ का हमारा भावार्थ')}</span></p>}
+                {g.factor === 'moon' && b.id === 'moon' && (
+                  <p className="fd-attr"><span>{W('The description of a rising sign is applied to the Moon’s sign as well.', 'लग्न की राशि का वर्णन चंद्र की राशि पर भी लागू किया जाता है।')}{refs && g.basis ? ` (${g.basis.citation})` : ''}</span></p>
+                )}
               </div>
             ))}
+            {g.factor === 'nakshatra' && g.note && (
+              <p className="sv-note">{W('These results follow the strength of the Moon. A weak Moon gives faint traces of them.', 'ये फल चंद्र के बल के अनुसार मिलते हैं। निर्बल चंद्र में इनकी हल्की झलक ही मिलती है।')}{refs ? ` (${g.note.citation})` : ''}</p>
+            )}
+            {g.factor === 'nakshatra' && refs && g.missing.map((m, i) => (
+              <p key={i} className="sv-note">{W('Brihat Jataka has no entry here.', 'यहाँ बृहज्जातक की प्रविष्टि नहीं है।')} {m.reason}</p>
+            ))}
           </div>
-        )}
+        ))}
         <p className="sv-note sv-who-foot">
           {W('These are old texts describing a type of person by one factor each. They are shown whole, the unflattering with the flattering. They are not a verdict on you. The rest of the chart changes how much of each applies.',
             'ये पुराने ग्रंथ हैं जो एक-एक कारक से व्यक्ति के एक प्रकार का वर्णन करते हैं। इन्हें पूरा दिखाया गया है, अच्छा और अप्रिय दोनों। ये आप पर निर्णय नहीं हैं। कुंडली के बाकी कारक तय करते हैं कि इनमें से कितना लागू होता है।')}

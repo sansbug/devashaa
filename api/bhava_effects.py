@@ -1,7 +1,8 @@
 """
 BPHS Vol I chs 12, 14-18, 20-23 — the house-by-house "Effects of the Nth House"
 chapters (bhāva-phala), the verses whose own conditions can be tested from the
-rāśi chart. Ch.13 (2nd house) is in dhana_bhava.py.
+rāśi chart. Ch.13 (2nd house) vv.1-7 are in dhana_bhava.py; its vv.8-10 and 12 are here
+(read from the page images, printed pp.135-136, on 2026-12-14).
 
 Tier: sloka. The English is R. Santhanam's translation, read from the PAGE IMAGES
 (Ranjan Publications; printed page numbers in each citation; PDF page = printed
@@ -34,6 +35,15 @@ WHAT IS NOT REGISTERED, and why (so an absence is not "fixed" later):
     second edition.
   * Number-of-children / number-of-siblings counts, limb tables, twin and
     coiled-birth verses (chs 12.8-15, 14.4/7-13, 16.24-32).
+  * ch.13 v.11 — its one condition is a divisional dignity ("Paravatamsa").
+  * ch.15 vv.10-14, the closing line ("a benefic related to the 4th house (and to
+    its lord) …") — the verse does not say what "related" means. The four ways
+    often quoted (in the 4th, aspecting it, joined with or aspecting its lord) are
+    the translator's NOTES on p.144, and the Notes are not used as text.
+  * ch.17 vv.3-5 — harm to a RELATIVE named through the table of ch.32, joined to
+    a limb table for the native.
+  * ch.23 v.9 — "will go to hell": a fate after death (CLAUDE.md rule 2, no fear).
+    Ask the owner before registering it. vv.7-8 are general rules, not chart tests.
 
 HOW A CONDITION IS READ (the same definitions throughout):
   * houses are whole-sign from the lagna; "angle" = 1/4/7/10, "trine" = 1/5/9;
@@ -273,6 +283,39 @@ def v12_5_7(c):
     if k:
         out.append(C(FAV, k, (f"{_gs(k)} {'is' if len(k) == 1 else 'are'} in an angle from the ascendant", f"{_gs(k, True)} लग्न से केंद्र में हैं")))
     return out
+
+
+def v13_8(c):
+    l2, l11 = c.lord(2), c.lord(11)
+    if c.house[l2] in DUSTHANA and c.house[l11] in DUSTHANA and c.house.get("mars") == 11 and c.house.get("rahu") == 2:
+        parts = [w_lord_in(2, l2, c.house[l2])]
+        if l11 != l2:
+            parts.append(w_lord_in(11, l11, c.house[l11]))
+        return [C(ADV, [l2, l11, "mars", "rahu"], *parts, w_in(["mars"], 11), w_in(["rahu"], 2))]
+    return []
+
+
+def v13_9(c):
+    l2 = c.lord(2)
+    b12, bw = c.ben(c.occ(12)), c.ben(c.with_(l2))
+    if c.house.get("jupiter") == 11 and c.house.get("venus") == 2 and b12 and bw:
+        return [C(FAV, ["jupiter", "venus", l2, *b12, *bw], w_in(["jupiter"], 11), w_in(["venus"], 2),
+                  w_in(b12, 12), w_with(l2, bw))]
+    return []
+
+
+def v13_10(c):
+    l2 = c.lord(2)
+    if c.exalted(l2):
+        return [C(FAV, [l2], (f"your 2nd lord, {_g(l2)}, is exalted", f"आपके दूसरे भाव के स्वामी {_g(l2)} उच्च राशि में हैं"))]
+    if c.own(l2):
+        return [C(FAV, [l2], (f"your 2nd lord, {_g(l2)}, is in its own sign", f"आपके दूसरे भाव के स्वामी {_g(l2)} अपनी राशि में हैं"))]
+    return []
+
+
+def v13_12(c):
+    l2 = c.lord(2)
+    return [C(ADV, [l2], w_lord_in(2, l2, c.house[l2]))] if c.house[l2] in DUSTHANA else []
 
 
 def v14_1(c):
@@ -759,6 +802,10 @@ VERSES = [
     _V(12, "3", "127", 1, v12_3, "There will not be bodily health if the ascendant or the Moon be aspected by or conjunct a malefic, being devoid of a benefic's aspect.", N_FULL),
     _V(12, "4", "127", 1, v12_4, "A benefic in the ascendant will give a pleasing appearance, while a malefic will make one bereft of good appearance. Felicity of the body will be enjoyed if the ascendant is aspected by or conjunct a benefic.", N_FULL),
     _V(12, "5-7", "127-128", 1, v12_5_7, "If the ascendant lord, Mercury, Jupiter or Venus be in an angle or in a trine, the native will be longlived, wealthy, intelligent and liked by the king. Fame, wealth, abundant pleasures and comforts of the body will be acquired if the ascendant lord is in a movable sign and be aspected by a benefic planet. One will be endowed with royal marks (of fortune) if Mercury, Jupiter or Venus be in the ascendant along with the Moon, or be in angle from the ascendant."),
+    _V(13, "8", "135", 2, v13_8, "Should the lords of the 2nd and 11th be relegated to the 6th/8th/12th (jointly or separately) while Mars is in the 11th and Rahu is in the 2nd, the native will lose his wealth on account of royal punishments."),
+    _V(13, "9", "135", 2, v13_9, "Jupiter in the 11th, Venus in the 2nd, and a benefic in the 12th while the 2nd lord is conjunct a benefic there will be expenses on religious or charitable grounds."),
+    _V(13, "10", "135", 2, v13_10, "If the 2nd lord is in own sign or is exalted the native will look after his people, will help others and will become famous."),
+    _V(13, "12", "136", 2, v13_12, "If the 2nd lord is endowed with strength, the native will possess beautiful eyes. Should the said planet be in the 6th, 8th or 12th, there will be disease or deformity of eyes.", N_STRENGTH),
     _V(14, "1", "137", 3, v14_1, "O Brahmin, I now tell you about the 3rd house. Should the 3rd house be conjunct or aspected by a benefic, the native will be endowed with co-born and be courageous.", N_FULL),
     _V(14, "2", "138", 3, v14_2, "If the 3rd lord along with Mars aspects the 3rd house the native will enjoy good results due to the 3rd house. Alternatively these two planets may be in the 3rd itself.", N_FULL),
     _V(14, "3", "138", 3, v14_3, "Destruction at once of coborn will come to pass if the said 2 planets are together with a malefic or in a sign owned by a malefic."),

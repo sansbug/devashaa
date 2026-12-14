@@ -24,7 +24,7 @@ def got(res):
 
 
 print("The registry:")
-check("63 verses are registered (54 + the 9 dated ones of 2026-11-27)", len(B.VERSES) == 63, str(len(B.VERSES)))
+check("67 verses are registered (54 + the 9 dated ones of 2026-11-27 + ch.13 vv.8-10, 12 of 2026-12-14)", len(B.VERSES) == 67, str(len(B.VERSES)))
 check("every verse has its text, a locus with a printed page, and a house",
       all(v["text"] and re.search(r"BPHS I ch\.\d+ vv?\.[\d-]+ \(pp?\.[\d-]+\)", v["citation"]) and 1 <= v["house"] <= 12 for v in B.VERSES))
 check("ch.19 (longevity) is not registered", not any(v["chapter"] == 19 for v in B.VERSES))
@@ -75,6 +75,29 @@ check("ch.21 v.6: the 10th lord in the 8th with Rāhu", "21.6" in got(r))
 r = B.evaluate(pos(**{**base, "sun": (CANCER, 5), "moon": (SAG, 9), "saturn": (SAG, 12), "mars": (AQU, 3)}), ARIES, moon_waxing=True)
 check("ch.15 v.8: the four-planet yoga", "15.8" in got(r))
 check("…and it does not fire on the base chart", "15.8" not in got(B.evaluate(pos(**base), ARIES, moon_waxing=True)))
+
+print("\nch.13 vv.8-12 (the 2nd house; Aries: 2nd lord Venus, 11th lord Saturn):")
+owner = B.evaluate(pos(sun=(GEMINI, 10), moon=(CAP, 3), mars=(ARIES, 2), mercury=(TAURUS, 21), jupiter=(PISCES, 27),
+                       venus=(CANCER, 25), saturn=(GEMINI, 26), rahu=(SCORPIO, 8), ketu=(TAURUS, 8)), AQU, moon_waxing=False)
+check("v.10 fires for a 2nd lord in its own sign (Jupiter in Pisces), v.12 does not", "13.10" in got(owner) and "13.12" not in got(owner))
+r = B.evaluate(pos(**base), ARIES, moon_waxing=True)
+m = next(m for m in r["matches"] if m["chapter"] == 13 and m["verse"] == "10")
+check("v.10 fires for an exalted 2nd lord and says so", "exalted" in m["clauses"][0]["why"]["en"] and m["house"] == 2)
+check("vv.8 and 9 do not fire on the base chart", not ({"13.8", "13.9"} & got(r)))
+check("an exalted 2nd lord in the 12th meets v.10 and v.12 at once (Venus in Pisces)", {"13.10", "13.12"} <= got(r))
+r = B.evaluate(pos(**{**base, "venus": (VIRGO, 5)}), ARIES, moon_waxing=True)
+check("v.12: the 2nd lord in the 6th, adverse, with the strength note; v.10 silent in fall",
+      "13.12" in got(r) and "13.10" not in got(r)
+      and next(m for m in r["matches"] if m["verse"] == "12" and m["chapter"] == 13)["notes"]["en"] == [B.N_STRENGTH[0]])
+r = B.evaluate(pos(**{**base, "venus": (SCORPIO, 5), "saturn": (PISCES, 5), "mars": (AQU, 5), "rahu": (TAURUS, 5), "ketu": (SCORPIO, 9)}),
+               ARIES, moon_waxing=True)
+check("v.8: both lords in the 6th/8th/12th, Mars in the 11th, Rahu in the 2nd", "13.8" in got(r))
+r = B.evaluate(pos(**{**base, "venus": (SCORPIO, 5), "saturn": (PISCES, 5), "mars": (AQU, 5)}), ARIES, moon_waxing=True)
+check("v.8 needs Rahu in the 2nd", "13.8" not in got(r))
+r = B.evaluate(pos(**{**base, "jupiter": (AQU, 5), "venus": (TAURUS, 9), "mercury": (PISCES, 5)}), ARIES, moon_waxing=True)
+check("v.9: Jupiter 11th, Venus 2nd, a benefic in the 12th, the 2nd lord with a benefic", "13.9" in got(r))
+r = B.evaluate(pos(**{**base, "jupiter": (AQU, 5), "venus": (TAURUS, 9)}), ARIES, moon_waxing=True)
+check("v.9 needs the benefic in the 12th", "13.9" not in got(r))
 
 print("\nDated verses (each fires on its own condition, carries its age, and not on the base chart):")
 base_got = got(B.evaluate(pos(**base), ARIES, moon_waxing=True))

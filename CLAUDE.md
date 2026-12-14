@@ -275,7 +275,7 @@ its source beside it:
     against the page images (the Sastri PDF is mixed-raster and nothing here can render it —
     no poppler / PyMuPDF) nor adversarially verified like the seven-graha entries.
   - The running daśā lords' findings carry BPHS Vol II ch.47 vv.5-6 (`dasha.verdicts`).
-  - `api/bhava_effects.py` — BPHS chs 12, 14–18, 20–23: 54 verses read from the PAGE IMAGES,
+  - `api/bhava_effects.py` — BPHS chs 12, 14–18, 20–23 (and ch.13 vv.8-12): 67 verses read from the PAGE IMAGES,
     each matched on its own condition and returned whole with the clause that fired and a
     "why it applies" line in EN + HI (`analysis.bhava_effects`; graha names travel as
     `{g:key}` placeholders the page fills). Its docstring is the register of what is NOT
@@ -401,7 +401,7 @@ its source beside it:
   medical / legal instructions. (Chart-based money guidance with its basis is allowed since
   2026-11-26, rule 2; the summary carries it, these notes do not yet.) No health area; the
   8th house is in no area. The test pins all of this.
-- Not yet registered: ch.13 vv.8+; verse numbers for the seven grahas in Phaladīpikā ch.8
+- ch.13 vv.8-10 and 12 are in `bhava_effects.py` since 2026-12-14 (v.11 needs a divisional dignity). Not yet registered: verse numbers for the seven grahas in Phaladīpikā ch.8
   (still cited to the chapter); Phaladīpikā's daśā chapters (19–21). A web page's machine translation is not a source:
   extract from the registered edition, verify, then register.
 - To read a scanned page: extract its image with pypdf + Pillow and Read the image (see the

@@ -11,7 +11,7 @@
  * A verse that speaks of a death or the loss of children is shown only when the reader asks.
  * Birth details go to /api/chart (as for any chart). /api/match receives the two Moon longitudes only.
  */
-import { useMemo, useState } from 'react'
+import { lazy, Suspense, useMemo, useState } from 'react'
 import { useLang } from './LangContext.jsx'
 import PlaceField from './PlaceField.jsx'
 import { API } from './config.js'
@@ -20,6 +20,8 @@ import { makeNamer } from './naming.js'
 import { doshChecks } from './doshas.js'
 import { SENSITIVE } from './findings.js'
 import { CARE } from './walkthrough.js'
+
+const MatchFinder = lazy(() => import('./MatchFinder.jsx'))
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
 const ORD = (n) => `${n}${n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'}`
@@ -60,7 +62,7 @@ function Person({ who, label, value, onChange, profiles }) {
 
 const EMPTY = { name: '', date: '', time: '', place: null }
 
-export default function MatchPage({ onBack, refs, setLang }) {
+export default function MatchPage({ onBack, refs, setLang, acct }) {
   const { lang } = useLang()
   const L = lang === 'hi' ? 'hi' : 'en'
   const W = (en, hi) => (L === 'hi' ? hi : en)
@@ -72,6 +74,7 @@ export default function MatchPage({ onBack, refs, setLang }) {
   const [err, setErr] = useState('')
   const [res, setRes] = useState(null)
   const [asked, setAsked] = useState({})
+  const [finder, setFinder] = useState(false)
 
   const ready = (p) => p.date && p.time && p.place
   const cast = async (p) => {
@@ -124,6 +127,12 @@ export default function MatchPage({ onBack, refs, setLang }) {
         'हर पारंपरिक विधि अलग दिखाई गई है, अपने स्रोत के साथ। इन्हें जोड़कर एक अंक या प्रतिशत नहीं बनाया गया। कोई ग्रंथ एक विधि को दूसरी के सामने तौलने का तरीका नहीं देता।')}</p>
       <p className="km-caution">{W('These are cultural and interpretive systems. They are not scientifically tested predictors of how a relationship will go.',
         'ये सांस्कृतिक और व्याख्या पर टिकी पद्धतियाँ हैं। ये वैज्ञानिक रूप से परखे गए अनुमान नहीं हैं कि कोई रिश्ता कैसा चलेगा।')}</p>
+
+      <div className="kf-door">
+        <button type="button" className="km-go" onClick={() => setFinder(true)}>{W('Find my best matches', 'मेरे सबसे अच्छे मिलान खोजें')}</button>
+        <span className="km-go-sub">{W('Top match or top 3 among the kundlis people have listed for matching. Listing is your choice.', 'मिलान के लिए रखी गई कुंडलियों में सबसे अच्छा या शीर्ष 3। सूची में रखना आपकी इच्छा है।')}</span>
+      </div>
+      {finder && <Suspense fallback={null}><MatchFinder acct={acct} L={L} onClose={() => setFinder(false)} /></Suspense>}
 
       <div className="km-forms">
         <Person who="bride" label={W('The bride’s chart', 'वधू की कुंडली')} value={bride} onChange={setBride} profiles={profiles} />

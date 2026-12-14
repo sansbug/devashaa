@@ -687,7 +687,7 @@ export default function App() {
     return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><StudyPage onBack={() => go('/')} birth={{ date, time, place }} /></Suspense>
   }
   if (route === '/match') {
-    return <LangContext.Provider value={langValue}><Suspense fallback={<div className="page"><p className="sub">…</p></div>}><MatchPage onBack={() => go('/')} refs={refs} setLang={changeLang} /></Suspense></LangContext.Provider>
+    return <LangContext.Provider value={langValue}><Suspense fallback={<div className="page"><p className="sub">…</p></div>}><MatchPage onBack={() => go('/')} refs={refs} setLang={changeLang} acct={acct} /></Suspense></LangContext.Provider>
   }
   if (route === '/privacy') return <Privacy onBack={() => go('/')} />
   if (route === '/references') return <References lang={lang} onBack={() => go('/')} />

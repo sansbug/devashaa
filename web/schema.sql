@@ -72,3 +72,23 @@ CREATE TABLE IF NOT EXISTS shares (
   blob         TEXT NOT NULL,      -- "<iv>.<ciphertext>", base64url
   created_at   INTEGER NOT NULL
 );
+
+-- Kundli Milan's match list (created by the Worker on first use — kmatch-worker.js ensure()).
+-- Opt-in per kundli. UNLIKE the chart store these rows are readable by the server, by the owner's
+-- choice (2026-12-14): the full birth details are kept, but are returned ONLY to the account that
+-- listed them. Others see name, age, city, the Guna result and Mangal dosh; the contact only on a
+-- mutual "interested". Removing a listing, or deleting the account, deletes the row at once.
+CREATE TABLE IF NOT EXISTS kmatch_listings (
+  id TEXT PRIMARY KEY,             -- 16 random hex: the public id of a listing
+  userid TEXT NOT NULL,            -- never sent to anyone else
+  name TEXT NOT NULL, gender TEXT NOT NULL, city TEXT, contact TEXT NOT NULL,
+  birth_date TEXT NOT NULL, birth_time TEXT NOT NULL, place_name TEXT,
+  latitude REAL NOT NULL, longitude REAL NOT NULL, timezone TEXT,
+  moon REAL NOT NULL,              -- sidereal Moon longitude, what the 36-Guna count uses
+  mangal TEXT,                     -- met | cancelled | none (doshas.js), shown beside, never ranked on
+  created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS kmatch_by_user ON kmatch_listings(userid);
+CREATE INDEX IF NOT EXISTS kmatch_by_gender ON kmatch_listings(gender);
+CREATE TABLE IF NOT EXISTS kmatch_interest (from_id TEXT NOT NULL, to_id TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (from_id, to_id));
+CREATE INDEX IF NOT EXISTS kmatch_interest_to ON kmatch_interest(to_id);

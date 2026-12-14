@@ -103,3 +103,18 @@ def test_sentence_style():
                 assert ";" not in s and "—" not in s and "–" not in s and " - " not in s, s
                 for sent in re.split(r"(?<=[.!?])\s+", s.strip()):
                     assert len(sent.split()) <= 25, sent
+
+
+def test_rank_uses_the_plain_total_and_keeps_the_roles():
+    cands = [{"id": f"c{i}", "moon": (i * 7.3) % 360} for i in range(60)]
+    r = A.rank(5.0, "bride", cands, 3)
+    assert r["considered"] == 60 and len(r["top"]) == 3 and r["rank_by"] == "total"
+    for t in r["top"]:   # the rank's total is exactly match()'s total, with the seeker as the bride
+        c = next(c for c in cands if c["id"] == t["id"])
+        assert t["total"] == A.match(5.0, c["moon"])["total"]
+    every = A.rank(5.0, "bride", cands, 10)["top"]
+    keys = [(-t["total"], -t["kootas"]["nadi"], -t["kootas"]["bhakoot"]) for t in every]
+    assert keys == sorted(keys)
+    assert max(A.match(5.0, c["moon"])["total"] for c in cands) == every[0]["total"]
+    g = A.rank(45.0, "groom", [{"id": "b", "moon": 5.0}], 1)["top"][0]
+    assert g["total"] == A.match(5.0, 45.0)["total"] == 22.5     # the hand-worked pair, seeker as groom

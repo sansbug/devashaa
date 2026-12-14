@@ -25,6 +25,7 @@
 import { handlePooja, forgetPandit, PoojaRoom } from './pooja-worker.js'
 import { handleStudy } from './study-worker.js'
 import { handleVedela } from './vedela-worker.js'
+import { handleKmatch, forgetMatches } from './kmatch-worker.js'
 
 // The live-room Durable Object class must be exported from the entry module.
 export { PoojaRoom }
@@ -110,6 +111,8 @@ export default {
     if (path.startsWith('/api/pooja')) return handlePooja(request, env, ctx, authorise)
     // The owner's study view — admin only, forwarded to the Python API (study-worker.js).
     if (path === '/api/study' || path.startsWith('/api/study/')) return handleStudy(request, env, authorise)
+    // Kundli Milan's opt-in match list (kmatch-worker.js).
+    if (path === '/api/kmatch' || path.startsWith('/api/kmatch/')) return handleKmatch(request, env, authorise)
 
     // Vedela (Kitchen, Shop, the owner's Wellness) is its own server, shown here as a tab (vedela-worker.js).
     if (path === '/vedela' || path.startsWith('/vedela/')) return handleVedela(request, env)
@@ -204,6 +207,8 @@ export default {
       // entry, his voice recordings, and his name on bookings. Best-effort and
       // after the account itself, so nothing here can stop the deletion.
       try { await forgetPandit(env, userid) } catch { /* the account is gone regardless */ }
+      // And every kundli it listed for matching, with every interest to or from them.
+      try { await forgetMatches(env, userid) } catch { /* the account is gone regardless */ }
       return json({ ok: true }, 200, request)
     }
 

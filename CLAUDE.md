@@ -190,6 +190,33 @@ also says these are cultural, interpretive systems, not scientifically tested pr
 - Source PDFs: the owner's Downloads (`512429522-Muhurtha-Chinthamani.pdf`: printed page = PDF − 4, JBIG2 pages, render
   with pypdfium2; `595907466-Muhurta-Chintamani.pdf`: printed page = PDF + 3).
 
+## Kundli Milan match list ("Find my best matches": `MatchFinder.jsx`, `kmatch.js`, `web/kmatch-worker.js`)
+
+Owner, 2026-12-14: save kundlis in our own database so anyone can ask for their "top match" or "top 3 matches".
+The owner's answers, the design record:
+- **Opt-in, account needed.** A signed-in person lists a kundli (off by default); "Remove from matching" deletes the
+  row and every interest to or from it at once; "Delete account" deletes every listing (`forgetMatches`, worker.js).
+  Two boxes must be ticked: 18 or older (also checked from the birth date) and own kundli / the person's consent.
+- **What others see**: display name, age in years, city, the Guna result, Mangal dosh. Never the birth details or
+  the userid. **Contact only on a mutual "interested"**. No photos.
+- **"Best" = ONE method**: the plain 36-Guna total (`ashtakoota.rank`, `POST /api/match/rank`), ties to the higher
+  Nadi then Bhakoot points. Mangal dosh and the exceptions are shown BESIDE a match and never change its place.
+  Do not add a blended score.
+- **Woman with man**, as the text's bride and groom: a woman is scored as the bride, a man as the groom.
+- **Storage: Cloudflare D1** (`kmatch_listings`, `kmatch_interest`, created by the Worker's `ensure()`; also in
+  `schema.sql`). The Worker sends Render only Moon longitudes and random listing ids to score. Optional Worker var
+  `KMATCH_API` (default the Render URL). `/api/kmatch*` is in `run_worker_first`.
+- ⚠ **The owner chose to store the FULL birth details** (date, time, place, coordinates, zone) plus the contact, in
+  readable rows. This is the one store on the site the server CAN read: /privacy says so, including that D1 Time
+  Travel could restore deleted rows readably for 7 days. Birth details go back ONLY to the listing account (`/mine`).
+- The Moon longitude and Mangal status come from the lister's browser (its `/api/chart` cast + `doshas.js`): a
+  wrong value only misplaces their own listing. Recompute from the stored details if that ever matters.
+- Not chosen by the owner (2026-12-14): a Report button / admin hide, rate limits, a minimum pool size. A sanity
+  cap of 20 listings per account is in the Worker. Ask the owner before adding moderation.
+- ⚠ Every fetch on the site carries `X-Refs`: a Worker's CORS `Allow-Headers` must list it or the browser blocks it.
+- Test: `node web/test_kmatch_worker.mjs [worker] [api]` against a local `wrangler dev --var KMATCH_API:<local api>`
+  (local hosts only; makes and deletes throwaway accounts). `api/test_ashtakoota.py` pins `rank`.
+
 ## Dasha board (`DashaBoard.jsx`, Full analysis › Dasha)
 
 Owner, 2026-12-14, from a mockup: "i want the one attached. with meaning of dashas … what that dasha brings current

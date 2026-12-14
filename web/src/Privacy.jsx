@@ -23,6 +23,9 @@
  *   - Cloudflare D1 Time Travel is always on and cannot be disabled — 7 days
  *     on the free plan — so "deleted" is not instantly unrecoverable at the
  *     infrastructure level, even though what survives stays unreadable.
+ *   - the Kundli Milan match list (web/kmatch-worker.js, owner 2026-12-14) is the ONE
+ *     store we can read: opt-in, but its birth details and contact are plain rows, so the
+ *     Time Travel caveat there brings back READABLE data. Say so wherever it applies.
  */
 
 export default function Privacy({ onBack }) {
@@ -47,7 +50,11 @@ export default function Privacy({ onBack }) {
           <li>If you create an account, your charts are <strong>encrypted on
             your device before they are sent</strong>. The server stores data it
             has no key for and cannot read.</li>
-          <li>We never ask for an email or phone number, and never for your own
+          <li>If you choose to list a kundli in the <strong>Kundli Milan match
+            list</strong>, that one is different: it is stored so others can be
+            matched with it, and we <strong>can read it</strong>. It is off unless
+            you list a kundli, and “Remove from matching” deletes it. See below.</li>
+          <li>Apart from that match list, we never ask for an email or phone number, and never for your own
             identity. The chart form has an optional <em>name</em> field — that
             is a label for the chart. Leave it blank or put anything you like;
             it travels and is stored with the chart's other details.</li>
@@ -172,7 +179,8 @@ export default function Privacy({ onBack }) {
         </p>
         <p>
           <strong>Nothing from any of those requests is written to disk or to
-          any database.</strong> Charts are computed and returned; the places
+          any database.</strong> (The opt-in match list below is the one
+          exception, and it is stored by Cloudflare, not by this server.) Charts are computed and returned; the places
           database is opened strictly read-only. Recent place searches are held
           in memory for speed and vanish when the server restarts.
         </p>
@@ -189,9 +197,44 @@ export default function Privacy({ onBack }) {
       </section>
 
       <section>
+        <h2>The Kundli Milan match list (only if you list a kundli)</h2>
+        <p>
+          On the Kundli Milan page, “Find my best matches” lets a signed-in
+          person list a kundli so that people of the other gender can find it
+          among their top matches. Nothing is listed unless you fill in that
+          form and tick both boxes: that the person is 18 or older, and that it
+          is your own kundli or the person agreed to be listed.
+        </p>
+        <p>
+          <strong>What is stored, readable by us:</strong> the display name,
+          woman or man, the city you give, the contact (phone or email) you
+          give, the <strong>birth date, time and place</strong> with its
+          coordinates and time zone, the Moon’s position, whether Mangal dosh is
+          present, your user id, and which listings said “interested” in which.
+          Unlike the account store this is <strong>not encrypted with a key only
+          you hold</strong>. We chose to keep the full birth details so that more
+          can be computed for matching later.
+        </p>
+        <p>
+          <strong>Who sees what:</strong> another person sees the display name,
+          the age in years, the city and the Guna count with their own kundli,
+          and whether Mangal dosh is present. They <strong>never</strong> see the
+          birth date, time or place, or your user id. The contact is shown only
+          when both listings have said “interested” in each other. Your own
+          birth details are returned only to your account.
+        </p>
+        <p>
+          To count the Gunas, Cloudflare sends our calculation server the Moon
+          positions and random listing ids only, no names or birth details.
+          Nothing from that request is stored there.
+        </p>
+      </section>
+
+      <section>
         <h2>Who else is involved</h2>
         <ul className="privacy-list">
-          <li><strong>Cloudflare</strong> serves the site and stores accounts.</li>
+          <li><strong>Cloudflare</strong> serves the site and stores accounts
+            and the opt-in match list.</li>
           <li><strong>Render</strong> runs the calculation server. Your browser
             contacts it directly, so it sees your IP address.</li>
           <li><strong>GeoNames</strong> supplied the place database. We host our
@@ -210,9 +253,12 @@ export default function Privacy({ onBack }) {
             clear it for good.</li>
           <li><strong>Everything on this device</strong> — clear the site data
             in your browser.</li>
+          <li><strong>A kundli in the match list</strong> — “Remove from
+            matching” deletes the listing, its birth details and every
+            “interested” to or from it, immediately.</li>
           <li><strong>Your whole account</strong> — “Delete account” removes the
-            account and every stored chart immediately. There is no soft-delete
-            and no approval step.</li>
+            account, every stored chart and every kundli you listed for matching,
+            immediately. There is no soft-delete and no approval step.</li>
         </ul>
         <p className="privacy-hedge">
           One caveat we cannot engineer away: Cloudflare keeps an automatic
@@ -220,7 +266,9 @@ export default function Privacy({ onBack }) {
           off — seven days on our current plan. A deletion could in principle be
           rolled back at that level. What would come back is your user id and
           the same unreadable ciphertext, never the contents of your charts,
-          because the key has never been on our servers.
+          because the key has never been on our servers. The match list is
+          the exception: a rolled-back deletion there would bring back its
+          readable rows, birth details included, for up to those seven days.
         </p>
       </section>
 
@@ -241,7 +289,7 @@ export default function Privacy({ onBack }) {
           child contains that child's birth date, time and place, which — as
           above — is identifying. Charts stay in your browser unless you save
           them to an account, where they are encrypted before they leave the
-          device.
+          device. Only people aged 18 or older can be listed for matching.
         </p>
       </section>
 

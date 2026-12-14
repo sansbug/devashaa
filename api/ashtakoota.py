@@ -321,3 +321,38 @@ def match(bride_moon, groom_moon):
             "hi": "हमारा अर्थ: दो स्वामी मित्र तब माने गए जब श्लोक 27 और 28 में दोनों एक दूसरे को मित्र कहें, या एक ही ग्रह दोनों का स्वामी हो।",
         },
     }
+
+
+def _moon_brief(m):
+    return {"sign": m["sign"], "nakshatra_name": m["nakshatra_name"], "pada": m["pada"]}
+
+
+def rank(seeker_moon, seeker_role, candidates, n=3):
+    """The best `n` partners for one person among listed kundlis, by ONE method: the plain 36-Guna total.
+
+    Owner, 2026-12-14 ("best matches" from either side): rank by the 36-Guna total alone; a tie goes to the
+    higher Nadi points, then the higher Bhakoot points (the two Kootas with the most points). Mangal dosh and
+    the exceptions are shown beside a match, never folded into its place. `seeker_role` is "bride" or
+    "groom": the text's roles are kept, so a seeker who is the bride is counted with each candidate as the
+    groom, and the other way round. `candidates` = [{"id": str, "moon": float}]. Returns the top `n`, each with
+    its Koota points, the defects, the band and the exceptions' status, plus how many were scored.
+    """
+    if seeker_role not in ("bride", "groom"):
+        raise ValueError("seeker_role must be bride or groom")
+    scored = []
+    for c in candidates:
+        bm, gm = (seeker_moon, c["moon"]) if seeker_role == "bride" else (c["moon"], seeker_moon)
+        b, g = moon_facts(bm), moon_facts(gm)
+        K = kootas(b, g)
+        total = sum(K[k]["points"] for k, _, _ in R.KOOTAS)
+        scored.append({
+            "id": c["id"], "total": total, "max": 36,
+            "kootas": {k: K[k]["points"] for k, _, _ in R.KOOTAS},
+            "defects": [k for k, _, _ in R.KOOTAS if K[k]["defect"]],
+            "band": band(total, K["bhakoot"]["defect"])["key"],
+            "exceptions": [{"key": e["key"], "applies_to": e["applies_to"], "status": e["status"]} for e in exceptions(b, g, K)],
+            "moon": _moon_brief(g if seeker_role == "bride" else b),
+        })
+    scored.sort(key=lambda s: (-s["total"], -s["kootas"]["nadi"], -s["kootas"]["bhakoot"], s["id"]))
+    return {"method": "ashtakoota", "rank_by": "total", "tie_break": ["nadi", "bhakoot"],
+            "considered": len(scored), "top": scored[:max(1, min(int(n), 50))]}

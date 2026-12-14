@@ -1266,6 +1266,28 @@ def match_kootas():
     return jsonify(ashtakoota.match(b, g))
 
 
+@app.post("/api/match/rank")
+def match_rank():
+    """The best 1-50 partners among listed kundlis by the plain 36-Guna total (ashtakoota.rank).
+
+    Called by the devashaa Worker (web/kmatch-worker.js), which holds the listings in D1. Body:
+    {"seeker_moon": 0-360, "seeker_role": "bride"|"groom", "candidates": [{"id", "moon"}], "n": 1-50}.
+    Only Moon longitudes and opaque ids travel: no names, no birth details. Nothing is stored.
+    """
+    body = request.get_json(silent=True) or {}
+    try:
+        seeker = float(body["seeker_moon"])
+        role = body["seeker_role"]
+        cands = [{"id": str(c["id"])[:40], "moon": float(c["moon"])} for c in body["candidates"]]
+        n = int(body.get("n", 3))
+        if not (0 <= seeker < 360) or role not in ("bride", "groom") or len(cands) > 20000 \
+                or any(not (0 <= c["moon"] < 360) for c in cands):
+            raise ValueError("bad input")
+    except Exception:  # noqa: BLE001
+        return jsonify({"error": "need seeker_moon, seeker_role (bride|groom) and candidates [{id, moon}]"}), 400
+    return jsonify(ashtakoota.rank(seeker, role, cands, n))
+
+
 @app.post("/api/varshaphal")
 def varshaphal_route():
     """Tājika annual chart — calculation layer only (see varshaphal.py). Body:

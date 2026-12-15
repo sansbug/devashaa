@@ -70,10 +70,11 @@ export function deleteProfile(id) {
   return list
 }
 
-/** Label for the chooser: name if given, else the birth details themselves. */
+/** Label for the chooser: the name as saved. Never the birth date or time (owner, 2026-12-15).
+ *  A chart saved without a name shows its city only. */
 export function profileLabel(p) {
   const city = (p.place?.name || '').split(',')[0]
-  return p.name || `${city || 'Chart'} · ${p.date}`
+  return p.name || `(no name) · ${city || 'chart'}`
 }
 
 export function profileDetail(p) {

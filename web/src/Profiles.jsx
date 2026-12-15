@@ -1,4 +1,4 @@
-import { profileLabel, profileDetail } from './profiles.js'
+import { profileLabel } from './profiles.js'
 import { useLang } from './LangContext.jsx'
 
 /**
@@ -8,6 +8,8 @@ import { useLang } from './LangContext.jsx'
  * got a wall of pills that wrapped across three lines. The list is one control
  * now, the active chart is its value, and the remove button acts on that
  * chart alone — nothing is deleted from a list you were not looking at.
+ *
+ * Owner, 2026-12-15: the list shows NAMES only, as saved. No birth date or time in the pull-down.
  */
 export default function Profiles({ profiles, activeId, onPick, onDelete }) {
   const { t } = useLang()
@@ -26,7 +28,7 @@ export default function Profiles({ profiles, activeId, onPick, onDelete }) {
       >
         <option value="" disabled>{t('saved.pick', 'Saved charts')} ({profiles.length})</option>
         {profiles.map((p) => (
-          <option key={p.id} value={p.id}>{p.name ? `${p.name} — ${profileDetail(p)}` : profileDetail(p)}</option>
+          <option key={p.id} value={p.id}>{profileLabel(p)}</option>
         ))}
       </select>
       {active && (

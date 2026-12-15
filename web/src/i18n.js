@@ -114,7 +114,7 @@ const MANUAL = {
   'form.wakingCast': { en: 'Waking the server. The first chart can take up to a minute…', hi: 'सर्वर चालू हो रहा है। पहली कुंडली में एक मिनट तक लग सकता है…' },
   'sv.ref.show': { en: 'Browse the 12 Raashis and 27 Nakshatrs', hi: '12 राशियाँ और 27 नक्षत्र देखें' },
   'sv.ref.hide': { en: 'Hide the reference', hi: 'संदर्भ छिपाएँ' },
-  'sv.new': { en: 'New chart', hi: 'नई कुंडली' },
+  'sv.new': { en: 'New kundli', hi: 'नई कुंडली' },
   'db.list': { en: 'Every period, as a list', hi: 'हर दशा, सूची में' },
   'patrika.open': { en: 'Janm Patrika', hi: 'जन्मपत्रिका' },
   'form.edit': { en: 'Show the birth details', hi: 'जन्म-विवरण दिखाएँ' },

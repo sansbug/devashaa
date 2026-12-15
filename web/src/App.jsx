@@ -527,6 +527,14 @@ export default function App() {
     }
   }
 
+  /** "New kundli" (owner, 2026-12-15): an empty form, in both views. The saved charts are untouched. */
+  function newChart() {
+    setName(''); setDate(''); setTime(''); setPlace(null); setActiveProfile(null)
+    setError(''); setTransitOn(false); setTransit(null); setSnap(false)
+    setChart(null); setFormOpen(false)
+    window.scrollTo({ top: 0 })
+  }
+
   /** Load a saved chart back into the form and cast it straight away. */
   function openSnapshot(p) {
     setName(p.name || ''); setDate(''); setTime(''); setPlace(null); setActiveProfile(null)
@@ -760,11 +768,10 @@ export default function App() {
             onPick={useProfile}
             onDelete={removeProfile}
           />
-          {simple && chart && !error && (
-            <button type="button" className="saved-toggle sv-new" aria-expanded={formOpen}
-                    onClick={() => setFormOpen((o) => !o)}>
-              <span className="saved-caret" aria-hidden="true">{formOpen ? '−' : '+'}</span>
-              {t('sv.new', 'New chart')}
+          {(chart || error) && !busy && (
+            <button type="button" className="saved-toggle sv-new" onClick={newChart}>
+              <span className="saved-caret" aria-hidden="true">+</span>
+              {t('sv.new', 'New kundli')}
             </button>
           )}
         </div>

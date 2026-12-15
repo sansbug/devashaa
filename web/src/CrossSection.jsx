@@ -10,11 +10,11 @@ export default function CrossSection({ cb, cg, L, N, who, cite }) {
     const parts = [...inn.map((k) => `${N.grahaKey(k)} (${t(T.sits)})`), ...asp.map((k) => `${N.grahaKey(k)} (${t(T.aspect)})`)]
     return parts.length ? parts.join(', ') : '·'
   }
-  const Side = ({ o, self, partner }) => {
+  const Block = ({ o, self, partner, label }) => {
     const s = crossLines(o, { L, N, self, partner })
     return (
-      <div className="cx-side">
-        <h4>{L === 'hi' ? `${partner} के ग्रह ${self} की कुंडली पर` : `The planets of ${partner} on the chart of ${self}`}</h4>
+      <div className="cx-block">
+        <h5>{label}</h5>
         <ul className="cx-sum">
           {s.luck.map((l, i) => <li key={`l${i}`} className="cx-luck">{l}</li>)}
           {s.strained.map((l, i) => <li key={`s${i}`}>{l}</li>)}
@@ -46,15 +46,23 @@ export default function CrossSection({ cb, cg, L, N, who, cite }) {
       </div>
     )
   }
+  const Side = ({ k, self, partner }) => (
+    <div className="cx-side">
+      <h4>{L === 'hi' ? `${partner} के ग्रह ${self} की कुंडली पर` : `The planets of ${partner} on the chart of ${self}`}</h4>
+      <Block o={x[k]} self={self} partner={partner} label={t(T.d1)} />
+      {x.d9 && <Block o={x.d9[k]} self={self} partner={partner} label={t(T.d9)} />}
+    </div>
+  )
   return (
     <section className="km-sec cx">
       <h3>{t(T.title)} <small>{t(T.tag)}</small></h3>
       <p className="km-note">{t(T.basis)} {cite('BPHS ch.3 v.11, ch.26 vv.2-5, ch.11')}</p>
       <p className="km-small">{t(T.how)}</p>
       <div className="km-two">
-        <Side o={x.a} self={who('bride')} partner={who('groom')} />
-        <Side o={x.b} self={who('groom')} partner={who('bride')} />
+        <Side k="a" self={who('bride')} partner={who('groom')} />
+        <Side k="b" self={who('groom')} partner={who('bride')} />
       </div>
+      {x.d9 && <p className="km-small">{t(T.d9note)} {cite('BPHS ch.7 vv.1-5')}</p>}
       <p className="km-small">{t(T.limits)}</p>
     </section>
   )

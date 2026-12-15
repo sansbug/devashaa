@@ -1,5 +1,5 @@
 // Kundli Milan section 6: the cross-chart overlay (src/crosschart.js). Run: node web/test_crosschart.mjs
-import { overlay, buildCross, crossLines, natures, fullAspect, CROSS_TEXT, LUCK_HOUSES } from './src/crosschart.js'
+import { overlay, buildCross, crossLines, natures, navamsha, fullAspect, CROSS_TEXT, LUCK_HOUSES } from './src/crosschart.js'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -43,13 +43,29 @@ ok("B's Guru sits on A's 4th", row(4).partner.benIn.includes('jupiter'))
 ok("B's Guru fully aspects A's 8th and 12th (5th and 9th from it) and the 10th", row(8).partner.benAsp.includes('jupiter') && row(12).partner.benAsp.includes('jupiter') && row(10).partner.benAsp.includes('jupiter'))
 ok("B's Shani sits on A's 1st: more pressure or both", row(1).partner.malIn.includes('saturn') && ['pressure', 'both'].includes(row(1).state))
 ok('the strained lists hold only strained houses, each once', (() => { const all = Object.values(o.strained).flat(); return all.length === new Set(all).size && all.every((h) => row(h).strained) && o.rows.filter((r) => r.strained).length === all.length })())
-ok('luck rows are the 9th and 11th', o.luck.map((r) => r.house).join() === LUCK_HOUSES.join())
+ok('luck rows are the 2nd, 5th, 9th and 11th', o.luck.map((r) => r.house).join() === '2,5,9,11' && LUCK_HOUSES.join() === '2,5,9,11')
 ok('weak planets: Shukr in fall, Shani in an enemy sign, no other', o.planets.map((p) => `${p.graha}:${p.weak}`).join() === 'venus:fall,saturn:enemy')
 ok("the partner's own Shukr is exalted", o.planets[0].partnerSame === 'exalted' && o.planets[1].partnerSame === null)
 ok('both directions', (() => { const x = buildCross(A, B); return x.a.rows.length === 12 && x.b.rows.length === 12 })())
 ok('a chart without planets gives nothing', overlay({}, B) === null && overlay(A, {}) === null)
 const blob = JSON.stringify(buildCross(A, B))
 ok('no score, net, total or percent key', !/"(score|net|total|percent|verdict|points|rank)"/.test(blob))
+
+console.log('the D9')
+// D9 signs given outright. A: D9 Lagn Mesh, Shukr in Kanya (fall), Guru in Kark (exalted). B: Guru in Kanya.
+const d9 = (c, lag, signs) => ({ ...c, lagna_vargas: { D9: lag }, grahas: c.grahas.map((x) => ({ ...x, vargas: { D1: x.rasi, D9: signs[x.key] ?? 0 } })) })
+const A9 = d9(A, 0, { venus: 5, jupiter: 3, saturn: 9, sun: 2, moon: 1, mars: 8, mercury: 2, rahu: 4, ketu: 10 })
+const B9 = d9(B, 6, { jupiter: 5, venus: 0, saturn: 2, sun: 7, moon: 8, mars: 10, mercury: 7, rahu: 1, ketu: 7 })
+const nA9 = navamsha(A9)
+ok('houses are counted from the D9 Lagn', nA9.lagna_rasi === 0 && nA9.grahas.find((x) => x.key === 'venus').bhava === 6)
+ok('fall and exaltation by sign only', nA9.grahas.find((x) => x.key === 'venus').dignity.state === 'debilitated' && nA9.grahas.find((x) => x.key === 'jupiter').dignity.state === 'exalted' && nA9.grahas.find((x) => x.key === 'saturn').dignity === null)
+ok("the natures are the birth chart's", JSON.stringify(nA9.natures) === JSON.stringify(natures(A9)))
+const X = buildCross(A9, B9)
+ok('D9 overlay both ways, apart from the D1', X.d9 && X.d9.a.rows.length === 12 && X.d9.b.rows.length === 12 && X.a.rows.length === 12)
+ok("A's D9 Shukr is weak, and B's D9 Guru sits on it", X.d9.a.planets.length === 1 && X.d9.a.planets[0].graha === 'venus' && X.d9.a.planets[0].partner.benIn.includes('jupiter'))
+ok('the D1 overlay is unchanged by the D9', JSON.stringify(X.a) === JSON.stringify(overlay(A, B)))
+ok('no D9 block when a chart lacks its D9', buildCross(A, B).d9 === null && navamsha(A) === null)
+ok('D9 lines keep the style', !styleBreak([crossLines(X.d9.a, { L: 'en', N, self: 'Asha', partner: 'Ravi' })].flatMap((s) => [s.strained, s.luck, s.planets.map((p) => p.lines)])))
 
 console.log('the words')
 for (const L of ['en', 'hi']) {
@@ -60,7 +76,7 @@ for (const L of ['en', 'hi']) {
   ok(`${L}: never "removes", "cancels", "cures" or a remedy`, !/remov|cancel|cure|nullif|remedy|हटा|नष्ट|निवारण|उपाय/i.test(text))
   ok(`${L}: no fear words`, !/death|die|widow|ruin|fatal|मृत्यु|वैधव्य|नाश/i.test(text))
   ok(`${L}: the reader is not addressed`, !/\byou\b|\byour\b|आपक/i.test(text))
-  ok(`${L}: luck lines for both houses`, s.luck.length >= 2)
+  ok(`${L}: a luck line for each of the four houses`, s.luck.length >= 4)
   ok(`${L}: a line set for each weak planet`, s.planets.length === 2 && s.planets.every((p) => p.lines.length >= 2))
 }
 ok('hi: no Latin words in our Hindi', (() => { const s = crossLines(o, { L: 'hi', N: { grahaKey: () => 'ग्रह', rasi: () => 'राशि' }, self: 'आशा', partner: 'रवि' }); return !/[A-Za-z]{3,}/.test([s.strained, s.luck, s.planets.map((p) => p.lines)].flat(Infinity).join(' ')) })())

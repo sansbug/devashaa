@@ -210,8 +210,10 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   rules (natural nature, BPHS ch.3 v.11; full aspect by sign, ch.26 vv.2-5; no node aspects). A house is "under
   strain" when a malefic of the person's OWN chart sits in or fully aspects it; a planet is "weak by sign" in its
   fall or an enemy's sign. The partner's benefics there are read as Support, malefics as More pressure, listed apart.
-  The 9th and 11th houses are the "luck" rows. Never "removes" or "cancels", no score, no net, no ranking
-  (`node web/test_crosschart.mjs` pins all of it). Not used: strength, degrees, Dasha, D9.
+  The 2nd, 5th, 9th and 11th houses are the "luck" rows (2nd and 5th added by the owner, 2026-12-15). The same
+  overlay is repeated in the D9 (owner, same day; `navamsha()`: houses from the D9 Lagn, natures from the birth
+  chart, weak = sign of fall only) and shown APART from the D1, never merged. Never "removes" or "cancels", no
+  score, no net, no ranking (`node web/test_crosschart.mjs` pins all of it). Not used: strength, degrees, Dasha.
 - **Autosave** (owner, 2026-12-15: "once i give name and results should autosave"; `web/src/matches.js`). After a
   successful run, each NAMED person joins the saved charts (`profiles.js saveProfile`) and the pair joins
   `devashaa.matches` in localStorage (birth details + the Guna total for the label; at most 30). Neither name given =

@@ -10,6 +10,7 @@
 // A house of A is "under strain" when a natural malefic of A's OWN chart sits in it or fully aspects it.
 // A planet of A is "weak by sign" when it is in its fall or in an enemy's sign (the chart's own dignity state).
 // For each, the partner's planets that sit in that sign or fully aspect it are LISTED, benefics and malefics apart.
+// The same overlay is run in the Navamsha (D9) and shown APART from the birth chart: the two are never merged.
 // Facts only: no score, no net, no count that ranks a couple, and never the word "removes" or "cancels".
 import { HOUSE } from './walkthrough.js'
 
@@ -18,7 +19,26 @@ const NODES = ['rahu', 'ketu']
 const ALL = [...SEVEN, ...NODES]
 const SPECIAL = { mars: [4, 8], jupiter: [5, 9], saturn: [3, 10] }
 const FIXED_MALEFIC = ['sun', 'mars', 'saturn', 'rahu', 'ketu']
-export const LUCK_HOUSES = [9, 11]          // fortune, gains (ch.11)
+export const LUCK_HOUSES = [2, 5, 9, 11]          // wealth, children and learning, fortune, gains (ch.11). Owner, 2026-12-15.
+// Fall and exaltation by SIGN (BPHS I ch.3 vv.49-50), for the D9 where the payload carries no dignity state.
+const FALL_SIGN = { sun: 6, moon: 7, mars: 3, mercury: 11, jupiter: 9, venus: 5, saturn: 0 }
+const EXALT_SIGN = { sun: 0, moon: 1, mars: 9, mercury: 5, jupiter: 3, venus: 11, saturn: 6 }
+
+/** The chart as its Navamsha (D9): houses from the D9 Lagn, each planet in its D9 sign. Null when the payload
+ *  lacks either. Fall and exaltation are by sign only: an enemy's sign is not judged in the D9. The natures
+ *  stay the birth chart's (a waxing Moon is one fact of the birth, whatever the division). Owner, 2026-12-15. */
+export function navamsha(chart) {
+  const lag = chart?.lagna_vargas?.D9
+  if (lag == null || !Array.isArray(chart.grahas)) return null
+  const grahas = []
+  for (const x of chart.grahas) {
+    const s = x.vargas?.D9
+    if (s == null) return null
+    const state = FALL_SIGN[x.key] === s ? 'debilitated' : EXALT_SIGN[x.key] === s ? 'exalted' : null
+    grahas.push({ key: x.key, rasi: s, bhava: ((s - lag) % 12 + 12) % 12 + 1, dignity: state ? { state } : null })
+  }
+  return { lagna_rasi: lag, grahas, natures: natures(chart) }
+}
 const WEAK = { debilitated: 'fall', enemy: 'enemy', great_enemy: 'enemy' }
 const STRONG = { exalted: 'exalted', own: 'own', moolatrikona: 'mool' }
 
@@ -65,7 +85,7 @@ const stateOf = (p) => {
 /** What `partner`'s planets do on `self`'s twelve houses and on `self`'s planets that are weak by sign. */
 export function overlay(self, partner) {
   if (self?.lagna_rasi == null || !Array.isArray(self.grahas) || !Array.isArray(partner?.grahas)) return null
-  const natS = natures(self), natP = natures(partner)
+  const natS = self.natures || natures(self), natP = partner.natures || natures(partner)
   const gS = Object.fromEntries(self.grahas.map((x) => [x.key, x]))
   const gP = Object.fromEntries(partner.grahas.map((x) => [x.key, x]))
   const rows = []
@@ -90,8 +110,11 @@ export function overlay(self, partner) {
   }
 }
 
-/** Both directions. `a` and `b` are the two chart payloads. */
-export const buildCross = (a, b) => ({ a: overlay(a, b), b: overlay(b, a) })
+/** Both directions, in the birth chart and in the D9. `a` and `b` are the two chart payloads. */
+export const buildCross = (a, b) => {
+  const na = navamsha(a), nb = navamsha(b)
+  return { a: overlay(a, b), b: overlay(b, a), d9: na && nb ? { a: overlay(na, nb), b: overlay(nb, na) } : null }
+}
 
 // ─────────────────────────────── the words ───────────────────────────────
 const ORD = (n) => `${n}${n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'}`
@@ -111,8 +134,14 @@ export const CROSS_TEXT = {
     hi: 'कोई भाव तब दबाव में माना गया है जब अपनी कुंडली का कोई पाप ग्रह उसमें बैठा हो या उसे पूर्ण दृष्टि से देखता हो। उस भाव पर साथी के शुभ ग्रह सहारे के रूप में पढ़े गए हैं। वहाँ साथी के पाप ग्रह और दबाव के रूप में पढ़े गए हैं। कुछ जोड़ा नहीं गया और किसी जोड़ी को क्रम नहीं दिया गया।',
   },
   limits: {
-    en: 'Rahu and Ketu cast no aspect here. Strength, degrees and the Dasha are left out of this table. A birth time that is off can change the houses.',
-    hi: 'राहु और केतु की यहाँ कोई दृष्टि नहीं ली गई। बल, अंश और दशा इस तालिका में नहीं हैं। जन्म समय में अंतर हो तो भाव बदल सकते हैं।',
+    en: 'Rahu and Ketu cast no aspect here. Strength, degrees and the Dasha are left out of this table. A birth time that is off can change the houses. The D9 Lagn changes about every 13 minutes of birth time.',
+    hi: 'राहु और केतु की यहाँ कोई दृष्टि नहीं ली गई। बल, अंश और दशा इस तालिका में नहीं हैं। जन्म समय में अंतर हो तो भाव बदल सकते हैं। D9 लग्न जन्म समय के लगभग हर 13 मिनट में बदलता है।',
+  },
+  d1: { en: 'In the birth chart (D1)', hi: 'जन्म कुंडली (D1) में' },
+  d9: { en: 'In the Navamsha (D9)', hi: 'नवांश (D9) में' },
+  d9note: {
+    en: 'The same reading is repeated in the Navamsha, the division the texts read for the spouse. Houses are counted from the D9 Lagn. In the D9 a planet is marked weak only in its sign of fall.',
+    hi: 'यही पठन नवांश में दोहराया गया है, जिसे ग्रंथ जीवनसाथी के लिए पढ़ते हैं। भाव D9 लग्न से गिने गए हैं। D9 में ग्रह केवल अपनी नीच राशि में कमज़ोर माना गया है।',
   },
   state: {
     support: { en: 'Support', hi: 'सहारा' }, pressure: { en: 'More pressure', hi: 'और दबाव' },

@@ -10,11 +10,41 @@ export default function CrossSection({ cb, cg, L, N, who, cite }) {
     const parts = [...inn.map((k) => `${N.grahaKey(k)} (${t(T.sits)})`), ...asp.map((k) => `${N.grahaKey(k)} (${t(T.aspect)})`)]
     return parts.length ? parts.join(', ') : '·'
   }
+  // The picture (owner, 2026-12-15: "shown graphically ... which planet/house bring good or bad"): one tile a house.
+  // Green chips are the partner's benefics, red chips the partner's malefics. A filled chip sits in the house,
+  // an outlined chip with an arrow aspects it. Each chip also carries + or −, so colour is never the only cue.
+  const Chip = ({ k, kind, asp }) => (
+    <span className={`cx-pl cx-pl-${kind}${asp ? ' cx-pl-asp' : ''}`} title={`${N.grahaKey(k)}: ${t(asp ? T.aspect : T.sits)}`}>
+      <i aria-hidden="true">{kind === 'ben' ? '+' : '−'}{asp ? '→' : ''}</i>{N.grahaKey(k)}
+    </span>
+  )
+  const HouseMap = ({ o }) => (
+    <div className="cx-map" role="list">
+      {o.rows.map((r) => {
+        const p = r.partner, any = p.benIn.length + p.benAsp.length + p.malIn.length + p.malAsp.length > 0
+        return (
+          <div key={r.house} role="listitem" className={`cx-tile cx-t-${r.state}${r.strained ? ' cx-t-strained' : ''}`}>
+            <div className="cx-tile-head"><b>{r.house}</b><span>{houseTopic(r.house, L)}</span>{r.luck && <em title={t(T.luckTag)}>★</em>}</div>
+            {r.strained && <div className="cx-tile-own">{t(T.strain)}: {[...r.own.malIn, ...r.own.malAsp].map((k) => N.grahaKey(k)).join(', ')}</div>}
+            <div className="cx-tile-pl">
+              {p.benIn.map((k) => <Chip key={`bi${k}`} k={k} kind="ben" />)}
+              {p.benAsp.map((k) => <Chip key={`ba${k}`} k={k} kind="ben" asp />)}
+              {p.malIn.map((k) => <Chip key={`mi${k}`} k={k} kind="mal" />)}
+              {p.malAsp.map((k) => <Chip key={`ma${k}`} k={k} kind="mal" asp />)}
+              {!any && <span className="cx-tile-none">·</span>}
+            </div>
+            <div className="cx-tile-read">{t(T.state[r.state])}</div>
+          </div>
+        )
+      })}
+    </div>
+  )
   const Block = ({ o, self, partner, label }) => {
     const s = crossLines(o, { L, N, self, partner })
     return (
       <div className="cx-block">
         <h5>{label}</h5>
+        <HouseMap o={o} />
         <ul className="cx-sum">
           {s.luck.map((l, i) => <li key={`l${i}`} className="cx-luck">{l}</li>)}
           {s.strained.map((l, i) => <li key={`s${i}`}>{l}</li>)}
@@ -58,6 +88,14 @@ export default function CrossSection({ cb, cg, L, N, who, cite }) {
       <h3>{t(T.title)} <small>{t(T.tag)}</small></h3>
       <p className="km-note">{t(T.basis)} {cite('BPHS ch.3 v.11, ch.26 vv.2-5, ch.11')}</p>
       <p className="km-small">{t(T.how)}</p>
+      <p className="cx-legend">
+        <span className="cx-pl cx-pl-ben"><i aria-hidden="true">+</i>{t(T.lg.benIn)}</span>
+        <span className="cx-pl cx-pl-ben cx-pl-asp"><i aria-hidden="true">+→</i>{t(T.lg.benAsp)}</span>
+        <span className="cx-pl cx-pl-mal"><i aria-hidden="true">−</i>{t(T.lg.malIn)}</span>
+        <span className="cx-pl cx-pl-mal cx-pl-asp"><i aria-hidden="true">−→</i>{t(T.lg.malAsp)}</span>
+        <span className="cx-lg-strain">{t(T.lg.strain)}</span>
+        <span>★ {t(T.lg.luck)}</span>
+      </p>
       <div className="km-two">
         <Side k="a" self={who('bride')} partner={who('groom')} />
         <Side k="b" self={who('groom')} partner={who('bride')} />

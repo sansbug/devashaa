@@ -214,6 +214,8 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   overlay is repeated in the D9 (owner, same day; `navamsha()`: houses from the D9 Lagn, natures from the birth
   chart, weak = sign of fall only) and shown APART from the D1, never merged. Never "removes" or "cancels", no
   score, no net, no ranking (`node web/test_crosschart.mjs` pins all of it). Not used: strength, degrees, Dasha.
+  The picture (owner, 2026-12-15): a house map, one tile a house, the partner's benefics as green chips and malefics
+  as red chips (filled = sits, outlined with an arrow = aspects, each with + or − so colour is not the only cue).
 - **Autosave** (owner, 2026-12-15: "once i give name and results should autosave"; `web/src/matches.js`). After a
   successful run, each NAMED person joins the saved charts (`profiles.js saveProfile`) and the pair joins
   `devashaa.matches` in localStorage (birth details + the Guna total for the label; at most 30). Neither name given =

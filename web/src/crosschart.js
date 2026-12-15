@@ -155,6 +155,14 @@ export const CROSS_TEXT = {
   sits: { en: 'sits', hi: 'बैठा' }, aspect: { en: 'full aspect', hi: 'पूर्ण दृष्टि' },
   strain: { en: 'under strain', hi: 'दबाव में' }, noStrain: { en: 'no malefic of its own', hi: 'अपना कोई पाप ग्रह नहीं' },
   luckTag: { en: 'luck', hi: 'भाग्य' },
+  lg: {
+    benIn: { en: 'partner’s benefic sits here', hi: 'साथी का शुभ ग्रह यहाँ बैठा' },
+    benAsp: { en: 'partner’s benefic aspects', hi: 'साथी के शुभ ग्रह की दृष्टि' },
+    malIn: { en: 'partner’s malefic sits here', hi: 'साथी का पाप ग्रह यहाँ बैठा' },
+    malAsp: { en: 'partner’s malefic aspects', hi: 'साथी के पाप ग्रह की दृष्टि' },
+    strain: { en: 'amber edge: own chart under strain', hi: 'पीला किनारा: अपनी कुंडली में दबाव' },
+    luck: { en: 'luck house', hi: 'भाग्य का भाव' },
+  },
 }
 
 const list = (ks, N) => ks.map((k) => N.grahaKey(k)).join(', ')

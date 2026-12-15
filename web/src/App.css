@@ -4121,6 +4121,31 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .cx-side h4 { margin: .2rem 0 .3rem; }
 .cx-block { border-top: 1px dashed #ecdcc0; padding-top: .35rem; margin-top: .35rem; }
 .cx-block h5 { margin: 0 0 .25rem; color: #7a4b00; font-size: .86rem; }
+/* the house map: one tile a house, the partner's planets as chips */
+.cx-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: .4rem; margin: .3rem 0 .6rem; }
+.cx-tile { border: 1px solid #e3d6bd; border-radius: 10px; padding: .35rem .45rem .3rem; background: #fff; display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.cx-tile.cx-t-strained { border-left: 4px solid #d6aa45; }
+.cx-t-support { background: #eef9f1; border-color: #9fd3b1; }
+.cx-t-pressure { background: #fdf0ee; border-color: #eab3ad; }
+.cx-t-both { background: #fff7e3; border-color: #e6cf94; }
+.cx-tile-head { display: flex; align-items: baseline; gap: .35rem; font-size: .72rem; color: var(--dim); line-height: 1.2; }
+.cx-tile-head b { font-size: 1.05rem; color: var(--ink); }
+.cx-tile-head span { flex: 1; min-width: 0; }
+.cx-tile-head em { font-style: normal; color: #c98a00; }
+.cx-tile-own { font-size: .68rem; color: #8a5a00; }
+.cx-tile-pl { display: flex; flex-wrap: wrap; gap: .2rem; min-height: 1.3rem; }
+.cx-tile-none { color: #bbb; }
+.cx-tile-read { font-size: .68rem; font-weight: 700; margin-top: auto; }
+.cx-t-support .cx-tile-read { color: #1d7a46; } .cx-t-pressure .cx-tile-read { color: #b3261e; }
+.cx-t-both .cx-tile-read { color: #8a5a00; } .cx-t-none .cx-tile-read { color: #999; font-weight: 400; }
+.cx-pl { display: inline-flex; align-items: center; gap: .15rem; font-size: .72rem; font-weight: 600; padding: 0 .4rem; border-radius: 99px; border: 1.5px solid; white-space: nowrap; }
+.cx-pl i { font-style: normal; font-weight: 800; }
+.cx-pl-ben { background: #1d7a46; border-color: #1d7a46; color: #fff; }
+.cx-pl-mal { background: #b3261e; border-color: #b3261e; color: #fff; }
+.cx-pl-ben.cx-pl-asp { background: #fff; color: #1d7a46; }
+.cx-pl-mal.cx-pl-asp { background: #fff; color: #b3261e; }
+.cx-legend { display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; font-size: .74rem; color: var(--dim); margin: .3rem 0 .5rem; }
+.cx-lg-strain { border-left: 4px solid #d6aa45; padding-left: .35rem; }
 .cx-sum { margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .88rem; }
 .cx-sum li { margin: .15rem 0; }
 .cx-sum .cx-luck { font-weight: 600; }

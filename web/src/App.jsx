@@ -688,34 +688,18 @@ export default function App() {
     return Object.keys(out).length ? out : null
   })()
 
-  if (route === '/pooja' || route.startsWith('/pooja/') || route.startsWith('/pooja?')) {
-    return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><PoojaApp route={route} go={go} lang={lang} setLang={changeLang} /></Suspense>
-  }
-  if (route === '/study') {
-    return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><StudyPage onBack={() => go('/')} birth={{ date, time, place }} /></Suspense>
-  }
-  if (route === '/match') {
-    return <LangContext.Provider value={langValue}><Suspense fallback={<div className="page"><p className="sub">…</p></div>}><MatchPage onBack={() => go('/')} refs={refs} setLang={changeLang} acct={acct} /></Suspense></LangContext.Provider>
-  }
-  if (route === '/privacy') return <Privacy onBack={() => go('/')} />
-  if (route === '/references') return <References lang={lang} onBack={() => go('/')} />
-  if (route === '/support') return <Support lang={lang} onBack={() => go('/')} />
-  if (route === '/compare') return <ComparePage lang={lang} onBack={() => go('/')} />
-  if (route === '/methodology') return <Methodology lang={lang} setLang={changeLang} onBack={() => go('/')} />
-  if (route === '/validation') return <ValidationPage lang={lang} setLang={changeLang} onBack={() => go('/')} />
-
-  return (
-    <LangContext.Provider value={langValue}>
-    <div className="page">
+  // The site's bar and trust row: the main page and Kundli Milan share it, so both carry one theme.
+  const siteHead = (on) => (
+    <>
       {/* One bar: the name on the left, the two sections of the site beside it,
           language and settings on the right. */}
       <div className="topbar">
         <h1 className="visually-hidden">Devashaa — Jyotiṣa birth charts</h1>
         <a className="topbar-logo" href="/" onClick={(e) => { e.preventDefault(); go('/') }}><Logo /></a>
         <nav className="site-tabs" aria-label={t('site.sections', 'Sections of the site')}>
-          <a className="on" href="/" aria-current="page">{t('site.jyotisha', 'Jyotiṣa charts')}</a>
+          <a className={on === "/" ? "on" : undefined} aria-current={on === "/" ? "page" : undefined} href="/" onClick={(e) => { e.preventDefault(); go("/") }}>{t('site.jyotisha', 'Jyotiṣa charts')}</a>
           <a href="/pooja" onClick={(e) => { e.preventDefault(); go('/pooja') }}>{t('site.pooja', 'Pūjā & Havan')}</a>
-          <a href="/match" onClick={(e) => { e.preventDefault(); go('/match') }}>{t('site.match', 'Kundli Milan')}</a>
+          <a className={on === "/match" ? "on" : undefined} aria-current={on === "/match" ? "page" : undefined} href="/match" onClick={(e) => { e.preventDefault(); go('/match') }}>{t('site.match', 'Kundli Milan')}</a>
           {/* Vedela is another server's pages under /vedela/ (web/vedela-worker.js): a real link, not a route. */}
           <a href="/vedela/">{t('site.vedela', 'Vedela')}</a>
         </nav>
@@ -729,6 +713,7 @@ export default function App() {
         {/* Opens the account panel under the bar (sign in, create an account, sync). */}
         <button type="button" className="topbar-signin" aria-expanded={savedOpen}
                 onClick={() => {
+                  if (on !== '/') go('/')
                   setSavedOpen(true)
                   setTimeout(() => document.querySelector('.saved')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
                 }}>
@@ -742,6 +727,29 @@ export default function App() {
         <a href={import.meta.env.VITE_SOURCE_URL || 'https://github.com/sansbug/devashaa'} target="_blank" rel="noreferrer"><i>{'</>'}</i>{t('trust.open', 'Open source')}</a>
         <a href="/compare" onClick={(e) => { e.preventDefault(); go('/compare') }}><i>≠</i>{t('trust.compare', 'Why charts differ between apps')}</a>
       </nav>
+    </>
+  )
+
+  if (route === '/pooja' || route.startsWith('/pooja/') || route.startsWith('/pooja?')) {
+    return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><PoojaApp route={route} go={go} lang={lang} setLang={changeLang} /></Suspense>
+  }
+  if (route === '/study') {
+    return <Suspense fallback={<div className="page"><p className="sub">…</p></div>}><StudyPage onBack={() => go('/')} birth={{ date, time, place }} /></Suspense>
+  }
+  if (route === '/match') {
+    return <LangContext.Provider value={langValue}><Suspense fallback={<div className="page"><p className="sub">…</p></div>}><MatchPage onBack={() => go('/')} refs={refs} setLang={changeLang} acct={acct} header={siteHead('/match')} /></Suspense></LangContext.Provider>
+  }
+  if (route === '/privacy') return <Privacy onBack={() => go('/')} />
+  if (route === '/references') return <References lang={lang} onBack={() => go('/')} />
+  if (route === '/support') return <Support lang={lang} onBack={() => go('/')} />
+  if (route === '/compare') return <ComparePage lang={lang} onBack={() => go('/')} />
+  if (route === '/methodology') return <Methodology lang={lang} setLang={changeLang} onBack={() => go('/')} />
+  if (route === '/validation') return <ValidationPage lang={lang} setLang={changeLang} onBack={() => go('/')} />
+
+  return (
+    <LangContext.Provider value={langValue}>
+    <div className="page">
+      {siteHead('/')}
       {health && health.status !== 'ok' && (
         <header className="hdr-meta">
           <div className={`health ${health.status}`}>{`● ephemeris ${health.status}: charts refused`}</div>

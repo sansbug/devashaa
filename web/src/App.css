@@ -4301,3 +4301,40 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .ld-houses { white-space: nowrap; }
 .ld-houses small { margin-left: .25rem; font-size: .72rem; color: var(--dim); font-variant-numeric: tabular-nums; }
 .ld-houses small + small::before { content: '·'; margin-right: .25rem; }
+
+/* Kundli Milan in the SITE's theme (owner, 2026-12-15: "use the same theme as main page"). Surfaces, lines, text and
+   the main buttons come from the theme. Green, red and amber stay as the meaning colours, mixed into the panel. */
+.km { --km-ok: #1d7a46; --km-bad: #b3261e; --km-mid: #8a5a00; }
+:root[data-theme='midnight'] .km { --km-ok: #6fd3a0; --km-bad: #ff8f96; --km-mid: #e8c36a; }
+.km-caution, .km .kf-rule { background: var(--accent-soft); border-left-color: var(--accent); color: var(--ink); }
+.km-sec { background: var(--sunken); border-color: var(--line); }
+.km-person { background: var(--panel); border: 1px solid var(--tile-line); border-radius: 10px; box-shadow: var(--glow, none); }
+.km-person legend { font-family: inherit; color: var(--ink); }
+.km-person-sub, .km-person label, .km-go-sub, .km .kf-small, .km .kf-k small { color: var(--dim); }
+.km-person input, .km-person select, .km-person .place-field input { background: var(--panel); border-color: var(--line); color: var(--ink); border-radius: 6px; }
+.km-person input:focus, .km-person select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.km-go, .km-go:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 6px; box-shadow: var(--accent-glow, none); font-weight: 600; }
+.km-go:hover:not(:disabled) { filter: brightness(1.06); }
+.km-go:disabled { opacity: .35; }
+.km-table, .km-ex li, .km-saved, .km-card, .cx-tile, .km .kf-mine, .km .kf-form, .km .kf-match { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.km-table th, .km-table td, .cx-block, .kl-verse, .km .kf-inc, .km .kf-k td { border-color: var(--line); }
+.km-table tfoot th, .km-table tfoot td { background: var(--accent-soft); }
+.km-saved summary, .cx-block h5, .cx-all summary, .km .kf h3, .km .kf-x, .km .kf-score { color: var(--ink); }
+.km-saved-x, .km-flag, .cx-tile-own, .cx-tag { color: var(--dim); }
+.km-q { background: var(--quote-bg); border-left-color: var(--accent); }
+.km-lang button[aria-pressed="true"] { outline-color: var(--accent); }
+.km .kf { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.km .kf-yes { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.km-saved-note, .km .kf-contact { color: var(--km-ok); }
+.km-table tr.km-def > th, .km-table tbody tr.km-def > th, .km-table tr.km-def .km-pts b { color: var(--km-bad); }
+.km-ex-met .km-chip, .cx-support .km-chip, .pr-agrees .km-chip { color: var(--km-ok); border-color: var(--km-ok); background: color-mix(in srgb, var(--km-ok) 12%, var(--panel)); }
+.cx-pressure .km-chip, .pr-not .km-chip { color: var(--km-bad); border-color: var(--km-bad); background: color-mix(in srgb, var(--km-bad) 10%, var(--panel)); }
+.km-ex-undetermined .km-chip, .cx-both .km-chip, .pr-middling .km-chip { color: var(--km-mid); border-color: var(--km-mid); background: color-mix(in srgb, var(--km-mid) 12%, var(--panel)); }
+.km-ex-not_met .km-chip, .cx-none .km-chip, .pr-undetermined .km-chip { color: var(--dim); border-color: var(--line); background: var(--sunken); }
+.cx-t-support { background: color-mix(in srgb, var(--km-ok) 9%, var(--panel)); border-color: color-mix(in srgb, var(--km-ok) 40%, var(--line)); }
+.cx-t-pressure { background: color-mix(in srgb, var(--km-bad) 8%, var(--panel)); border-color: color-mix(in srgb, var(--km-bad) 35%, var(--line)); }
+.cx-t-both { background: color-mix(in srgb, #d6aa45 14%, var(--panel)); border-color: color-mix(in srgb, #d6aa45 55%, var(--line)); }
+.cx-t-support .cx-tile-read { color: var(--km-ok); } .cx-t-pressure .cx-tile-read { color: var(--km-bad); }
+.cx-t-both .cx-tile-read { color: var(--km-mid); } .cx-t-none .cx-tile-read, .cx-tile-none { color: var(--dim); }
+.cx-pl-ben.cx-pl-asp { background: var(--panel); color: var(--km-ok); border-color: var(--km-ok); }
+.cx-pl-mal.cx-pl-asp { background: var(--panel); color: var(--km-bad); border-color: var(--km-bad); }

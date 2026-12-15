@@ -66,7 +66,7 @@ function Person({ who, label, value, onChange, profiles }) {
 
 const EMPTY = { name: '', date: '', time: '', place: null }
 
-export default function MatchPage({ onBack, refs, setLang, acct }) {
+export default function MatchPage({ onBack, refs, setLang, acct, header }) {
   const { lang } = useLang()
   const L = lang === 'hi' ? 'hi' : 'en'
   const W = (en, hi) => (L === 'hi' ? hi : en)
@@ -129,14 +129,16 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
 
   return (
     <div className="page km">
-      <p className="km-top"><a href="/" onClick={(e) => { e.preventDefault(); onBack() }}>{W('← back to the chart', '← कुंडली पर वापस')}</a>
-        {setLang && (
-          <span className="km-lang" role="group" aria-label="Language">
-            <button type="button" aria-pressed={L === 'en'} onClick={() => setLang('en')}>English</button>
-            <button type="button" aria-pressed={L === 'hi'} onClick={() => setLang('hi')}>हिंदी</button>
-          </span>
-        )}
-      </p>
+      {header || (
+        <p className="km-top"><a href="/" onClick={(e) => { e.preventDefault(); onBack() }}>{W('← back to the chart', '← कुंडली पर वापस')}</a>
+          {setLang && (
+            <span className="km-lang" role="group" aria-label="Language">
+              <button type="button" aria-pressed={L === 'en'} onClick={() => setLang('en')}>English</button>
+              <button type="button" aria-pressed={L === 'hi'} onClick={() => setLang('hi')}>हिंदी</button>
+            </span>
+          )}
+        </p>
+      )}
       <h2>{W('Kundli Milan: matching two charts', 'कुंडली मिलान: दो कुंडलियों का मिलान')}</h2>
       <p className="km-lede">{W('Each traditional method is shown on its own, with its source. They are not added into one score or percentage. No text gives a way to weigh one against another.',
         'हर पारंपरिक विधि अलग दिखाई गई है, अपने स्रोत के साथ। इन्हें जोड़कर एक अंक या प्रतिशत नहीं बनाया गया। कोई ग्रंथ एक विधि को दूसरी के सामने तौलने का तरीका नहीं देता।')}</p>

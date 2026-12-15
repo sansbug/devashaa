@@ -26,7 +26,7 @@ import { handlePooja, forgetPandit, PoojaRoom } from './pooja-worker.js'
 import { handleStudy } from './study-worker.js'
 import { handleVedela } from './vedela-worker.js'
 import { handleKmatch, forgetMatches } from './kmatch-worker.js'
-import { handleFunzilla } from './funzilla-worker.js'
+import { handleFunzilla, handlePrivatePage } from './funzilla-worker.js'
 
 // The live-room Durable Object class must be exported from the entry module.
 export { PoojaRoom }
@@ -120,6 +120,8 @@ export default {
 
     // One private page behind an access code; the page itself is in R2, never in this repo (funzilla-worker.js).
     if (path === '/funzilla' || path.startsWith('/funzilla/')) return handleFunzilla(request, env)
+    // A second private page with its own code. /Premlabs (as it is shared) goes to /premlabs.
+    if (/^\/premlabs(\/|$)/i.test(path)) return handlePrivatePage(request, env, 'premlabs')
 
     // A shared chart (/c/<id>) is someone's own: the app page is served, marked never to be indexed.
     if (path.startsWith('/c/')) {

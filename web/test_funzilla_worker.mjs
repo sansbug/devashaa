@@ -1,6 +1,6 @@
 // node web/test_funzilla_worker.mjs — the access-code gate of /funzilla, run against the handler itself.
 import assert from 'node:assert/strict'
-import { handleFunzilla } from './funzilla-worker.js'
+import { handleFunzilla, handlePrivatePage } from './funzilla-worker.js'
 
 const PAGE = '<!doctype html><title>report</title><p>the private page</p>'
 const bucket = (has) => ({ get: async (k) => (has && k === 'private/funzilla/report.html' ? { body: PAGE } : null) })
@@ -49,4 +49,32 @@ r = await handleFunzilla(new Request(U + '/x'), env)
 assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), U)
 r = await handleFunzilla(new Request(U, { method: 'DELETE' }), env)
 assert.equal(r.status, 405)
+
+// The second page: its own address, its own code, its own file. One page's code never opens the other.
+const P = 'https://devashaa.com/premlabs'
+const PAGE2 = '<!doctype html><title>second</title><p>the second page</p>'
+const env2 = { FUNZILLA_CODE: 'right-code-123', PREMLABS_CODE: 'other-code-456', REC: { get: async (k) => (k === 'private/premlabs/report.html' ? { body: PAGE2 } : k === 'private/funzilla/report.html' ? { body: PAGE } : null) } }
+const post2 = (u, code) => new Request(u, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'code=' + encodeURIComponent(code) })
+r = await handlePrivatePage(new Request(P), env2, 'premlabs')
+assert.equal(r.status, 200); guarded(r)
+let t2 = await r.text()
+assert.ok(t2.includes('action="/premlabs"') && !t2.includes('the second page'))
+r = await handlePrivatePage(post2(P, 'right-code-123'), env2, 'premlabs')
+assert.equal(r.status, 401, "the first page's code must not open the second"); assert.ok(!(await r.text()).includes('the second page'))
+r = await handleFunzilla(post2(U, 'other-code-456'), env2)
+assert.equal(r.status, 401, "the second page's code must not open the first")
+r = await handlePrivatePage(post2(P, 'other-code-456'), env2, 'premlabs')
+assert.equal(r.status, 200); guarded(r); assert.equal(await r.text(), PAGE2)
+r = await handleFunzilla(post2(U, 'right-code-123'), env2)
+assert.equal(await r.text(), PAGE)
+// Only the first page's code set: the second stays locked.
+r = await handlePrivatePage(post2(P, 'right-code-123'), env, 'premlabs')
+assert.equal(r.status, 503)
+// The address as it is shared (/Premlabs) and deeper paths go to the one address.
+for (const u of ['https://devashaa.com/Premlabs', P + '/x']) {
+  r = await handlePrivatePage(new Request(u), env2, 'premlabs')
+  assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), P)
+}
+r = await handlePrivatePage(new Request(P), env2, 'nothing')
+assert.equal(r.status, 404)
 console.log('ok')

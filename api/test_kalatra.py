@@ -214,3 +214,36 @@ def test_references_off_keeps_the_attribution():
     out = prose.scrub_payload({"analysis": {"kalatra": r}})
     assert out["analysis"]["kalatra"] == r
     assert prose.scrub("The text says the spouse dies.") != "The text says the spouse dies."   # why the key is exempt
+
+
+def test_hindi_reason_lines():
+    """Every per-chart reason line has our Hindi, one sentence for each English one, with names left as placeholders."""
+    rnd, seen = random.Random(11), set()
+
+    def check(en, hi):
+        assert hi, en
+        bare = re.sub(r"\{[gs]:\w+\}", "", hi)
+        assert re.search(r"[ऀ-ॿ]", bare) and not re.search(r"[A-Za-z]", bare), hi
+        assert ";" not in hi and "—" not in hi and "–" not in hi, hi
+        assert not re.search(r"आपक|न्त|न्द|ङ्ग|ञ्च|म्ब", hi), hi
+        assert sorted(re.findall(r"\{[gs]:\w+\}", en)) == sorted(re.findall(r"\{[gs]:\w+\}", hi)), (en, hi)   # the same names, none dropped
+        assert len(re.findall(r"।", hi)) == len(re.findall(r"[.](?:\s|$)", en)), (en, hi)
+        seen.add(re.sub(r"\{[gs]:\w+\}", "X", en))
+
+    for _ in range(600):
+        signs = {k: rnd.randrange(12) for k in ALL if k != "ketu"}
+        signs["ketu"] = (signs["rahu"] + 6) % 12
+        up = {k: rnd.randrange(1, 13) for k in ("dhooma", "chapa", "paridhi", "kala")}
+        r = run(rnd.randrange(12), deg={k: rnd.random() * 30 for k in ALL}, mw=rnd.random() < .5, up=up, **signs)
+        assert not r["errors"], r["errors"]
+        for v in r["verses"]:
+            for c in v["clauses"]:
+                check(c["says"], c["says_hi"])
+                check(c["why"], c["why_hi"])
+        for x in r["timing"] + r["partner"]:
+            for d in [x, x.get("also") or {}] + x.get("groups", []) + x.get("planets", []) + x.get("or_planets", []):
+                if "why" in d:
+                    check(d["why"], d["why_hi"])
+        for m in r["mangal"]["malefic_8"]:
+            check(m["why"], m["why_hi"])
+    assert len(seen) > 120, len(seen)

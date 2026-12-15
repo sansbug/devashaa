@@ -1,7 +1,7 @@
 // Kundli Milan, section 4: the 7th-house chapters of Phaladeepika (Adhyaya 10) and Jataka Parijata (Adhyaya 14).
 // Everything here comes from `chart.analysis.kalatra` (api/kalatra.py, register in api/kalatra_rules.py).
 // No score, no net verdict. A sensitive verse is shown whole and only when the reader asks.
-// The gists, "not carried" lines and notes are EN + HI (kalatra_rules_hi.py). The per-chart "says / why" lines are English only so far: the page says so in Hindi.
+// The gists, "not carried" lines and notes are EN + HI (kalatra_rules_hi.py). The per-chart "says / why" lines are EN + HI too (`says_hi` / `why_hi` from api/kalatra.py); a chart cast before that shows them in English.
 
 const PHASE = {
   start: ['at the start of its Dasha', 'अपनी दशा के आरंभ में'],
@@ -30,6 +30,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
   const hi = L === 'hi'
   const gist = (v) => (hi && v.gist_hi) || v.gist
   const leftOut = (v) => (hi && v.left_out_hi) || v.left_out
+  const why = (x) => fill((hi && x.why_hi) || x.why)
   const notes = (v) => (hi && v.notes_hi && v.notes_hi.length === (v.notes || []).length ? v.notes_hi : v.notes) || []
   const moonOf = (c) => (c.grahas || []).find((x) => x.key === 'moon')
   const src = kb.source
@@ -46,7 +47,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
       <blockquote className="km-q">{gist(v)} {ref(v)}</blockquote>
       {clauses.length > 0 && (
         <ul className="kl-why">
-          {clauses.map((c, i) => <li key={i}><b>{c.says}</b> {fill(c.why)}</li>)}
+          {clauses.map((c, i) => <li key={i}><b>{(hi && c.says_hi) || c.says}</b> {why(c)}</li>)}
         </ul>
       )}
       <Extra v={v} />
@@ -91,7 +92,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
         <span className="km-chip">{hit.length ? W('Among them', 'इनमें है') : W('Not among them', 'इनमें नहीं')}</span>
         {W(`${who(from)}’s chart names ${p.signs.length} of the 12 signs: ${signs(p.signs)}. ${who(to)}’s Moon is in ${N.rasi(moon.rasi)}.`,
           `${who(from)} की कुंडली 12 में से ${p.signs.length} राशियाँ बताती है: ${signs(p.signs)}। ${who(to)} का चंद्र ${N.rasi(moon.rasi)} में है।`)}
-        {hit.map((gr, i) => <i key={i}> {fill(gr.why)}</i>)}
+        {hit.map((gr, i) => <i key={i}> {why(gr)}</i>)}
         {p.navamsa != null && d9 != null && (
           <> {W(`The verse also names the Navamsha of ${N.rasi(p.navamsa)}. That Moon’s Navamsha is ${N.rasi(d9)}.`, `श्लोक ${N.rasi(p.navamsa)} का नवांश भी बताता है। उस चंद्र का नवांश ${N.rasi(d9)} है।`)}</>
         )}
@@ -120,13 +121,13 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
     }
     const run = (g) => (maha?.lord === g ? W(' Its Maha-Dasha is running now.', ' इसकी महादशा अभी चल रही है।') : '') + (antar?.lord === g ? W(' Its Antar-Dasha is running now.', ' इसकी अंतर्दशा अभी चल रही है।') : '')
     const Planet = ({ p }) => (
-      <li><b>{N.grahaKey(p.g)}</b>: {fill(p.why)}
+      <li><b>{N.grahaKey(p.g)}</b>: {why(p)}
         {p.phase && <> {W(`By Jataka Parijata 14.30 it acts ${PHASE[p.phase][0]}.`, `जातक पारिजात 14.30 के अनुसार यह ${PHASE[p.phase][1]} फल देता है।`)}</>}
         {span(p.g)}{run(p.g)}
       </li>
     )
     const Transit = ({ t }) => (
-      <p className="kl-tr">{W(`${t.movers.map((k) => N.grahaKey(k)).join(t.all ? ' and ' : ' or ')} passing through: `, `${t.movers.map((k) => N.grahaKey(k)).join(t.all ? ' और ' : ' या ')} का गोचर: `)}<b>{signs(t.signs)}</b>. <span className="km-small">{fill(t.why)}</span></p>
+      <p className="kl-tr">{W(`${t.movers.map((k) => N.grahaKey(k)).join(t.all ? ' and ' : ' or ')} passing through: `, `${t.movers.map((k) => N.grahaKey(k)).join(t.all ? ' और ' : ' या ')} का गोचर: `)}<b>{signs(t.signs)}</b>{W('.', '।')} <span className="km-small">{why(t)}</span></p>
     )
     return (
       <div className="km-card">
@@ -164,7 +165,7 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
         <p>{m.mars_34
           ? W(`Mangal is in the ${ORD(m.mars_house)} house. That house is in this text’s list.`, `मंगल ${m.mars_house}वें भाव में है। यह भाव इस ग्रंथ की सूची में है।`)
           : W(`Mangal is in the ${ORD(m.mars_house)} house. That house is not in this text’s list.`, `मंगल ${m.mars_house}वें भाव में है। यह भाव इस ग्रंथ की सूची में नहीं है।`)}</p>
-        {k === 'bride' && m.malefic_8.map((x, i) => <p key={i}>{fill(x.why)} {cite('Jātaka Pārijāta 14.35')}</p>)}
+        {k === 'bride' && m.malefic_8.map((x, i) => <p key={i}>{why(x)} {cite('Jātaka Pārijāta 14.35')}</p>)}
         {m.malefics_2_7.met && <p>{W(`Malefics are in the 2nd (${names(m.malefics_2_7.second)}) and in the 7th (${names(m.malefics_2_7.seventh)}).`, `दूसरे (${names(m.malefics_2_7.second)}) और सातवें (${names(m.malefics_2_7.seventh)}) भाव में पाप ग्रह हैं।`)} {cite('Jātaka Pārijāta 14.36')}</p>}
       </div>
     )
@@ -179,7 +180,6 @@ export default function KalatraSection({ cb, cg, L, W, N, who, cite, Held }) {
       <p className="km-note">{W(`Each verse is tested on its own stated condition. ${kb.registered} verses are registered. The wording is ours, after V. Subrahmanya Sastri’s translations. ${kb.silent}`,
         `हर श्लोक अपनी ही बताई शर्त पर जाँचा गया है। ${kb.registered} श्लोक दर्ज हैं। शब्द हमारे हैं, वी. सुब्रह्मण्य शास्त्री के अनुवादों के आधार पर। दोनों अध्याय कोई अंक या तौलने का तरीका नहीं देते।`)}
         {' '}{cite(`${src.pd.text}, ${src.pd.translator}, ${src.pd.edition} · ${src.jp.text}, ${src.jp.translator}`)}</p>
-      {L === 'hi' && <p className="km-small">हर श्लोक का सार हिंदी में है। उसके नीचे कुंडली पर लागू होने के कारण की पंक्तियाँ अभी अंग्रेज़ी में हैं।</p>}
       <p className="km-small">{W('Both chapters were written for another time. Many verses state a hard result as a flat rule. A verse is one text’s statement and is not a forecast for a person.',
         'दोनों अध्याय किसी और समय के लिए लिखे गए थे। कई श्लोक कठोर फल को सीधा नियम कहते हैं। श्लोक एक ग्रंथ का कथन है, किसी व्यक्ति का भविष्य नहीं।')}</p>
 

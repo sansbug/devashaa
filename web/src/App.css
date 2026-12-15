@@ -4338,3 +4338,38 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .cx-t-both .cx-tile-read { color: var(--km-mid); } .cx-t-none .cx-tile-read, .cx-tile-none { color: var(--dim); }
 .cx-pl-ben.cx-pl-asp { background: var(--panel); color: var(--km-ok); border-color: var(--km-ok); }
 .cx-pl-mal.cx-pl-asp { background: var(--panel); color: var(--km-bad); border-color: var(--km-bad); }
+
+/* Kundli Milan section 7: the marriage Muhurta (MuhurtaSection.jsx). Meaning colours as in the rest of /match. */
+.mh-form { display: flex; flex-wrap: wrap; gap: .6rem .8rem; align-items: flex-end; margin: .5rem 0; }
+.mh-form label, .mh-lab { display: flex; flex-direction: column; font-size: .78rem; color: var(--dim); gap: .2rem; }
+.mh-form input, .mh-form select { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: .35rem .45rem; font: inherit; }
+.mh-place { flex: 1 1 14rem; min-width: 0; }
+.mh-place .place-field .picked { position: static; margin-top: 0; white-space: normal; }
+.mh-form .km-go { width: auto; flex: 0 0 auto; padding: .45rem .9rem; }
+.mh-days { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .4rem; }
+.mh-day { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: .35rem .6rem .45rem; min-width: 0; }
+.mh-d-clear { border-left-color: var(--km-ok); } .mh-d-faults, .mh-d-depends { border-left-color: var(--km-mid); } .mh-d-avoid { border-left-color: var(--km-bad); opacity: .8; }
+.mh-day-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; width: 100%; background: none; border: 0; padding: .15rem 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.mh-date { min-width: 6.5rem; } .mh-nak { color: var(--dim); font-size: .82rem; flex: 1 1 auto; } .mh-open { font-weight: 700; color: var(--accent); }
+.mh-win { margin: .15rem 0 0; font-size: .84rem; font-variant-numeric: tabular-nums; } .mh-why, .mh-min { color: var(--dim); font-size: .78rem; }
+.mh-tag { display: inline-block; margin-left: .35rem; padding: 0 .4rem; border-radius: 99px; border: 1px solid; font-size: .68rem; white-space: nowrap; }
+.mh-win .mh-tag:first-child { margin-left: 0; }
+.mh-t-fault, .mh-p-avoid { color: var(--km-bad); border-color: var(--km-bad); }
+.mh-t-regional, .mh-p-middle { color: var(--km-mid); border-color: var(--km-mid); }
+.mh-p-ok { color: var(--km-ok); border-color: var(--km-ok); }
+.mh-d-clear .km-chip, .mh-ok .km-chip, .mh-c.mh-ok .km-chip, .mh-c.mh-met .km-chip, .mh-l-ok .km-chip { color: var(--km-ok); border-color: var(--km-ok); background: color-mix(in srgb, var(--km-ok) 12%, var(--panel)); }
+.mh-d-avoid .km-chip, .mh-c.mh-avoid .km-chip, .mh-c.mh-fault .km-chip, .mh-l-avoid > p > .km-chip { color: var(--km-bad); border-color: var(--km-bad); background: color-mix(in srgb, var(--km-bad) 12%, var(--panel)); }
+.mh-d-faults .km-chip, .mh-d-depends .km-chip, .mh-lifted .km-chip, .mh-l-lifted > p > .km-chip, .mh-c.mh-regional .km-chip, .mh-c.mh-middle .km-chip, .mh-c.mh-not_determined .km-chip { color: var(--km-mid); border-color: var(--km-mid); background: color-mix(in srgb, var(--km-mid) 12%, var(--panel)); }
+.mh-c.mh-note .km-chip, .mh-c.mh-not_met .km-chip { color: var(--dim); border-color: var(--line); background: var(--sunken); }
+.mh-detail { margin-top: .5rem; padding-top: .5rem; border-top: 1px dashed var(--line); font-size: .86rem; }
+.mh-detail h4 { margin: .4rem 0 .3rem; font-size: .9rem; }
+.mh-detail details, .mh-more { margin: .3rem 0; } .mh-detail summary, .mh-more summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: .84rem; }
+.mh-wins, .mh-checks { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .25rem; }
+.mh-wins li { padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); }
+.mh-checks li { font-size: .82rem; line-height: 1.45; }
+.mh-lagna { margin: .4rem 0; padding: .3rem .5rem; border-left: 3px solid var(--line); }
+.mh-l-ok { border-left-color: var(--km-ok); } .mh-l-lifted { border-left-color: var(--km-mid); } .mh-l-avoid { border-left-color: var(--km-bad); }
+.mh-lagna > p { margin: 0 0 .2rem; }
+.mh-dot { font-weight: 400; font-size: .74rem; margin-left: .3rem; color: var(--dim); }
+.mh-dot.mh-avoid, .mh-dot.mh-fault { color: var(--km-bad); } .mh-dot.mh-ok { color: var(--km-ok); }
+.mh-place .place-field label[for="place-muhurta"], .mh-place label[for="place-muhurta"]:not(.mh-lab) { display: none; }

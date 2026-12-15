@@ -130,6 +130,8 @@ EXCLUDE_KEYS = {
     "kalatra",
     # /api/match `porutham` (porutham.py): the same reason. Each line reports what Kalaprakasika says.
     "porutham",
+    # /api/match/muhurta (vivaha.py): the same reason. Each line says what the verse or the translator states.
+    "muhurta",
 }
 
 

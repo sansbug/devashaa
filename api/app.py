@@ -1282,6 +1282,49 @@ def match_kootas():
     return jsonify(out)
 
 
+@app.post("/api/match/muhurta")
+def match_muhurta():
+    """Marriage Muhurta by Muhurta Cintamani ch.6 (vivaha.py): a range of days, or one day in full.
+
+    Body: {"latitude", "longitude", "timezone"?, "from": "YYYY-MM-DD", "days": 1-190} for the list,
+    or {"date": "YYYY-MM-DD"} in place of from/days for one day with its rising signs.
+    Optional "bride" / "groom": {"moon": sidereal longitude, "lagna_sign": 0-11}. No birth details travel.
+    """
+    import vivaha
+    body = request.get_json(silent=True) or {}
+    try:
+        lat, lon = float(body["latitude"]), float(body["longitude"])
+        one = body.get("date")
+        d = datetime.strptime(str(one or body["from"]), "%Y-%m-%d").date()
+        days = 1 if one else int(body.get("days") or 90)
+        if not (-66 <= lat <= 66 and -180 <= lon <= 180):
+            raise ValueError("place out of range")
+    except Exception:  # noqa: BLE001
+        return jsonify({"error": "need latitude, longitude and a date (YYYY-MM-DD) as `from` or `date`"}), 400
+    if not EPHE_YEAR_MIN <= d.year <= EPHE_YEAR_MAX - 1:
+        return jsonify({"error": f"year outside ephemeris range ({EPHE_YEAR_MIN}-{EPHE_YEAR_MAX})."}), 400
+    tz_name = body.get("timezone") or timezone_at(lat, lon)
+
+    def person(p):
+        if not isinstance(p, dict):
+            return None
+        out = {}
+        try:
+            if p.get("moon") is not None and 0 <= float(p["moon"]) < 360:
+                out["moon"] = float(p["moon"])
+            if p.get("lagna_sign") is not None and 0 <= int(p["lagna_sign"]) < 12:
+                out["lagna_sign"] = int(p["lagna_sign"])
+        except (TypeError, ValueError):
+            return None
+        return out or None
+    try:
+        b, g = person(body.get("bride")), person(body.get("groom"))
+        out = vivaha.day(d, lat, lon, tz_name, b, g) if one else vivaha.screen(d, days, lat, lon, tz_name, b, g)
+    except Exception as e:  # noqa: BLE001
+        return jsonify({"error": f"Could not compute the Muhurta: {e}"}), 400
+    return jsonify({"muhurta": out})
+
+
 @app.post("/api/match/rank")
 def match_rank():
     """The best 1-50 partners among listed kundlis by the plain 36-Guna total (ashtakoota.rank).

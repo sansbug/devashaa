@@ -8,6 +8,7 @@
  *   2. Mangal dosh for each person (doshas.js, BPHS ch.80 vv.47-49), and what vv.48-49 say when both have it.
  *   3. The D1 and D9 side by side: the 7th house, its lord, Shukr, Guru, the D9 Lagn, with the registered passages
  *      on the 7th house. Facts and passages only. No score.
+ *   7. The marriage Muhurta (MuhurtaSection.jsx, api/vivaha.py): days for a place, each test with its verse. No score.
  * A verse that speaks of a death or the loss of children is shown only when the reader asks.
  * Birth details go to /api/chart (as for any chart). /api/match receives the two Moon longitudes only.
  */
@@ -25,6 +26,7 @@ import { CARE } from './walkthrough.js'
 import KalatraSection from './KalatraSection.jsx'
 import PoruthamSection from './PoruthamSection.jsx'
 import CrossSection from './CrossSection.jsx'
+import MuhurtaSection from './MuhurtaSection.jsx'
 const MatchFinder = lazy(() => import('./MatchFinder.jsx'))
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
@@ -297,10 +299,8 @@ function Results({ res, L, W, N, who, cite, Held }) {
       {/* 6. What each chart brings to the other: OUR reading, labelled. No text gives a cross-chart rule. */}
       <CrossSection cb={cb} cg={cg} L={L} N={N} who={who} cite={cite} />
 
-      <section className="km-sec km-not">
-        <h3>{W('Not shown here', 'यहाँ नहीं दिखाया गया')}</h3>
-        <p>{W('The marriage Muhurta is a separate question and is not part of this page.', 'विवाह मुहूर्त अलग प्रश्न है और इस पृष्ठ का भाग नहीं।')}</p>
-      </section>
+      {/* 7. The marriage Muhurta (Muhurta Chintamani ch.6): a separate question. Days and hours, each test cited, no score. */}
+      <MuhurtaSection cb={cb} cg={cg} L={L} W={W} N={N} who={who} cite={cite} />
     </div>
   )
 }

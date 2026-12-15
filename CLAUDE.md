@@ -184,8 +184,33 @@ also says these are cultural, interpretive systems, not scientifically tested pr
 - Ours, declared on the page: two lords are "friends" when each names the other a friend in vv.27-28 (or one planet
   rules both). v.32's "strong" Navamsha lords are not assessed, so that way reports "not determined".
 - `POST /api/match` takes only the two sidereal Moon longitudes; the birth details go to `/api/chart` as usual.
-- Muhurta Chintamani is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams. NOT built yet:
-  marriage Muhurta.
+- Muhurta Chintamani is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams.
+- **Section 7: the marriage Muhurta, Muhurta Chintamani ch.6** (owner, 2026-12-15: "now build the marriage muhurta";
+  `api/vivaha.py` is the register and the engine, `MuhurtaSection.jsx`, `POST /api/match/muhurta`: `from` + `days`
+  (max 190) for the day list, `date` for one day in full). Sharma's translation, verses read from the PAGE IMAGES
+  (printed pp.146-224; also 1.46-50 and 5.27). Sent: the wedding place, the dates, each person's Moon longitude and
+  Lagn sign. No birth details (/privacy names the request). **No score, no ranking, no "best day".**
+  - A stretch is LISTED when the season verses (6.13 Sun's sign, combust Guru / Shukr, added month, 1.48 Guru's sign,
+    6.79 the Sun's entry) and 6.55 (Nakshatr, Tithi, weekday, Vedha) accept it, with the junctions of 6.43 and Bhadra
+    cut out. A named fault verse met on it (6.45 Moon's company, 6.61, 6.67 Jamitra, 6.70 Dasha-yog) is shown as a
+    red tag BESIDE it and does not hide it. Latta, Upagraha and the burnt Tithi are "regional" (6.69 and the note).
+  - A rising sign is ok / lifted / avoid: "lifted" = a verse rejects it (6.81 blind, deaf, lame; 6.86 places; 6.44
+    Kartari; 6.46-48 eighth and twelfth signs) AND a removal verse of the same text (6.83, 6.88-91) is met. The fault
+    and the removal are both shown. A removal never changes what a check reports.
+  - 6.12 (Guru for the bride, the Sun for the groom, the Moon for both, by the TRANSLATOR's table) is shown apart
+    and is never part of a day's status.
+  - ⚠ Ours, declared in the docstring and on the page (`READINGS`): fault verses are reported, not used to reject
+    (first run rejected 177 of 180 days); Jamitra is a fault only in the 55th Navamsha (translator's note), a planet
+    in the 7th sign is a note; combustion arcs 11° and 9° are the translator's; weekdays are the translator's gloss.
+  - ⚠ The book's faults, declared: pp.219-220 the English lags one verse behind the Sanskrit (the dusk hour is cited
+    6.99 and 6.101 by the Sanskrit); p.184's note reverses the verse's order for Kartari; p.196's note counts Rahu's
+    kick forwards, the verse backwards. The verse is followed each time.
+  - Not tested, listed on the page (`NOT_CHECKED`): the childhood / old-age days of Guru and Shukr, portents,
+    eclipses, planetary war, strength, the first-born and birth-month rules. Results that speak of a death or a loss
+    are NOT carried at all: a check says only that the text rejects the hour.
+  - ⚠ `muhurta` is in `prose.EXCLUDE_KEYS` (same reason as `kalatra`). `api/test_vivaha.py`. This is NOT the Pūjā
+    section's `api/muhurta.py` (almanac convention, a different engine).
+- /match uses the site's shared `siteHead` bar and the theme block at the end of App.css (`--km-ok/bad/mid`).
 - **Section 5: the ten Poruthams, Kalaprakasika ch.13** (owner, 2026-12-14: "now do the 10-Porutham system", source
   found online and downloaded with the owner's yes; `api/porutham.py` is the register and the engine,
   `PoruthamSection.jsx`, `porutham` in the `/api/match` answer). N.P. Subramania Iyer's English translation, 1917

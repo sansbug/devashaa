@@ -179,7 +179,9 @@ export default function Privacy({ onBack }) {
           zone, to work out the Vikram year and the Sun’s place at each start.
           Kundli Milan sends both people’s birth details to make their two
           charts, as casting a chart does. It then sends only the two Moon
-          positions to count the Kootas.
+          positions to count the Kootas. “Find the days” for a wedding sends
+          the wedding place, the dates you choose, and each person’s Moon
+          position and Lagn sign. It sends no birth details.
         </p>
         <p>
           <strong>Nothing from any of those requests is written to disk or to

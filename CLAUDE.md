@@ -246,6 +246,8 @@ The owner's answers, the design record:
   Two boxes must be ticked: 18 or older (also checked from the birth date) and own kundli / the person's consent.
 - **What others see**: display name, age in years, city, the Guna result, Mangal dosh. Never the birth details or
   the userid. **Contact only on a mutual "interested"**. No photos.
+- **Live since 2026-12-14** (shipped with the /funzilla deploy; owner 2026-12-15: "Yes, keep it live"). Deploy plain
+  main: do not strip this feature from a build.
 - **"Best" = ONE method**: the plain 36-Guna total (`ashtakoota.rank`, `POST /api/match/rank`), ties to the higher
   Nadi then Bhakoot points. Mangal dosh and the exceptions are shown BESIDE a match and never change its place.
   Do not add a blended score.

@@ -55,6 +55,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // API + any 3rd-party: leave alone
   if (url.pathname.startsWith('/api/')) return;    // our own API: always the network, never a cache
   if (url.pathname === '/vedela' || url.pathname.startsWith('/vedela/')) return; // Vedela: see the note above
+  if (url.pathname === '/funzilla' || url.pathname.startsWith('/funzilla/')) return; // a private page behind a code: never cached, never kept as '/'
   // the dev server's modules (/src, /@vite, /node_modules) change on every edit: never cache them either
   if (/^\/(?:src|@[a-z]+|node_modules)\//.test(url.pathname)) return;
 

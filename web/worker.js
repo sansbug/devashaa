@@ -26,6 +26,7 @@ import { handlePooja, forgetPandit, PoojaRoom } from './pooja-worker.js'
 import { handleStudy } from './study-worker.js'
 import { handleVedela } from './vedela-worker.js'
 import { handleKmatch, forgetMatches } from './kmatch-worker.js'
+import { handleFunzilla } from './funzilla-worker.js'
 
 // The live-room Durable Object class must be exported from the entry module.
 export { PoojaRoom }
@@ -116,6 +117,9 @@ export default {
 
     // Vedela (Kitchen, Shop, the owner's Wellness) is its own server, shown here as a tab (vedela-worker.js).
     if (path === '/vedela' || path.startsWith('/vedela/')) return handleVedela(request, env)
+
+    // One private page behind an access code; the page itself is in R2, never in this repo (funzilla-worker.js).
+    if (path === '/funzilla' || path.startsWith('/funzilla/')) return handleFunzilla(request, env)
 
     // A shared chart (/c/<id>) is someone's own: the app page is served, marked never to be indexed.
     if (path.startsWith('/c/')) {

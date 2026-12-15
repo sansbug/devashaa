@@ -184,8 +184,25 @@ also says these are cultural, interpretive systems, not scientifically tested pr
 - Ours, declared on the page: two lords are "friends" when each names the other a friend in vv.27-28 (or one planet
   rules both). v.32's "strong" Navamsha lords are not assessed, so that way reports "not determined".
 - `POST /api/match` takes only the two sidereal Moon longitudes; the birth details go to `/api/chart` as usual.
-- The text is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams. NOT built yet: South Indian
-  10-Porutham (needs its own documented source: ask the owner), marriage Muhurta.
+- Muhurta Chintamani is SILENT on Kuja dosha, Rajju, Mahendra, Stree-Deergha and the Poruthams. NOT built yet:
+  marriage Muhurta.
+- **Section 5: the ten Poruthams, Kalaprakasika ch.13** (owner, 2026-12-14: "now do the 10-Porutham system", source
+  found online and downloaded with the owner's yes; `api/porutham.py` is the register and the engine,
+  `PoruthamSection.jsx`, `porutham` in the `/api/match` answer). N.P. Subramania Iyer's English translation, 1917
+  (archive.org `in.ernet.dli.2015.45999`, scan in `C:\books\astro\kalaprakasika-1917`, PDF = printed + 37), printed
+  pp.68-77, read from the PAGE IMAGES. Running prose with no verse numbers: cited by chapter and printed page.
+  A SEPARATE method, never added to the Kootas. The text gives NO points: each Porutham is agrees / middling / does
+  not agree / not stated, and the only count is the text's own (p.76: agree in at least five of the ten). Do not
+  add points or a percentage. An exception (pp.70, 72, 74, 76) is listed met / not met and never changes a status.
+  Results that speak of a death, widowhood or lost children (Ganam, Raashi, Rajju, some named star pairs) are held
+  until asked. ⚠ The book's faults, declared and flagged: the Ganam lists hold 23 of 27 stars (Uttara Phalguni,
+  Purva Ashadha, Uttara Ashadha, Purva Bhadra are in none: Ganam is "not stated" for them, never filled from another
+  text); no star is given to the Mongoose Yoni; two statements on a shared star in two signs disagree (both shown).
+  Ours, declared on the page: lords agree when the same or mutual friends; Shani's line names only Guru as enemy;
+  p.70's "bridegroom and bride" order; p.76's three cases read as alternatives; Rajju and Vedhai not stated for one
+  shared star. Dropped: the caste sentence of p.76 and p.77 (male / female stars, Gotra, castes of signs).
+  ⚠ `porutham` is in `prose.EXCLUDE_KEYS` (same reason as `kalatra`). `api/test_porutham.py`. B.V. Raman's *Muhurtha*
+  was NOT used (not downloaded; likely in copyright).
 - **Section 4: Phaladeepika ch.10 and Jataka Parijata ch.14 vv.1-47** (owner, 2026-12-14; `api/kalatra_rules.py` the
   register, `api/kalatra.py` the chart tests, `KalatraSection.jsx`, `analysis.kalatra`). 45 verses read from the PAGE
   IMAGES (Sastri's translations in `C:\books\astro`; Phaladeepika PDF = printed + 35, Jataka Parijata PDF = printed + 10).

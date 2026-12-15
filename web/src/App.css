@@ -4106,6 +4106,14 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .km-ex-not_met .km-chip { color: #555; border-color: #999; background: #f3f3f3; }
 .km-ex-undetermined .km-chip { color: #8a5a00; border-color: #8a5a00; background: #fdf1d8; }
 .km-ex i { color: var(--dim); }
+/* Kundli Milan section 5: the ten Poruthams (PoruthamSection.jsx) */
+.pr-list li p { margin: .15rem 0; }
+.pr-head b { font-size: .92rem; }
+.pr-chief { margin-left: .5rem; color: var(--dim); font-size: .72rem; }
+.pr-agrees .km-chip { color: #1d7a46; border-color: #1d7a46; background: #e7f5ec; }
+.pr-middling .km-chip { color: #8a5a00; border-color: #8a5a00; background: #fdf1d8; }
+.pr-not .km-chip { color: #b3261e; border-color: #b3261e; background: #fbe9e7; }
+.pr-undetermined .km-chip { color: #555; border-color: #999; background: #f3f3f3; }
 .km-kind { color: var(--dim); }
 .km-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .9rem; }
 .km-card { background: #fff; border: 1px solid #ecdcc0; border-radius: 10px; padding: .6rem .75rem; font-size: .85rem; min-width: 0; }

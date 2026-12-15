@@ -128,6 +128,8 @@ EXCLUDE_KEYS = {
     # analysis.kalatra (kalatra.py): every line opens "The text says". Stripped, a verse's result would read as
     # our own statement about the person. The page names no edition or page unless references are on.
     "kalatra",
+    # /api/match `porutham` (porutham.py): the same reason. Each line reports what Kalaprakasika says.
+    "porutham",
 }
 
 

@@ -1273,7 +1273,13 @@ def match_kootas():
             raise ValueError("out of range")
     except Exception:  # noqa: BLE001
         return jsonify({"error": "need bride_moon and groom_moon: sidereal longitudes, 0 to 360"}), 400
-    return jsonify(ashtakoota.match(b, g))
+    out = ashtakoota.match(b, g)
+    try:        # a separate method, never added to the Kootas: the ten Poruthams of Kalaprakasika ch.13
+        import porutham
+        out["porutham"] = porutham.match(b, g)
+    except Exception as e:  # noqa: BLE001
+        out["porutham"] = {"error": str(e)}
+    return jsonify(out)
 
 
 @app.post("/api/match/rank")

@@ -4108,6 +4108,15 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .km-ex i { color: var(--dim); }
 /* Kundli Milan section 5: the ten Poruthams (PoruthamSection.jsx) */
 .pr-list li p { margin: .15rem 0; }
+/* Kundli Milan: saved matches (matches.js) */
+.km-saved { max-width: 640px; margin: .6rem auto; background: #fff; border: 1px solid #ecdcc0; border-radius: 10px; padding: .45rem .7rem; font-size: .88rem; }
+.km-saved summary { cursor: pointer; font-weight: 600; color: #7a4b00; }
+.km-saved ul { list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .25rem; }
+.km-saved li { display: flex; align-items: center; gap: .6rem; }
+.km-saved li .sv-link { flex: 1; text-align: left; }
+.km-saved-pts { color: var(--dim); font-size: .8rem; }
+.km-saved-x { border: 0; background: none; font-size: 1.1rem; line-height: 1; cursor: pointer; color: #8a5a00; }
+.km-saved-note { text-align: center; font-size: .84rem; color: #1d7a46; margin: .3rem 0; }
 /* Kundli Milan section 6: what each chart brings to the other (CrossSection.jsx) */
 .cx-side h4 { margin: .2rem 0 .3rem; }
 .cx-sum { margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .88rem; }

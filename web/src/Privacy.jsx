@@ -67,6 +67,10 @@ export default function Privacy({ onBack }) {
         <ul className="privacy-list">
           <li><strong>Your saved charts</strong> — the name you typed, birth
             date, time and place.</li>
+          <li><strong>Your saved matches</strong> (Kundli Milan): when you give
+            a name and run a match, the two people's names, birth dates, times
+            and places and the Guna total are kept here, and each named person
+            joins your saved charts. The × beside a saved match removes it.</li>
           <li><strong>How often you open each saved chart</strong>, so the ones
             you use most come first. A count per chart, nothing more.</li>
           <li><strong>Your user id</strong>, if you made an account, so you do

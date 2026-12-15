@@ -15,7 +15,8 @@ import { lazy, Suspense, useMemo, useState } from 'react'
 import { useLang } from './LangContext.jsx'
 import PlaceField from './PlaceField.jsx'
 import { API } from './config.js'
-import { listProfiles, profileLabel } from './profiles.js'
+import { listProfiles, profileLabel, saveProfile } from './profiles.js'
+import { listMatches, saveMatch, deleteMatch } from './matches.js'
 import { makeNamer } from './naming.js'
 import { doshChecks } from './doshas.js'
 import { SENSITIVE } from './findings.js'
@@ -53,7 +54,7 @@ function Person({ who, label, value, onChange, profiles }) {
           </select>
         </label>
       )}
-      <label>{W('Name (optional)', 'नाम (वैकल्पिक)')}<input type="text" value={value.name} onChange={(e) => set('name', e.target.value)} /></label>
+      <label>{W('Name (saves the match)', 'नाम (मिलान सहेजता है)')}<input type="text" value={value.name} onChange={(e) => set('name', e.target.value)} /></label>
       <div className="km-row">
         <label>{W('Date of birth', 'जन्म तिथि')}<input type="date" value={value.date} onChange={(e) => set('date', e.target.value)} /></label>
         <label>{W('Time of birth', 'जन्म समय')}<input type="time" value={value.time} onChange={(e) => set('time', e.target.value)} /></label>
@@ -70,7 +71,9 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
   const L = lang === 'hi' ? 'hi' : 'en'
   const W = (en, hi) => (L === 'hi' ? hi : en)
   const N = useMemo(() => makeNamer(L === 'hi' ? 'devanagari' : 'common'), [L])
-  const profiles = useMemo(() => listProfiles(), [])
+  const [profiles, setProfiles] = useState(() => listProfiles())
+  const [saved, setSaved] = useState(() => listMatches())
+  const [savedNote, setSavedNote] = useState(false)
   const [bride, setBride] = useState(EMPTY)
   const [groom, setGroom] = useState(EMPTY)
   const [busy, setBusy] = useState(false)
@@ -90,10 +93,10 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
     if (!r.ok) throw new Error(j.error || 'chart')
     return j
   }
-  const run = async () => {
-    setErr(''); setBusy(true); setRes(null)
+  const run = async (b = bride, g = groom) => {
+    setErr(''); setBusy(true); setRes(null); setSavedNote(false)
     try {
-      const [cb, cg] = await Promise.all([cast(bride), cast(groom)])
+      const [cb, cg] = await Promise.all([cast(b), cast(g)])
       const moon = (c) => (c.grahas || []).find((g) => g.key === 'moon').longitude
       const r = await fetch(`${API}/api/match`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -102,6 +105,15 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
       const m = await r.json()
       if (!r.ok) throw new Error(m.error || 'match')
       setRes({ m, cb, cg })
+      // Autosave (owner, 2026-12-15): a named person joins the saved charts, and the pair joins the saved
+      // matches. This browser only: nothing is sent. matches.js and /privacy describe it.
+      const named = [b, g].filter((x) => (x.name || '').trim())
+      if (named.length) {
+        named.forEach((x) => saveProfile(x))
+        setProfiles(listProfiles())
+        setSaved(saveMatch({ bride: b, groom: g, total: m.total, max: m.max }))
+        setSavedNote(true)
+      }
     } catch {
       setErr(W('The charts could not be made. Check both forms and try again.', 'कुंडलियाँ नहीं बन सकीं। दोनों फ़ॉर्म जाँचकर फिर कोशिश करें।'))
     } finally {
@@ -137,6 +149,24 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
       </div>
       {finder && <Suspense fallback={null}><MatchFinder acct={acct} L={L} onClose={() => setFinder(false)} /></Suspense>}
 
+      {saved.length > 0 && (
+        <details className="km-saved" open={!res}>
+          <summary>{W(`Saved matches (${saved.length})`, `सहेजे मिलान (${saved.length})`)}</summary>
+          <ul>
+            {saved.map((s) => (
+              <li key={s.id}>
+                <button type="button" className="sv-link" disabled={busy} onClick={() => { setBride({ ...EMPTY, ...s.bride }); setGroom({ ...EMPTY, ...s.groom }); run(s.bride, s.groom) }}>
+                  {(s.bride.name || W('Bride', 'वधू'))} + {(s.groom.name || W('Groom', 'वर'))}
+                </button>
+                {s.total != null && <span className="km-saved-pts">{String(s.total).replace('.5', '½')} / {s.max || 36}</span>}
+                <button type="button" className="km-saved-x" aria-label={W('Delete this saved match', 'यह सहेजा मिलान हटाएँ')} onClick={() => setSaved(deleteMatch(s.id))}>×</button>
+              </li>
+            ))}
+          </ul>
+          <p className="km-small">{W('Saved in this browser only. Opening one runs the match again.', 'केवल इस ब्राउज़र में सहेजे गए हैं। खोलने पर मिलान फिर से चलता है।')}</p>
+        </details>
+      )}
+
       <div className="km-forms">
         <Person who="bride" label={W('The bride’s chart', 'वधू की कुंडली')} value={bride} onChange={setBride} profiles={profiles} />
         <Person who="groom" label={W('The groom’s chart', 'वर की कुंडली')} value={groom} onChange={setGroom} profiles={profiles} />
@@ -144,7 +174,7 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
       <p className="km-note">{W('The text writes its method for a bride and a groom. Several Kootas are counted from the bride’s side, so the two roles are not interchangeable.',
         'ग्रंथ अपनी विधि वधू और वर के लिए लिखता है। कई कूट वधू की ओर से गिने जाते हैं, इसलिए दोनों भूमिकाएँ आपस में बदली नहीं जा सकतीं।')}</p>
       <div className="km-go-wrap">
-        <button type="button" className="km-go" disabled={busy || !ready(bride) || !ready(groom)} onClick={run}>
+        <button type="button" className="km-go" disabled={busy || !ready(bride) || !ready(groom)} onClick={() => run()}>
           {busy ? W('Making both charts…', 'दोनों कुंडलियाँ बन रही हैं…') : W('Match the two charts', 'दोनों कुंडलियाँ मिलाएँ')}
         </button>
         <span className="km-go-sub">{W('Birth details make the two charts. Only the two Moon positions are sent to count the Kootas.',
@@ -152,6 +182,7 @@ export default function MatchPage({ onBack, refs, setLang, acct }) {
       </div>
       {err && <p className="error">{err}</p>}
 
+      {savedNote && <p className="km-saved-note" role="status">{W('Saved in this browser. The named charts are in the saved charts, and this pair is in the saved matches.', 'इस ब्राउज़र में सहेजा गया। नाम वाली कुंडलियाँ सहेजी कुंडलियों में हैं, और यह जोड़ी सहेजे मिलानों में है।')}</p>}
       {res && <Results res={res} L={L} W={W} N={N} who={who} cite={cite} Held={Held} />}
     </div>
   )

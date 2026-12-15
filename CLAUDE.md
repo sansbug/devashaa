@@ -212,6 +212,11 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   fall or an enemy's sign. The partner's benefics there are read as Support, malefics as More pressure, listed apart.
   The 9th and 11th houses are the "luck" rows. Never "removes" or "cancels", no score, no net, no ranking
   (`node web/test_crosschart.mjs` pins all of it). Not used: strength, degrees, Dasha, D9.
+- **Autosave** (owner, 2026-12-15: "once i give name and results should autosave"; `web/src/matches.js`). After a
+  successful run, each NAMED person joins the saved charts (`profiles.js saveProfile`) and the pair joins
+  `devashaa.matches` in localStorage (birth details + the Guna total for the label; at most 30). Neither name given =
+  nothing saved. The readings are not stored: opening a saved match runs it again. This browser only, nothing sent;
+  the key is listed on /privacy. Not synced to an account (the saved charts sync as before, by the user's action).
 - **Section 4: Phaladeepika ch.10 and Jataka Parijata ch.14 vv.1-47** (owner, 2026-12-14; `api/kalatra_rules.py` the
   register, `api/kalatra.py` the chart tests, `KalatraSection.jsx`, `analysis.kalatra`). 45 verses read from the PAGE
   IMAGES (Sastri's translations in `C:\books\astro`; Phaladeepika PDF = printed + 35, Jataka Parijata PDF = printed + 10).

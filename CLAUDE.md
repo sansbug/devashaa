@@ -203,6 +203,15 @@ also says these are cultural, interpretive systems, not scientifically tested pr
   shared star. Dropped: the caste sentence of p.76 and p.77 (male / female stars, Gotra, castes of signs).
   ⚠ `porutham` is in `prose.EXCLUDE_KEYS` (same reason as `kalatra`). `api/test_porutham.py`. B.V. Raman's *Muhurtha*
   was NOT used (not downloaded; likely in copyright).
+- **Section 6: what each chart brings to the other** (owner, 2026-12-15: "see if partner brings more luck and/or if
+  any planet/house is afflicted, the partners kundli/positions are removing bad effects"; `web/src/crosschart.js`,
+  `CrossSection.jsx`, browser only, no new request). ⚠ OURS and labelled so: no registered text gives a rule for one
+  person's planets on another's chart. It lays one chart's planets on the other's houses with two single-chart
+  rules (natural nature, BPHS ch.3 v.11; full aspect by sign, ch.26 vv.2-5; no node aspects). A house is "under
+  strain" when a malefic of the person's OWN chart sits in or fully aspects it; a planet is "weak by sign" in its
+  fall or an enemy's sign. The partner's benefics there are read as Support, malefics as More pressure, listed apart.
+  The 9th and 11th houses are the "luck" rows. Never "removes" or "cancels", no score, no net, no ranking
+  (`node web/test_crosschart.mjs` pins all of it). Not used: strength, degrees, Dasha, D9.
 - **Section 4: Phaladeepika ch.10 and Jataka Parijata ch.14 vv.1-47** (owner, 2026-12-14; `api/kalatra_rules.py` the
   register, `api/kalatra.py` the chart tests, `KalatraSection.jsx`, `analysis.kalatra`). 45 verses read from the PAGE
   IMAGES (Sastri's translations in `C:\books\astro`; Phaladeepika PDF = printed + 35, Jataka Parijata PDF = printed + 10).

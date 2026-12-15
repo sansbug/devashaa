@@ -4108,6 +4108,20 @@ span.pm-rel { margin-left: 0; font-size: .76rem; padding: .05rem .35rem; }
 .km-ex i { color: var(--dim); }
 /* Kundli Milan section 5: the ten Poruthams (PoruthamSection.jsx) */
 .pr-list li p { margin: .15rem 0; }
+/* Kundli Milan section 6: what each chart brings to the other (CrossSection.jsx) */
+.cx-side h4 { margin: .2rem 0 .3rem; }
+.cx-sum { margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .88rem; }
+.cx-sum li { margin: .15rem 0; }
+.cx-sum .cx-luck { font-weight: 600; }
+.cx-all { margin: .4rem 0; }
+.cx-all summary { cursor: pointer; font-size: .84rem; color: #7a4b00; }
+.cx-table th small { display: block; font-weight: 400; color: var(--dim); }
+.cx-table tr.cx-strained > th { border-left: 3px solid #d6aa45; }
+.cx-tag { font-size: .7rem; color: #8a5a00; text-transform: uppercase; letter-spacing: .02em; }
+.cx-support .km-chip { color: #1d7a46; border-color: #1d7a46; background: #e7f5ec; }
+.cx-pressure .km-chip { color: #b3261e; border-color: #b3261e; background: #fbe9e7; }
+.cx-both .km-chip { color: #8a5a00; border-color: #8a5a00; background: #fdf1d8; }
+.cx-none .km-chip { color: #555; border-color: #999; background: #f3f3f3; }
 .pr-head b { font-size: .92rem; }
 .pr-chief { margin-left: .5rem; color: var(--dim); font-size: .72rem; }
 .pr-agrees .km-chip { color: #1d7a46; border-color: #1d7a46; background: #e7f5ec; }

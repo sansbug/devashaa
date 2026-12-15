@@ -23,6 +23,7 @@ import { CARE } from './walkthrough.js'
 
 import KalatraSection from './KalatraSection.jsx'
 import PoruthamSection from './PoruthamSection.jsx'
+import CrossSection from './CrossSection.jsx'
 const MatchFinder = lazy(() => import('./MatchFinder.jsx'))
 
 const SIGN_LORD = ['mars', 'venus', 'mercury', 'moon', 'sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'saturn', 'jupiter']
@@ -259,6 +260,9 @@ function Results({ res, L, W, N, who, cite, Held }) {
 
       {/* 5. The ten Poruthams (Kalaprakasika ch.13): a status each, no points, never added to the Kootas */}
       <PoruthamSection p={m.porutham} L={L} W={W} N={N} who={who} cite={cite} Held={Held} />
+
+      {/* 6. What each chart brings to the other: OUR reading, labelled. No text gives a cross-chart rule. */}
+      <CrossSection cb={cb} cg={cg} L={L} N={N} who={who} cite={cite} />
 
       <section className="km-sec km-not">
         <h3>{W('Not shown here', 'यहाँ नहीं दिखाया गया')}</h3>

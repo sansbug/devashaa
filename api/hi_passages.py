@@ -46,7 +46,7 @@ _KEEP = frozenset({"en", "citation", "source", "translator", "author", "text_nam
 # holds it. LIVE_HI_HOLD must be the pattern of the DEPLOYED page: update it to findings.js's
 # after each frontend deploy that changes SENSITIVE.hi (test_hi_passages checks the rest).
 EN_HOLD = re.compile("\\b(not (be )?long[- ]lived|(will|does|do) not live( long)?|destr(oy|oyed|uction)\\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\\w*|short-lived|short life|longevity|life-?span|widow\\w*|bereave\\w*|bereft of (his |her |a |the )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\\w*|unchaste|go to hell|go without a (wife|spouse)|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\\b", re.I)
-LIVE_HI_HOLD = re.compile('मृत्यु|मरण|अल्पायु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता)[^।]{0,12}(नाश|हानि|वियोग)')
+LIVE_HI_HOLD = re.compile('मृत्यु|मरण|मारक|मारने|अल्पायु|स्वल्पायु|थोड़ी आयु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता|जीवनसाथी|भाई|बहन)[^।]{0,16}(नाश|नष्ट|हानि|वियोग|क्षय)')
 
 
 def _safe(english: str, hindi: str) -> bool:

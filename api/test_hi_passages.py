@@ -112,3 +112,11 @@ def test_server_guard_uses_the_page_english_pattern():
     d = {"gist": s}
     P.swap(d)
     assert d["gist"] == s or P.LIVE_HI_HOLD.search(d["gist"]), "a held passage is never served in a Hindi the page would show"
+
+
+def test_live_guard_matches_the_page():
+    """Deployed 2026-12-16 (Cloudflare b8c54373): the server's copy is the page's Hindi pattern.
+    If this fails after an edit to SENSITIVE.hi, deploy the page, then copy the pattern."""
+    import os
+    js = open(os.path.join(os.path.dirname(__file__), "..", "web", "src", "findings.js"), encoding="utf-8").read()
+    assert P.LIVE_HI_HOLD.pattern == re.search(r"^  hi: /(.*)/,$", js, re.M).group(1)

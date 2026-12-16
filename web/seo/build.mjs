@@ -64,6 +64,15 @@ details{margin:.7rem 0}details summary{cursor:pointer;font-weight:650;color:var(
 ul.hub{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.7rem}
 ul.hub li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem}ul.hub a{font-weight:700;text-decoration:none}ul.hub p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
 ol.refs{font-size:.92rem}.related a{margin-right:1rem}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:1.1rem 0}.fig svg{width:100%;height:auto;display:block;max-height:560px}
+.fig figcaption{font-size:.92rem;color:var(--muted);margin-top:.4rem}
+.fig .t{fill:var(--ink)}.fig .m{fill:var(--muted)}.fig .ln{stroke:var(--line)}.fig .ink{stroke:var(--ink)}.fig .bg{fill:var(--paper)}
+@media (prefers-reduced-motion:reduce){.fig *{animation:none!important}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin:1rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:.65rem .8rem}
+.card h3{margin:0;font-size:1.12rem;color:var(--c)}.card .sub{margin:.1rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;margin:0;font-size:.9rem}.card dt{color:var(--muted)}.card dd{margin:0;font-weight:600}
+.card .gap{font-weight:400;font-style:italic;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:980px;margin:0 auto;padding:1rem}
 `
 
@@ -88,6 +97,14 @@ function block(b, l, u) {
     const lang = q.text[l] ? l : 'en'
     const inner = `<div class="passage" lang="${lang}"><div>${esc(text)}</div><div class="cite">${esc(q.cite)}${q.ours ? (l === 'hi' ? ' · हमारे शब्दों में' : ' · in our words') : ` · ${u.passageNote}`}${lang !== l ? ' · अंग्रेज़ी में' : ''}</div>${q.note && !/^Rendered closely from the translation/.test(q.note) ? `<div class="note" lang="en">${esc(q.note)}</div>` : ''}</div>`
     return q.sensitive ? `<details><summary>${u.show}: ${esc(q.cite)}</summary><p>${u.sensitive}</p>${inner}</details>` : inner
+  }
+  // A figure: inline SVG made at build time (no script). Its caption is our sentence, style-checked.
+  if (b.figure) return `<figure class="fig">${b.figure.svg(l)}<figcaption>${esc(b.figure.caption[l])}</figcaption></figure>`
+  // Cards: one per planet or sign. Values are data labels. A value of null prints "not stated" in italics.
+  if (b.cards) {
+    const none = l === 'hi' ? 'ग्रंथ में नहीं' : 'not stated'
+    const val = (v) => (v == null ? `<span class="gap">${none}</span>` : cell(v))
+    return `<div class="cards">${b.cards(l).map((c) => `<article class="card" style="--c:${esc(c.color || '#3b3f9e')}"><h3>${esc(c.title)}</h3>${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ''}<dl>${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${val(v)}</dd>`).join('')}</dl></article>`).join('')}</div>`
   }
   throw new Error(`unknown block ${JSON.stringify(b).slice(0, 80)}`)
 }

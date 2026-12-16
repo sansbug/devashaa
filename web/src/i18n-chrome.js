@@ -3147,6 +3147,10 @@ export const CHROME = {
     "en": "Vedela",
     "hi": "Vedela"
   },
+  "site.learn": {
+    "en": "Learn",
+    "hi": "सीखें"
+  },
   "share.hidden": {
     "en": "birth details not included",
     "hi": "जन्म-विवरण सम्मिलित नहीं"

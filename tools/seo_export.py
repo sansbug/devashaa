@@ -20,7 +20,16 @@ sys.path.insert(0, os.path.join(ROOT, "api"))
 
 import ashtakavarga  # noqa: E402
 import ashtakoota_rules as AK  # noqa: E402
+import dasha_effects  # noqa: E402
+import dignity  # noqa: E402
+import functional  # noqa: E402
+import karakas  # noqa: E402
+import vargas  # noqa: E402
 import drishti  # noqa: E402
+import motion  # noqa: E402
+import nakshatra_attrs as N  # noqa: E402
+import rasis  # noqa: E402
+import relationships as REL  # noqa: E402
 import nakshatra_birth_rules as NB  # noqa: E402
 import saravali_dignity_rules as SD  # noqa: E402
 import varga_rules  # noqa: E402
@@ -57,8 +66,104 @@ def nakshatras():
     return out
 
 
+def planets():
+    """BPHS Vol I ch.3, as registered in dignity.py / dhana_bhava.py. Nothing else of ch.3 is registered yet."""
+    out = {}
+    for g in ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn"):
+        ex, de, mt = dignity.EXALTATION[g], dignity.DEBILITATION[g], dignity.MOOLATRIKONA[g]
+        out[g] = {"exaltation": list(ex), "debilitation": list(de), "moolatrikona": list(mt),
+                  "moolatrikona_unverified": g in dignity.MOOLATRIKONA_UNVERIFIED,
+                  "owns": [s for s in range(12) if dignity.RASI_LORD[s] == g],
+                  "natural": dignity.NATURAL_RELATIONS[g]}
+    return out
+
+
+def raashis():
+    out = []
+    for s in range(12):
+        r = rasis.rasi(s)
+        out.append({"sign": s, "lord": r["lord"], "modality": r["modality"]["value"],
+                    "gender": r["gender"]["value"], "limb": r["kalapurusha_limb"]["value"],
+                    "attrs": {k: {"value": v["value"], "src": v["src"]} for k, v in r["attributes"].items()
+                              if k != "varna"},   # caste classes are left out (classical-sources-policy §5)
+                    "exalts": r["dignities"]["exaltation"], "falls": r["dignities"]["debilitation"]})
+    return out
+
+
+# BPHS Vol I ch.29's standard nativity, the book's own worked chart (pinned in api/test_karakas.py):
+# Vrishchik Lagn, longitudes from the ch.29 table. A published example, never a reader's chart.
+EXAMPLE_LAGNA = 7
+EXAMPLE = {"sun": 37 + 12/60 + 18/3600, "moon": 27 + 35/60 + 46/3600, "mars": 96 + 18/60 + 46/3600,
+           "mercury": 14 + 54/60 + 13/3600, "jupiter": 116 + 7/60 + 13/3600, "venus": 27 + 17/60 + 50/3600,
+           "saturn": 63 + 9/60 + 41/3600, "rahu": 97 + 37/60 + 6/3600, "ketu": 277 + 37/60 + 6/3600}
+
+
+def example():
+    L = EXAMPLE_LAGNA
+    sign = {g: int(x // 30) for g, x in EXAMPLE.items()}
+    house = {g: (s - L) % 12 + 1 for g, s in sign.items()}
+    grahas = {}
+    for g, x in EXAMPLE.items():
+        d = dignity.dignity_of(g, x)
+        nk = vedic._nakshatra_of(x)
+        aspects = []
+        if g not in ("rahu", "ketu"):
+            for h in range(1, 13):
+                f = drishti.graha_drishti(sign[g], (sign[g] + h - 1) % 12, g)
+                if f >= 1.0:
+                    aspects.append((sign[g] + h - 1 - L) % 12 + 1)
+        grahas[g] = {"lon": x, "sign": sign[g], "house": house[g], "deg": x % 30,
+                     "state": d["state"] if d else None, "d9": vargas.d9_navamsa(sign[g], x % 30),
+                     "nakshatra": nk.name, "pada": nk.pada, "full_aspects_on_houses": aspects}
+    prof = {r["graha"]: {"nature": r["nature"], "citation": r["citation"], "quote": r["quote"]}
+            for r in functional.lagna_profile(L)["grahas"]}
+    k = karakas.chara_karakas(EXAMPLE, grahas="eight", roles=8)
+    moon = vedic._nakshatra_of(EXAMPLE["moon"])
+    lord = vimshottari.VIMSHOTTARI[(moon.index - 1) % 9]
+    order = [vimshottari.VIMSHOTTARI[(moon.index - 1 + i) % 9] for i in range(4)]
+    return {"lagna": L, "grahas": grahas, "lagna_profile": prof,
+            "atmakaraka": k["atmakaraka"], "karakas": {r: v[0] for r, v in k["assignment"].items() if v},
+            "moon_nakshatra": moon.name, "moon_fraction_gone": moon.fraction,
+            "first_dasha": lord[0], "balance_years": (1 - moon.fraction) * lord[2],
+            "dasha_order": [o[0] for o in order],
+            "verdicts": {o[0]: _verdict(o[0], sign[o[0]], L) for o in order}}
+
+
+def _verdict(g, s, L):
+    v = dasha_effects.verdict(g, s, L)
+    return {"state": v["state"], "favourable": [c["condition"] for c in v["favourable"]],
+            "adverse": [c["condition"] for c in v["adverse"]]}
+
+
+def swe_ayanamsa():
+    import swisseph as swe
+    vedic._configure_thread()
+    return swe.get_ayanamsa_ut(swe.julday(2026, 12, 16, 12.0))
+
+
+def moon_speed():
+    """The Moon's daily motion over four years from 2026-12-16 (Swiss Ephemeris): least, mean, most."""
+    import swisseph as swe
+    vedic._configure_thread()
+    jd = swe.julday(2026, 12, 16, 12.0)
+    sp = [swe.calc_ut(jd + d, swe.MOON, swe.FLG_SPEED)[0][3] for d in range(0, 1461)]
+    return {"min": min(sp), "mean": sum(sp) / len(sp), "max": max(sp)}
+
+
 def main():
     data = {
+        "example": example(),
+        "planets": planets(),
+        "raashis": raashis(),
+        "nak_quality": [{"value": N.attributes_of(i + 1)["cells"]["quality"]["value"],
+                         "source": N.attributes_of(i + 1)["cells"]["quality"]["sources"][0]} for i in range(27)],
+        "temporary_friend_houses": list(REL.TEMPORARY_FRIEND_HOUSES),
+        "conjunction_note": REL.CONJUNCTION_IS_ENMITY,
+        "virupa": {g: [round(drishti.drishti_virupa(0.0, float(a), g), 2) for a in range(0, 361, 2)]
+                   for g in ("sun", "mars", "jupiter", "saturn")},
+        "ayanamsa": {"value": swe_ayanamsa(), "date": "2026-12-16"},
+        "moon_speed": moon_speed(),
+        "combust_orbs": motion._COMBUST_ORB, "combust_note": motion._BPHS_COMBUSTION_NOTE,
         "nakshatras": nakshatras(),
         "nakshatra_sources": NB.SOURCES,
         "bj_missing": NB.MISSING_BJ,

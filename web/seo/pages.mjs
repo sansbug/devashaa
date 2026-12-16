@@ -15,6 +15,7 @@
  * modules by tools/seo_export.py, so a page cannot disagree with the engine. test_seo.mjs pins all of this.
  */
 import { readFileSync } from 'node:fs'
+import { lessons } from './lessons.mjs'
 
 export const DATA = JSON.parse(readFileSync(new URL('./data.json', import.meta.url), 'utf8'))
 export const LASTMOD = '2026-12-14'
@@ -660,9 +661,11 @@ const learnHub = {
         'हमारे अपने कदम हमारे बताए गए हैं। कुछ भी बेचा नहीं जाता, और कोई उपाय नहीं बताया जाता।'),
     ] },
   ],
-  hubList: ['learn/vimshottari-dasha', 'learn/navamsa-d9', 'learn/graha-drishti', 'learn/ashtakavarga', 'learn/nakshatra', 'tools/dasha-calculator', 'tools/kundli-matching', 'tools/panchang'],
+  hubList: ['learn/astronomy', 'learn/planets-and-signs', 'learn/planet-friendship', 'learn/aspects-and-degrees', 'learn/read-a-chart', 'learn/vimshottari-dasha', 'learn/navamsa-d9', 'learn/graha-drishti', 'learn/ashtakavarga', 'learn/nakshatra', 'tools/dasha-calculator', 'tools/kundli-matching', 'tools/panchang'],
   refs: [],
   related: [],
 }
 
-export const PAGES = [learnHub, vimshottari, navamsa, drishti, ashtakavarga, nakHub, ...NAKS.map(nakPage), dashaCalc, matching, panchang]
+const LESSONS = lessons({ DATA, T, GRAHA, RASI, NAK_HI, dms, REF, p, ours, list, passage, cls, YONI_EN, slugOf, DEITY_DEV })
+
+export const PAGES = [learnHub, ...LESSONS, vimshottari, navamsa, drishti, ashtakavarga, nakHub, ...NAKS.map(nakPage), dashaCalc, matching, panchang]

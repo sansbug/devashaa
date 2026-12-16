@@ -15,15 +15,15 @@ const styleBreak = (lines) => {
   }
   return null
 }
-// Every sentence of ours: p, ours, list, formula (not a text's passage, not a table cell).
+// Every sentence of ours: p, ours, list, formula, a figure's caption (not a text's passage, not a table cell).
 const ourText = (l) => PAGES.flatMap((pg) => [pg.h1[l], pg.sections.flatMap((s) => [s.h[l], s.body.map((b) =>
-  b.p ? b.p[l] : b.ours ? b.ours[l] : b.list ? b.list[l] : b.formula ? b.formula[l] : null)])])
+  b.p ? b.p[l] : b.ours ? b.ours[l] : b.list ? b.list[l] : b.formula ? b.formula[l] : b.figure ? b.figure.caption[l] : null)])])
 
 console.log('The words:')
 ok('our English sentences: one idea, 25 words at most, no semicolon or dash', !styleBreak(ourText('en')), styleBreak(ourText('en')))
 ok('the Hindi too', !styleBreak(ourText('hi')), styleBreak(ourText('hi')))
 ok('every block has both languages', PAGES.every((pg) => pg.sections.every((s) => s.h.en && s.h.hi && s.body.every((b) => {
-  const v = b.p || b.ours || b.list || b.formula; return v ? (v.en && v.hi) : true }))))
+  const v = b.p || b.ours || b.list || b.formula || b.figure?.caption; return v ? (v.en && v.hi) : true }))))
 const ourEn = JSON.stringify(ourText('en'))
 ok('the owner\'s spellings in our English', !/\b(Jupiter|Mercury|Venus|Saturn|Mars|Lagna|Nakshatra|Vimshottari|Mangala|Budha|Shukra)\b/.test(ourEn),
   ourEn.match(/\b(Jupiter|Mercury|Venus|Saturn|Mars|Lagna|Nakshatra|Vimshottari|Mangala|Budha|Shukra)\b/)?.[0])
@@ -59,6 +59,18 @@ ok('each sensitive passage sits only inside <details>', pages.every(({ html }) =
 })))
 ok('Graha Drishti says what the text does not', /does not say that the 3rd, 5th and 7th aspects are good/.test(render(PAGES.find((x) => x.slug === 'learn/graha-drishti'), 'en')) && /Rahu or Ketu/.test(render(PAGES.find((x) => x.slug === 'learn/graha-drishti'), 'en')))
 ok('Kundli matching gives no overall percentage', /no overall compatibility percentage/.test(render(PAGES.find((x) => x.slug === 'tools/kundli-matching'), 'en')))
+
+console.log('The illustrated lessons:')
+const LESSON_SLUGS = ['learn/astronomy', 'learn/planets-and-signs', 'learn/planet-friendship', 'learn/aspects-and-degrees', 'learn/read-a-chart']
+const lessonPages = LESSON_SLUGS.map((s) => PAGES.find((pg) => pg.slug === s))
+ok('the five lessons exist and the /learn hub lists them', lessonPages.every(Boolean) && LESSON_SLUGS.every((s) => PAGES.find((pg) => pg.slug === 'learn').hubList.includes(s)))
+ok('every lesson has at least one figure, drawn as inline SVG in both languages', lessonPages.every((pg) => ['en', 'hi'].every((l) => { const h = render(pg, l); return /<figure class="fig"><svg /.test(h) && !/<script(?! type="application\/ld\+json")/.test(h) })))
+ok('figures carry a label for screen readers', lessonPages.every((pg) => [...render(pg, 'en').matchAll(/<svg [^>]*>/g)].every((m) => /role="img" aria-label="[^"]+"/.test(m[0]))))
+ok('every animation can be switched off (prefers-reduced-motion)', /prefers-reduced-motion:reduce/.test(render(lessonPages[0], 'en')))
+ok('the aspects lesson says Rahu and Ketu cast no aspect, and that 3, 5, 7 are not "good"', (() => { const t = JSON.stringify(lessonPages[3]); return /does not name Rahu or Ketu/.test(t) && /no rule that the 3rd, 5th and 7th aspects are good/.test(t) })())
+ok('the worked example is the book\'s chart (ch.29), with no date, time or place of birth', (() => { const h = render(lessonPages[4], 'en'); return /ch\.29/.test(h) && !/\b(19|20)\d\d-\d\d-\d\d\b|\d{1,2}:\d\d\s?(am|pm)?\b/i.test(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')) })())
+ok('the reading steps label their order as ours', lessonPages[4].sections[0].body.some((b) => b.ours && /order of the steps is ours/.test(b.ours.en)))
+ok('planet cards mark what BPHS does not state (no element for Surya, no dignity for Rahu)', (() => { const h = render(lessonPages[1], 'en'); return (h.match(/class="gap">not stated/g) || []).length >= 10 })())
 
 console.log('Sitemap and private pages:')
 const sm = sitemap(readFileSync(new URL('./public/sitemap.xml', import.meta.url), 'utf8'))

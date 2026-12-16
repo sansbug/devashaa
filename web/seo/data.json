@@ -1,4 +1,1977 @@
 {
+ "example": {
+  "lagna": 7,
+  "grahas": {
+   "sun": {
+    "lon": 37.205000000000005,
+    "sign": 1,
+    "house": 7,
+    "deg": 7.205000000000005,
+    "state": "enemy",
+    "d9": 11,
+    "nakshatra": "Krittika",
+    "pada": 4,
+    "full_aspects_on_houses": [
+     1
+    ]
+   },
+   "moon": {
+    "lon": 27.59611111111111,
+    "sign": 0,
+    "house": 6,
+    "deg": 27.59611111111111,
+    "state": "neutral",
+    "d9": 8,
+    "nakshatra": "Krittika",
+    "pada": 1,
+    "full_aspects_on_houses": [
+     12
+    ]
+   },
+   "mars": {
+    "lon": 96.31277777777777,
+    "sign": 3,
+    "house": 9,
+    "deg": 6.312777777777768,
+    "state": "debilitated",
+    "d9": 4,
+    "nakshatra": "Pushya",
+    "pada": 1,
+    "full_aspects_on_houses": [
+     12,
+     3,
+     4
+    ]
+   },
+   "mercury": {
+    "lon": 14.903611111111111,
+    "sign": 0,
+    "house": 6,
+    "deg": 14.903611111111111,
+    "state": "neutral",
+    "d9": 4,
+    "nakshatra": "Bharani",
+    "pada": 1,
+    "full_aspects_on_houses": [
+     12
+    ]
+   },
+   "jupiter": {
+    "lon": 116.12027777777777,
+    "sign": 3,
+    "house": 9,
+    "deg": 26.120277777777773,
+    "state": "exalted",
+    "d9": 10,
+    "nakshatra": "Ashlesha",
+    "pada": 3,
+    "full_aspects_on_houses": [
+     1,
+     3,
+     5
+    ]
+   },
+   "venus": {
+    "lon": 27.297222222222224,
+    "sign": 0,
+    "house": 6,
+    "deg": 27.297222222222224,
+    "state": "neutral",
+    "d9": 8,
+    "nakshatra": "Krittika",
+    "pada": 1,
+    "full_aspects_on_houses": [
+     12
+    ]
+   },
+   "saturn": {
+    "lon": 63.16138888888889,
+    "sign": 2,
+    "house": 8,
+    "deg": 3.1613888888888866,
+    "state": "friend",
+    "d9": 6,
+    "nakshatra": "Mrigashira",
+    "pada": 3,
+    "full_aspects_on_houses": [
+     10,
+     2,
+     5
+    ]
+   },
+   "rahu": {
+    "lon": 97.61833333333333,
+    "sign": 3,
+    "house": 9,
+    "deg": 7.618333333333325,
+    "state": null,
+    "d9": 5,
+    "nakshatra": "Pushya",
+    "pada": 2,
+    "full_aspects_on_houses": []
+   },
+   "ketu": {
+    "lon": 277.61833333333334,
+    "sign": 9,
+    "house": 3,
+    "deg": 7.618333333333339,
+    "state": null,
+    "d9": 11,
+    "nakshatra": "Uttara Ashadha",
+    "pada": 4,
+    "full_aspects_on_houses": []
+   }
+  },
+  "lagna_profile": {
+   "sun": {
+    "nature": "yogakaraka",
+    "citation": "ch.34 vv.35-36",
+    "quote": "The Sun as well as the Moon are Yogakarakas."
+   },
+   "moon": {
+    "nature": "yogakaraka",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Jupiter and the Moon are auspicious. The Sun as well as the Moon are Yogakarakas."
+   },
+   "mars": {
+    "nature": "neutral",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Mars is neutral."
+   },
+   "mercury": {
+    "nature": "malefic",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Venus, Mercury and Saturn are malefics."
+   },
+   "jupiter": {
+    "nature": "benefic",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Jupiter and the Moon are auspicious."
+   },
+   "venus": {
+    "nature": "malefic",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Venus, Mercury and Saturn are malefics."
+   },
+   "saturn": {
+    "nature": "malefic",
+    "citation": "ch.34 vv.35-36",
+    "quote": "Venus, Mercury and Saturn are malefics."
+   },
+   "rahu": {
+    "nature": null,
+    "citation": "ch.34 vv.16-17",
+    "quote": "ch.34 v.16 + note: the nodes own no rāśi, so BPHS 'has also not specifically classified [them] as malefic or benefic for the various ascendants'. They act per their dispositor, conjunction and occupied house. v.17 is the one positive rule — see node_yogakaraka()."
+   },
+   "ketu": {
+    "nature": null,
+    "citation": "ch.34 vv.16-17",
+    "quote": "ch.34 v.16 + note: the nodes own no rāśi, so BPHS 'has also not specifically classified [them] as malefic or benefic for the various ascendants'. They act per their dispositor, conjunction and occupied house. v.17 is the one positive rule — see node_yogakaraka()."
+   }
+  },
+  "atmakaraka": "moon",
+  "karakas": {
+   "atma": "moon",
+   "amatya": "venus",
+   "bhratru": "jupiter",
+   "matru": "rahu",
+   "pitru": "mercury",
+   "putra": "sun",
+   "gnati": "mars",
+   "stree": "saturn"
+  },
+  "moon_nakshatra": "Krittika",
+  "moon_fraction_gone": 0.06970833333333316,
+  "first_dasha": "sun",
+  "balance_years": 5.581750000000001,
+  "dasha_order": [
+   "sun",
+   "moon",
+   "mars",
+   "rahu"
+  ],
+  "verdicts": {
+   "sun": {
+    "state": "adverse",
+    "favourable": [],
+    "adverse": [
+     "in an inimical sign"
+    ]
+   },
+   "moon": {
+    "state": "adverse",
+    "favourable": [],
+    "adverse": [
+     "in the 6th, the 8th, or the 12th house"
+    ]
+   },
+   "mars": {
+    "state": "contested",
+    "favourable": [
+     "in a friend's sign"
+    ],
+    "adverse": [
+     "in his sign of debilitation"
+    ]
+   },
+   "rahu": {
+    "state": "not_stated",
+    "favourable": [],
+    "adverse": []
+   }
+  }
+ },
+ "planets": {
+  "sun": {
+   "exaltation": [
+    0,
+    10.0
+   ],
+   "debilitation": [
+    6,
+    10.0
+   ],
+   "moolatrikona": [
+    4,
+    0.0,
+    20.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    4
+   ],
+   "natural": {
+    "mars": "friend",
+    "mercury": "neutral",
+    "moon": "friend",
+    "jupiter": "friend",
+    "saturn": "enemy",
+    "venus": "enemy"
+   }
+  },
+  "moon": {
+   "exaltation": [
+    1,
+    3.0
+   ],
+   "debilitation": [
+    7,
+    3.0
+   ],
+   "moolatrikona": [
+    1,
+    4.0,
+    30.0
+   ],
+   "moolatrikona_unverified": true,
+   "owns": [
+    3
+   ],
+   "natural": {
+    "mars": "neutral",
+    "mercury": "friend",
+    "jupiter": "neutral",
+    "sun": "friend",
+    "saturn": "neutral",
+    "venus": "neutral"
+   }
+  },
+  "mars": {
+   "exaltation": [
+    9,
+    28.0
+   ],
+   "debilitation": [
+    3,
+    28.0
+   ],
+   "moolatrikona": [
+    0,
+    0.0,
+    12.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    0,
+    7
+   ],
+   "natural": {
+    "mercury": "enemy",
+    "moon": "friend",
+    "jupiter": "friend",
+    "sun": "friend",
+    "saturn": "neutral",
+    "venus": "neutral"
+   }
+  },
+  "mercury": {
+   "exaltation": [
+    5,
+    15.0
+   ],
+   "debilitation": [
+    11,
+    15.0
+   ],
+   "moolatrikona": [
+    5,
+    15.0,
+    20.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    2,
+    5
+   ],
+   "natural": {
+    "mars": "neutral",
+    "moon": "enemy",
+    "jupiter": "neutral",
+    "sun": "friend",
+    "saturn": "neutral",
+    "venus": "friend"
+   }
+  },
+  "jupiter": {
+   "exaltation": [
+    3,
+    5.0
+   ],
+   "debilitation": [
+    9,
+    5.0
+   ],
+   "moolatrikona": [
+    8,
+    0.0,
+    10.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    8,
+    11
+   ],
+   "natural": {
+    "mars": "friend",
+    "mercury": "enemy",
+    "moon": "friend",
+    "sun": "friend",
+    "saturn": "neutral",
+    "venus": "enemy"
+   }
+  },
+  "venus": {
+   "exaltation": [
+    11,
+    27.0
+   ],
+   "debilitation": [
+    5,
+    27.0
+   ],
+   "moolatrikona": [
+    6,
+    0.0,
+    15.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    1,
+    6
+   ],
+   "natural": {
+    "mars": "neutral",
+    "mercury": "friend",
+    "moon": "enemy",
+    "jupiter": "neutral",
+    "sun": "enemy",
+    "saturn": "friend"
+   }
+  },
+  "saturn": {
+   "exaltation": [
+    6,
+    20.0
+   ],
+   "debilitation": [
+    0,
+    20.0
+   ],
+   "moolatrikona": [
+    10,
+    0.0,
+    20.0
+   ],
+   "moolatrikona_unverified": false,
+   "owns": [
+    9,
+    10
+   ],
+   "natural": {
+    "mars": "enemy",
+    "mercury": "friend",
+    "moon": "enemy",
+    "jupiter": "neutral",
+    "sun": "enemy",
+    "venus": "friend"
+   }
+  }
+ },
+ "raashis": [
+  {
+   "sign": 0,
+   "lord": "mars",
+   "modality": "chara (movable)",
+   "gender": "male",
+   "limb": "head",
+   "attrs": {
+    "complexion": {
+     "value": "blood-red",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "prominent",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": null,
+     "src": "ocr_lost"
+    },
+    "direction": {
+     "value": "east",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "pṛṣṭhodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "quadruped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "fiery",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "bilious",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "rajas",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "sun",
+     "degree": 10.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "saturn",
+     "degree": 20.0
+    }
+   ]
+  },
+  {
+   "sign": 1,
+   "lord": "venus",
+   "modality": "sthira (fixed)",
+   "gender": "female",
+   "limb": "face",
+   "attrs": {
+    "complexion": {
+     "value": "white",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "long",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": null,
+     "src": "ocr_lost"
+    },
+    "direction": {
+     "value": "south",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": null,
+     "src": "ocr_lost"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "quadruped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "earthy",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "windy",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": null,
+     "src": "absent"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "moon",
+     "degree": 3.0
+    }
+   ],
+   "falls": []
+  },
+  {
+   "sign": 2,
+   "lord": "mercury",
+   "modality": "dvisvabhāva (dual)",
+   "gender": "male",
+   "limb": "arms",
+   "attrs": {
+    "complexion": {
+     "value": "green, the hue of grass",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "even body",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "villages",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "west",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "biped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "airy",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "windy",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": null,
+     "src": "absent"
+    }
+   },
+   "exalts": [],
+   "falls": []
+  },
+  {
+   "sign": 3,
+   "lord": "moon",
+   "modality": "chara (movable)",
+   "gender": "female",
+   "limb": "heart",
+   "attrs": {
+    "complexion": {
+     "value": "pale red",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "bulky",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "forests",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": null,
+     "src": "absent"
+    },
+    "rising": {
+     "value": "pṛṣṭhodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "centipede (bahupada)",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "watery",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "phlegmatic",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "sattva",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "jupiter",
+     "degree": 5.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "mars",
+     "degree": 28.0
+    }
+   ]
+  },
+  {
+   "sign": 4,
+   "lord": "sun",
+   "modality": "sthira (fixed)",
+   "gender": "male",
+   "limb": "stomach",
+   "attrs": {
+    "complexion": {
+     "value": "white, and large of body",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "large",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "forests",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "east",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "day",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "quadruped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": null,
+     "src": "absent"
+    },
+    "dosha": {
+     "value": "bilious",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "sattva",
+     "src": "sloka"
+    }
+   },
+   "exalts": [],
+   "falls": []
+  },
+  {
+   "sign": 5,
+   "lord": "mercury",
+   "modality": "dvisvabhāva (dual)",
+   "gender": "female",
+   "limb": "hip",
+   "attrs": {
+    "complexion": {
+     "value": "variegated",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "medium",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "hills",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "south",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "day",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "biped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": null,
+     "src": "absent"
+    },
+    "dosha": {
+     "value": "windy",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "tamas",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "mercury",
+     "degree": 15.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "venus",
+     "degree": 27.0
+    }
+   ]
+  },
+  {
+   "sign": 6,
+   "lord": "venus",
+   "modality": "chara (movable)",
+   "gender": "male",
+   "limb": "the space below the navel",
+   "attrs": {
+    "complexion": {
+     "value": "black",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "medium",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "land",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "west",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "day",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "biped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": null,
+     "src": "absent"
+    },
+    "dosha": {
+     "value": "mixed",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "rajas",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "saturn",
+     "degree": 20.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "sun",
+     "degree": 10.0
+    }
+   ]
+  },
+  {
+   "sign": 7,
+   "lord": "mars",
+   "modality": "sthira (fixed)",
+   "gender": "female",
+   "limb": "privities",
+   "attrs": {
+    "complexion": {
+     "value": "reddish-brown",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "slender, and hairy",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "resides in holes; water and land",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "north",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": null,
+     "src": "absent"
+    },
+    "strong": {
+     "value": "day",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "centipede",
+     "src": "sloka"
+    },
+    "element": {
+     "value": null,
+     "src": "absent"
+    },
+    "dosha": {
+     "value": "phlegmatic",
+     "src": "derived"
+    },
+    "guna": {
+     "value": null,
+     "src": "absent"
+    }
+   },
+   "exalts": [],
+   "falls": [
+    {
+     "graha": "moon",
+     "degree": 3.0
+    }
+   ]
+  },
+  {
+   "sign": 8,
+   "lord": "jupiter",
+   "modality": "dvisvabhāva (dual)",
+   "gender": "male",
+   "limb": "thighs",
+   "attrs": {
+    "complexion": {
+     "value": "tawny",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "even build",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "land",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "east",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "biped in its first half, quadruped in its second",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "fiery",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "bilious",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "sattva",
+     "src": "sloka"
+    }
+   },
+   "exalts": [],
+   "falls": []
+  },
+  {
+   "sign": 9,
+   "lord": "saturn",
+   "modality": "chara (movable)",
+   "gender": "female",
+   "limb": "knees",
+   "attrs": {
+    "complexion": {
+     "value": "variegated",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "large body",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "forests and lands",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "south",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "pṛṣṭhodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "quadruped in its first half, footless and aquatic in its second",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "earthy",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "windy",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "tamas",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "mars",
+     "degree": 28.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "jupiter",
+     "degree": 5.0
+    }
+   ]
+  },
+  {
+   "sign": 10,
+   "lord": "saturn",
+   "modality": "sthira (fixed)",
+   "gender": "male",
+   "limb": "ankles",
+   "attrs": {
+    "complexion": {
+     "value": "deep brown",
+     "src": "sloka"
+    },
+    "build": {
+     "value": "medium",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "deep water",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "west",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "śīrṣodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "day",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "biped",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "airy",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "mixed",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "tamas",
+     "src": "sloka"
+    }
+   },
+   "exalts": [],
+   "falls": []
+  },
+  {
+   "sign": 11,
+   "lord": "jupiter",
+   "modality": "dvisvabhāva (dual)",
+   "gender": "female",
+   "limb": "feet",
+   "attrs": {
+    "complexion": {
+     "value": null,
+     "src": "absent"
+    },
+    "build": {
+     "value": "medium",
+     "src": "sloka"
+    },
+    "habitat": {
+     "value": "resorts to water",
+     "src": "sloka"
+    },
+    "direction": {
+     "value": "north",
+     "src": "sloka"
+    },
+    "rising": {
+     "value": "ubhayodaya",
+     "src": "sloka"
+    },
+    "strong": {
+     "value": "night",
+     "src": "sloka"
+    },
+    "feet": {
+     "value": "footless",
+     "src": "sloka"
+    },
+    "element": {
+     "value": "watery",
+     "src": "sloka"
+    },
+    "dosha": {
+     "value": "phlegmatic",
+     "src": "sloka"
+    },
+    "guna": {
+     "value": "sattva",
+     "src": "sloka"
+    }
+   },
+   "exalts": [
+    {
+     "graha": "venus",
+     "degree": 27.0
+    }
+   ],
+   "falls": [
+    {
+     "graha": "mercury",
+     "degree": 15.0
+    }
+   ]
+  }
+ ],
+ "nak_quality": [
+  {
+   "value": "Light",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fierce",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Soft",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Sharp",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mutable",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Light",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Sharp",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fierce",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fierce",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Light",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Soft",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mutable",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Soft",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Sharp",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Sharp",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fierce",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mutable",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mutable",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Mutable",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fierce",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Fixed",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  },
+  {
+   "value": "Soft",
+   "source": "Ram Babu Sao, Perfect Astrology (Nakṣatra) — §3.2-3.3 classification tables (Tables 7-10, §3.3 Gaṇa), all 27 nakṣatras"
+  }
+ ],
+ "temporary_friend_houses": [
+  10,
+  4,
+  11,
+  3,
+  2,
+  12
+ ],
+ "conjunction_note": "AMBIGUOUS — a reading, not a demonstrated result. v.56 lists the 10th, 4th, 11th, 3rd, 2nd and 12th as temporary friends and says 'There is enmity otherwise'; the 1st is not in that list, so we read co-location (conjunction) as temporary ENMITY, and Santhanam's gloss is consistent, naming only the 2/12, 3/11 and 4/10 reciprocal pairs. The rival reading, common in modern handbooks, promotes conjunction to friendship. NEITHER BPHS WORKED EXAMPLE DECIDES IT: ch.7's Viṁśopaka example has no co-located dispositor pair, and in Vol II ch.73 the three Kumbha occupants are all disposited by Saturn in Vṛścika, so no pair in either example is conjunct its own dispositor. Consumers rendering a conjunction should surface this.",
+ "virupa": {
+  "sun": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0,
+   9.0,
+   10.0,
+   11.0,
+   12.0,
+   13.0,
+   14.0,
+   15.0,
+   17.0,
+   19.0,
+   21.0,
+   23.0,
+   25.0,
+   27.0,
+   29.0,
+   31.0,
+   33.0,
+   35.0,
+   37.0,
+   39.0,
+   41.0,
+   43.0,
+   45.0,
+   44.0,
+   43.0,
+   42.0,
+   41.0,
+   40.0,
+   39.0,
+   38.0,
+   37.0,
+   36.0,
+   35.0,
+   34.0,
+   33.0,
+   32.0,
+   31.0,
+   30.0,
+   28.0,
+   26.0,
+   24.0,
+   22.0,
+   20.0,
+   18.0,
+   16.0,
+   14.0,
+   12.0,
+   10.0,
+   8.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   59.0,
+   58.0,
+   57.0,
+   56.0,
+   55.0,
+   54.0,
+   53.0,
+   52.0,
+   51.0,
+   50.0,
+   49.0,
+   48.0,
+   47.0,
+   46.0,
+   45.0,
+   44.0,
+   43.0,
+   42.0,
+   41.0,
+   40.0,
+   39.0,
+   38.0,
+   37.0,
+   36.0,
+   35.0,
+   34.0,
+   33.0,
+   32.0,
+   31.0,
+   30.0,
+   29.0,
+   28.0,
+   27.0,
+   26.0,
+   25.0,
+   24.0,
+   23.0,
+   22.0,
+   21.0,
+   20.0,
+   19.0,
+   18.0,
+   17.0,
+   16.0,
+   15.0,
+   14.0,
+   13.0,
+   12.0,
+   11.0,
+   10.0,
+   9.0,
+   8.0,
+   7.0,
+   6.0,
+   5.0,
+   4.0,
+   3.0,
+   2.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mars": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0,
+   9.0,
+   10.0,
+   11.0,
+   12.0,
+   13.0,
+   14.0,
+   15.0,
+   18.0,
+   21.0,
+   24.0,
+   27.0,
+   30.0,
+   33.0,
+   36.0,
+   39.0,
+   42.0,
+   45.0,
+   48.0,
+   51.0,
+   54.0,
+   57.0,
+   60.0,
+   58.0,
+   56.0,
+   54.0,
+   52.0,
+   50.0,
+   48.0,
+   46.0,
+   44.0,
+   42.0,
+   40.0,
+   38.0,
+   36.0,
+   34.0,
+   32.0,
+   30.0,
+   28.0,
+   26.0,
+   24.0,
+   22.0,
+   20.0,
+   18.0,
+   16.0,
+   14.0,
+   12.0,
+   10.0,
+   8.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   59.0,
+   58.0,
+   57.0,
+   56.0,
+   55.0,
+   54.0,
+   53.0,
+   52.0,
+   51.0,
+   50.0,
+   49.0,
+   48.0,
+   47.0,
+   46.0,
+   60.0,
+   58.0,
+   56.0,
+   54.0,
+   52.0,
+   50.0,
+   48.0,
+   46.0,
+   44.0,
+   42.0,
+   40.0,
+   38.0,
+   36.0,
+   34.0,
+   32.0,
+   30.0,
+   29.0,
+   28.0,
+   27.0,
+   26.0,
+   25.0,
+   24.0,
+   23.0,
+   22.0,
+   21.0,
+   20.0,
+   19.0,
+   18.0,
+   17.0,
+   16.0,
+   15.0,
+   14.0,
+   13.0,
+   12.0,
+   11.0,
+   10.0,
+   9.0,
+   8.0,
+   7.0,
+   6.0,
+   5.0,
+   4.0,
+   3.0,
+   2.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "jupiter": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   7.0,
+   8.0,
+   9.0,
+   10.0,
+   11.0,
+   12.0,
+   13.0,
+   14.0,
+   15.0,
+   17.0,
+   19.0,
+   21.0,
+   23.0,
+   25.0,
+   27.0,
+   29.0,
+   31.0,
+   33.0,
+   35.0,
+   37.0,
+   39.0,
+   41.0,
+   43.0,
+   45.0,
+   46.0,
+   47.0,
+   48.0,
+   49.0,
+   50.0,
+   51.0,
+   52.0,
+   53.0,
+   54.0,
+   55.0,
+   56.0,
+   57.0,
+   58.0,
+   59.0,
+   60.0,
+   58.0,
+   56.0,
+   54.0,
+   52.0,
+   50.0,
+   48.0,
+   46.0,
+   44.0,
+   42.0,
+   40.0,
+   38.0,
+   36.0,
+   34.0,
+   32.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   59.0,
+   58.0,
+   57.0,
+   56.0,
+   55.0,
+   54.0,
+   53.0,
+   52.0,
+   51.0,
+   50.0,
+   49.0,
+   48.0,
+   47.0,
+   46.0,
+   45.0,
+   46.0,
+   47.0,
+   48.0,
+   49.0,
+   50.0,
+   51.0,
+   52.0,
+   53.0,
+   54.0,
+   55.0,
+   56.0,
+   57.0,
+   58.0,
+   59.0,
+   60.0,
+   58.0,
+   56.0,
+   54.0,
+   52.0,
+   50.0,
+   48.0,
+   46.0,
+   44.0,
+   42.0,
+   40.0,
+   38.0,
+   36.0,
+   34.0,
+   32.0,
+   15.0,
+   14.0,
+   13.0,
+   12.0,
+   11.0,
+   10.0,
+   9.0,
+   8.0,
+   7.0,
+   6.0,
+   5.0,
+   4.0,
+   3.0,
+   2.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "saturn": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   59.0,
+   58.0,
+   57.0,
+   56.0,
+   55.0,
+   54.0,
+   53.0,
+   52.0,
+   51.0,
+   50.0,
+   49.0,
+   48.0,
+   47.0,
+   46.0,
+   45.0,
+   44.0,
+   43.0,
+   42.0,
+   41.0,
+   40.0,
+   39.0,
+   38.0,
+   37.0,
+   36.0,
+   35.0,
+   34.0,
+   33.0,
+   32.0,
+   31.0,
+   30.0,
+   28.0,
+   26.0,
+   24.0,
+   22.0,
+   20.0,
+   18.0,
+   16.0,
+   14.0,
+   12.0,
+   10.0,
+   8.0,
+   6.0,
+   4.0,
+   2.0,
+   0.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   59.0,
+   58.0,
+   57.0,
+   56.0,
+   55.0,
+   54.0,
+   53.0,
+   52.0,
+   51.0,
+   50.0,
+   49.0,
+   48.0,
+   47.0,
+   46.0,
+   45.0,
+   44.0,
+   43.0,
+   42.0,
+   41.0,
+   40.0,
+   39.0,
+   38.0,
+   37.0,
+   36.0,
+   35.0,
+   34.0,
+   33.0,
+   32.0,
+   31.0,
+   30.0,
+   32.0,
+   34.0,
+   36.0,
+   38.0,
+   40.0,
+   42.0,
+   44.0,
+   46.0,
+   48.0,
+   50.0,
+   52.0,
+   54.0,
+   56.0,
+   58.0,
+   60.0,
+   56.0,
+   52.0,
+   48.0,
+   44.0,
+   40.0,
+   36.0,
+   32.0,
+   28.0,
+   24.0,
+   20.0,
+   16.0,
+   12.0,
+   8.0,
+   4.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ayanamsa": {
+  "value": 24.233672061294726,
+  "date": "2026-12-16"
+ },
+ "moon_speed": {
+  "min": 11.772158133397973,
+  "mean": 13.176396402014168,
+  "max": 15.366441348777775
+ },
+ "combust_orbs": {
+  "moon": 12.0,
+  "mars": 17.0,
+  "mercury": 14.0,
+  "jupiter": 11.0,
+  "venus": 10.0,
+  "saturn": 15.0
+ },
+ "combust_note": "BPHS gives no fixed orb. Its combustion is the ch.7 vv.28-29 rule-of-three proportion across 0–180° from Sūrya. These fixed orbs come only from a Santhanam note in BPHS Vol I (which he scopes to āyurdāya). The orb-based verdict here is the later traditional convention, not Parāśara.",
  "nakshatras": [
   {
    "index": 0,

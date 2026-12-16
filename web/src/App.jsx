@@ -702,6 +702,8 @@ export default function App() {
           <a className={on === "/match" ? "on" : undefined} aria-current={on === "/match" ? "page" : undefined} href="/match" onClick={(e) => { e.preventDefault(); go('/match') }}>{t('site.match', 'Kundli Milan')}</a>
           {/* Vedela is another server's pages under /vedela/ (web/vedela-worker.js): a real link, not a route. */}
           <a href="/vedela/">{t('site.vedela', 'Vedela')}</a>
+          {/* The lessons are static pages (web/seo), not routes: a real link, in the reader's language. */}
+          <a href={lang === 'hi' ? '/hi/learn' : '/learn'}>{t('site.learn', 'Learn')}</a>
         </nav>
         <Appearance
           theme={theme} setTheme={setTheme}

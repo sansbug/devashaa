@@ -731,6 +731,14 @@ one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matchi
   `passage` is a text's rendering, shown as registered; `sensitive` passages sit in `<details>`.
   Every rule names its verse; what the text does not say gets its own section.
 - The Panchang page cites no verse: its time windows are the almanac convention and say so.
+- **The five illustrated lessons** (owner, 2026-12-16: "put learning as a separate tab on top"; `web/seo/lessons.mjs`,
+  figures in `web/seo/figures.mjs`): /learn/astronomy, /learn/planets-and-signs, /learn/planet-friendship,
+  /learn/aspects-and-degrees, /learn/read-a-chart. The figures are inline SVG made at build time (CSS animation, off
+  under prefers-reduced-motion, no script); a `figure` block's caption is our sentence and is style-checked. `cards`
+  blocks print `null` as "not stated" (the text is silent). Planet sex and elements are BPHS I ch.3 vv.19-20; v.22's
+  gunas are NOT shown (its printed English is ambiguous for Guru); sign lords ch.4 vv.6-24. The worked example is
+  BPHS I ch.29's standard nativity (the chart `api/test_karakas.py` pins, `EXAMPLE` in `tools/seo_export.py`):
+  never a reader's chart. "Learn" sits in the top bar of App.jsx `siteHead` and PoojaApp (a real link, /hi/learn in Hindi).
 - ⚠ `public/sw.js` never stores a /learn, /tools or /hi page as the app shell '/'.
 - `node web/test_seo.mjs` pins style, unique titles/descriptions, canonicals, references, the sensitive
   passages, the sitemap and the `/c/` noindex.

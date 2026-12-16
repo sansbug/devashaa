@@ -663,6 +663,7 @@ export default function PoojaApp({ route, go, lang = 'en', setLang }) {
           <a href="/" onClick={(e) => { e.preventDefault(); go('/') }}>{L('Jyotiṣa charts', 'ज्योतिष कुंडली')}</a>
           <a className="on" href="/pooja" aria-current="page" onClick={(e) => { e.preventDefault(); go('/pooja') }}>{L('Pūjā & Havan', 'पूजा एवं हवन')}</a>
           <a href="/vedela/">Vedela</a>
+          <a href={lang === 'hi' ? '/hi/learn' : '/learn'}>{L('Learn', 'सीखें')}</a>
         </nav>
         <div className="appearance">
           {setLang && (

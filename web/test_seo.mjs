@@ -4,7 +4,7 @@
 // <details>, nothing sold or prescribed, the owner's spellings, the sitemap, and /c/<id> kept out of search.
 import { readFileSync } from 'node:fs'
 import { PAGES, DATA } from './seo/pages.mjs'
-import { render, sitemap, urlOf } from './seo/build.mjs'
+import { render, sitemap, urlOf, THEMES, THEME_SCRIPT } from './seo/build.mjs'
 import { slots, fromBook, fromPayload } from './seo/study.mjs'
 
 let fails = 0
@@ -48,7 +48,11 @@ const pages = PAGES.flatMap((pg) => ['en', 'hi'].map((l) => ({ pg, l, html: rend
 ok('each page has its canonical and both hreflangs', pages.every(({ pg, l, html }) => html.includes(`<link rel="canonical" href="https://devashaa.com${urlOf(pg.slug, l)}">`)
   && html.includes('hreflang="en"') && html.includes('hreflang="hi"') && html.includes('hreflang="x-default"')))
 // The one script: the kundli chooser on the five lessons (owner, 2026-12-16). Every other page runs nothing.
-const scriptsOf = (html) => [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]).filter((t) => !/application\/(ld\+)?json/.test(t))
+// Every page also carries index.html's own one-line theme script, so it wears the theme chosen in the app (2026-12-16).
+const themeTag = (html) => html.includes(`<script>${THEME_SCRIPT}</script>`)
+const scriptsOf = (html) => [...html.replace(`<script>${THEME_SCRIPT}</script>`, '').matchAll(/<script[^>]*>/g)].map((m) => m[0]).filter((t) => !/application\/(ld\+)?json/.test(t))
+ok('every page sets the app\'s theme with index.html\'s own script', pages.every(({ html }) => themeTag(html)))
+ok('the Learn pages carry every app theme, with its background', ['clean', 'lotus', 'midnight', 'blossom', 'tulasi'].every((t) => THEMES[t] && THEMES[t].vars.bg) && pages.every(({ html }) => /:root\[data-theme='midnight'\]\{color-scheme:dark;--paper:#0a0f1e/.test(html)))
 ok('no page carries a script to run, except the lessons\' kundli chooser', pages.every(({ pg, html }) => {
   const s = scriptsOf(html); return pg.study ? s.length === 1 && /^<script type="module" src="\/learn\/study\.js\?v=/.test(s[0]) : s.length === 0 }))
 ok('no page is noindex', pages.every(({ html }) => /<meta name="robots" content="index, follow/.test(html)))

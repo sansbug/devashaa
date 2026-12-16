@@ -23,6 +23,20 @@ const BY_SLUG = Object.fromEntries(PAGES.map((pg) => [pg.slug, pg]))
 export const urlOf = (slug, l) => `${l === 'hi' ? '/hi' : ''}/${slug}`
 // The chart API the kundli chooser calls (the same one the app is built with), and a version that changes with the script.
 const API = process.env.VITE_API_URL || 'https://devashaa-api.onrender.com'
+// The app's colour themes (App.css), so a Learn page wears the theme the reader chose in the app (owner, 2026-12-16).
+// Read at build time so the two never drift. The page sets data-theme with index.html's own early script.
+const APP_CSS = readFileSync(join(HERE, '..', 'src', 'App.css'), 'utf8')
+const THEME_MAP = { bg: 'paper', 'bg-image': 'bg-image', panel: 'card', ink: 'ink', dim: 'muted', line: 'line', sunken: 'soft' }
+export const THEMES = Object.fromEntries([...APP_CSS.matchAll(/:root\[data-theme='(\w+)'\]\s*\{([^}]*)\}/g)]
+  .filter(([, , body]) => /--bg:/.test(body)).map(([, name, body]) => {
+    const vars = Object.fromEntries([...body.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v.trim().replace(/\s+/g, ' ')]))
+    return [name, { dark: /color-scheme:\s*dark/.test(body), vars }]
+  }))
+const THEME_CSS = Object.entries(THEMES).map(([name, { dark, vars }]) => `:root[data-theme='${name}']{color-scheme:${dark ? 'dark' : 'light'};${
+  Object.entries(THEME_MAP).filter(([k]) => vars[k]).map(([k, v]) => `--${v}:${vars[k]}`).join(';')}${dark ? ';--link:#9da3ff;--head:#c4c7ff' : ''}}`).join('\n')
+const THEME_SCRIPT = (readFileSync(join(HERE, '..', 'index.html'), 'utf8').match(/<script>(\(function\(\)\{var d='clean'[\s\S]*?)<\/script>/) || [])[1]
+if (!THEME_SCRIPT || Object.keys(THEMES).length < 2) throw new Error('seo/build: the app theme block or index.html theme script was not found')
+export { THEME_SCRIPT }
 const STUDY_V = createHash('sha256').update(readFileSync(join(HERE, 'study.mjs'))).update(readFileSync(join(HERE, 'figures.mjs'))).digest('hex').slice(0, 10)
 
 const UI = {
@@ -47,18 +61,18 @@ const UI = {
 }
 
 const CSS = `
-:root{--ink:#1d1b2f;--muted:#5b5872;--saffron:#e8730c;--indigo:#3b3f9e;--leaf:#1f8a5b;--paper:#fffdf8;--card:#fff;--line:#ece6da;--soft:#fff4e6}
-@media (prefers-color-scheme:dark){:root{--ink:#eeeaf8;--muted:#b4b0c8;--paper:#15141f;--card:#1f1d2c;--line:#34314a;--soft:#2a2333}}
+:root{--ink:#1d1b2f;--muted:#5b5872;--saffron:#e8730c;--indigo:#3b3f9e;--leaf:#1f8a5b;--paper:#fffdf8;--card:#fff;--line:#ece6da;--soft:#fff4e6;--bg-image:none;--link:var(--indigo);--head:var(--indigo)}
+${THEME_CSS}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
-a{color:var(--indigo)}@media (prefers-color-scheme:dark){a{color:#9da3ff}}
+body{margin:0;background-color:var(--paper);background-image:var(--bg-image,none);background-attachment:fixed;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+a{color:var(--link)}
 header.top{background:linear-gradient(90deg,#3b3f9e,#7a3fa0 55%,#e8730c);color:#fff}
 header.top .in{max-width:980px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
 header.top a{color:#fff;text-decoration:none;font-weight:600}header.top .brand{font-size:1.2rem;margin-right:auto}
 header.top .lang{background:rgba(255,255,255,.18);padding:.15rem .6rem;border-radius:99px}
 main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 3rem}
 nav.crumbs{font-size:.9rem;color:var(--muted)}nav.crumbs a{color:var(--muted)}
-h1{font-size:2rem;line-height:1.2;margin:.4rem 0 .6rem;color:var(--indigo)}@media (prefers-color-scheme:dark){h1{color:#c4c7ff}}
+h1{font-size:2rem;line-height:1.2;margin:.4rem 0 .6rem;color:var(--head)}
 h2{font-size:1.3rem;margin:2rem 0 .6rem;padding-left:.6rem;border-left:5px solid var(--saffron)}
 .lead{font-size:1.1rem;color:var(--muted)}
 .cta{display:inline-block;margin:.6rem 0 1rem;background:var(--saffron);color:#fff!important;text-decoration:none;font-weight:700;padding:.6rem 1.1rem;border-radius:10px}
@@ -182,6 +196,7 @@ export function render(pg, l) {
 <link rel="alternate" hreflang="x-default" href="${SITE + urlOf(pg.slug, 'en')}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="color-scheme" content="light dark">
+<script>${THEME_SCRIPT}</script>
 <meta property="og:site_name" content="Devashaa">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(pg.title[l])}">

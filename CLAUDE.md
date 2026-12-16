@@ -774,6 +774,9 @@ one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matchi
   runs, so the page without JavaScript is unchanged. The choice is `devashaa.study` (on /privacy, with the request).
   `slots()` is tested in Node on the book's chart; `node web/test_seo.mjs <api port>` also casts a test chart.
   The API URL is baked in from `VITE_API_URL` at build time.
+- **The app's theme** (owner, 2026-12-16: "same theme of background in learn tab"): every static page carries index.html's
+  one-line theme script (copied at build time) and the five themes' colours, read from App.css's `:root[data-theme=…]`
+  blocks at build time (`THEMES` in build.mjs). No theme chosen = Clean, as in the app. Edit a theme in App.css only.
 - ⚠ `public/sw.js` never stores a /learn, /tools or /hi page as the app shell '/'.
 - `node web/test_seo.mjs` pins style, unique titles/descriptions, canonicals, references, the sensitive
   passages, the sitemap and the `/c/` noindex.

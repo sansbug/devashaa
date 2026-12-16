@@ -439,7 +439,7 @@ def analyse(chart_positions, lagna, moon_waxing=None, lagna_d9=None, shadbala=No
 
     # The classical description of the rising sign and (Phaladīpikā 9.13) of the Moon's sign.
     try:
-        out["character"] = phaladipika_lagna_rules.character(lagna, rasi_positions.get("moon"))
+        out["character"] = phaladipika_lagna_rules.character(lagna, rasi_positions.get("moon"), lang=lang)
         # The birth Nakshatr (the Moon's), by Bṛhat Jātaka ch.16 and Horā Sāra ch.28.
         if "moon" in chart_positions and "longitude" in chart_positions["moon"]:
             nk = int((chart_positions["moon"]["longitude"] % 360.0) // (360.0 / 27.0))

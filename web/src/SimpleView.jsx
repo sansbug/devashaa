@@ -224,11 +224,17 @@ export function HouseExplorer({ story, house, setHouse, onFull }) {
  *  rule) of the sign the Moon is in. The whole description is shown, flattering and unflattering together, as the
  *  text's statement about a TYPE; the moon-in-sign readings of the other registered texts follow. References
  *  (book, verse) show only when the reader has turned them on. */
+// Who made the Hindi of a passage (Hindi mode only). Shown with references on or off: it says
+// whose words the reader is reading, not which book.
+export const HI_BY = {
+  devashaa: 'हिंदी: devashaa का अनुवाद, ग्रंथ के अंग्रेज़ी अनुवाद से',
+  ojha: 'हिंदी: पं. गोपेश कुमार ओझा की व्याख्या से, संक्षेप में',
+}
 export function WhoCard({ chart, namer, refs }) {
   const { lang } = useLang()
   const W = (en, hi) => (lang === 'hi' ? hi : en)
   const [asked, setAsked] = useState(() => new Set())
-  const nat = buildNature(chart, asked)
+  const nat = buildNature(chart, asked, lang)
   if (!nat) return null
   const sign = (i) => (namer.rasiFull ? namer.rasiFull(i) : namer.rasi(i))
   const moon = (chart.grahas || []).find((g) => g.key === 'moon')
@@ -265,6 +271,7 @@ export function WhoCard({ chart, namer, refs }) {
                   </ol>
                 )}
                 {refs && <p className="fd-attr"><b>{b.attr}</b><span>{W(' · our rendering of the passage', ' · पाठ का हमारा भावार्थ')}</span></p>}
+                {b.hiBy && <p className="fd-attr"><span>{HI_BY[b.hiBy]}</span></p>}
                 {g.factor === 'moon' && b.id === 'moon' && (
                   <p className="fd-attr"><span>{W('The description of a rising sign is applied to the Moon’s sign as well.', 'लग्न की राशि का वर्णन चंद्र की राशि पर भी लागू किया जाता है।')}{refs && g.basis ? ` (${g.basis.citation})` : ''}</span></p>
                 )}

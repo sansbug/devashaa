@@ -28,7 +28,7 @@ export default function SouthDeckChart({
 }) {
   const bySign = groupBySign(grahas, vargaKey)
   const lagna = vargaKey === 'D1' ? lagnaRasi : lagnaVargaSign
-  const en = namer.style !== 'english'
+  const en = namer.style !== 'english' && namer.style !== 'devanagari'
   const ruled = vargaKey === 'D1' && !!landmarks
   const lagnaWord = namer.style === 'devanagari' ? 'लग्न' : 'Lagn'
 

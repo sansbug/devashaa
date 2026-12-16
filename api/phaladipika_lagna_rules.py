@@ -57,9 +57,25 @@ MOON_RULE = {
 }
 
 
-def character(lagna: int, moon_sign: int | None) -> dict:
-    """The text's description for the rising sign and, by śl.13, for the Moon's sign."""
-    out = {"source": SOURCE, "lagna": {"sign": lagna, **BY_SIGN[lagna]}}
+def _entry(sign: int, lang: str) -> dict:
+    e = dict(BY_SIGN[sign])
+    if lang == "hi":
+        # Ojha's Hindi edition, never a translation of the English above (see the _hi module).
+        import phaladipika_lagna_rules_hi as H
+        gist, note = H.BY_SIGN_HI[sign]
+        e.update(gist=gist, adaptation_note=note, citation=f"फलदीपिका 9.{sign + 1}", confidence="page_image")
+    return e
+
+
+def character(lagna: int, moon_sign: int | None, lang: str = "en") -> dict:
+    """The text's description for the rising sign and, by śl.13, for the Moon's sign.
+    lang="hi" serves Ojha's Hindi (phaladipika_lagna_rules_hi), labelled as his."""
+    source, basis = SOURCE, MOON_RULE
+    if lang == "hi":
+        import phaladipika_lagna_rules_hi as H
+        source = {**SOURCE, **H.SOURCE_HI, "translator_lang": "hi"}
+        basis = {**MOON_RULE, "citation": "फलदीपिका 9.13", "gist": H.MOON_RULE_HI, "confidence": "page_image"}
+    out = {"source": source, "lagna": {"sign": lagna, **_entry(lagna, lang)}}
     if moon_sign is not None:
-        out["moon"] = {"sign": moon_sign, **BY_SIGN[moon_sign], "basis": MOON_RULE}
+        out["moon"] = {"sign": moon_sign, **_entry(moon_sign, lang), "basis": basis}
     return out

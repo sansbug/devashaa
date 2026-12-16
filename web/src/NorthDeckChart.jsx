@@ -35,7 +35,7 @@ export default function NorthDeckChart({
 }) {
   const bySign = groupBySign(grahas, vargaKey)
   const lagna = vargaKey === 'D1' ? lagnaRasi : lagnaVargaSign
-  const en = namer.style !== 'english'
+  const en = namer.style !== 'english' && namer.style !== 'devanagari'
 
   return (
     <div className="rc-card">

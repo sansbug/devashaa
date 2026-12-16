@@ -43,7 +43,7 @@ export default function ShareCard({ chart, name, date, time, place, namer, onClo
   const copy = async () => {
     try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1800) } catch { /* fall back to selecting */ }
   }
-  const en = namer.style !== 'english'
+  const en = namer.style !== 'english' && namer.style !== 'devanagari'
   const rasi = (i) => `${namer.rasi(i)}${en ? ` (${namer.rasiEnglish(i)})` : ''}`
 
   return (

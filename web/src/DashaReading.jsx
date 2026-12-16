@@ -104,7 +104,7 @@ export default function DashaReading({ chart, namer, refs, goFull, report = fals
     const positions = Object.fromEntries((chart.grahas || []).map((g) => [g.key, { rasi: g.rasi, longitude: g.longitude }]))
     fetch(`${API}/api/antardasa/plain`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pairs: pairs.map(({ maha, antar }) => ({ maha, antar })), positions, lagna: chart.lagna_rasi }),
+      body: JSON.stringify({ pairs: pairs.map(({ maha, antar }) => ({ maha, antar })), positions, lagna: chart.lagna_rasi, lang }),
     })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {

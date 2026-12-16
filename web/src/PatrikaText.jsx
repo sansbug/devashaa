@@ -10,6 +10,7 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { yogaName } from './naming.js'
+import { yogaNameIn } from './yogaHi.js'
 import { buildNature } from './nature.js'
 import { buildFindings, SENSITIVE } from './findings.js'
 import { doshChecks, TIER } from './doshas.js'
@@ -50,7 +51,7 @@ export default function PatrikaText({ chart, namer, refs, dated, transit, L, W, 
   }, [lagna])
   const phalData = phal.lagna === lagna ? phal.data : null
 
-  const nature = useMemo(() => { try { return buildNature(chart) } catch { return null } }, [chart])
+  const nature = useMemo(() => { try { return buildNature(chart, undefined, L) } catch { return null } }, [chart, L])
   const findings = useMemo(() => { try { return buildFindings(c, namer) } catch { return null } }, [c.dasha, chart, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
   const dasha = useMemo(() => { try { return dated ? buildDashaReading(chart, namer) : null } catch { return null } }, [chart, dated, namer.style])  // eslint-disable-line react-hooks/exhaustive-deps
   const areas = useMemo(() => {
@@ -119,7 +120,7 @@ export default function PatrikaText({ chart, namer, refs, dated, transit, L, W, 
   const yogPage = (yogs.length > 0 || ravan.length > 0) && (
     <Page sa="योगफलम्" sub={W('The Yogs formed in this chart', 'इस कुंडली में बने योग')} className="jp-read jpt">
       {yogs.map((y) => (
-        <Item key={y.name} head={yogaName(y.name)}>
+        <Item key={y.name} head={yogaNameIn(y.name, L, yogaName(y.name))}>
           {isSensitive(y.effect)
             ? <p className="jpt-note">{W('The text’s result for this Yog speaks of a death, a lifespan or a loss. It is not printed.', 'इस योग का ग्रंथोक्त फल मृत्यु, आयु या हानि की बात करता है। वह छापा नहीं गया।')}</p>
             : <p><Lead>{W('The text says:', 'ग्रंथ कहता है:')}</Lead>“{effectText(y.effect)}”<Cite refs={refs}>{y.citation}</Cite></p>}

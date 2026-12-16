@@ -11,6 +11,7 @@
 import { useState } from 'react'
 import { useLang } from './LangContext.jsx'
 import { yogaName } from './naming.js'
+import { yogaNameIn } from './yogaHi.js'
 import { SENSITIVE } from './findings.js'
 
 // A passage that speaks of a death, a lifespan or a bereavement is shown only on request, whole.
@@ -94,7 +95,7 @@ export default function YogaPanel({ data, namer }) {
                  className={`yoga-card fam-${y.family}`
                    + (y.strength && !y.strength.fructifies ? ' yoga-dormant' : '')}>
               <div className="yoga-head">
-                <span className="yoga-name">{yogaName(y.name)}</span>
+                <span className="yoga-name">{yogaNameIn(y.name, lang, yogaName(y.name))}</span>
                 <span className="yoga-fam">{t(FAMILY[y.family] || y.family)}</span>
                 {y.computability === 'strength_gated' && !y.strength && (
                   <span className="yoga-sg" title={y.strength_note || t('yoga.sg.title')}>

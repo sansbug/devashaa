@@ -29,6 +29,7 @@
  * same findings by how directly each one touches that topic's houses.
  */
 import { makeNamer, yogaName } from './naming.js'
+import { yogaNameIn } from './yogaHi.js'
 import { HOUSE } from './walkthrough.js'
 import { ageSentence } from './agewindow.js'
 
@@ -500,9 +501,9 @@ export function buildFindings(chart, namer = makeNamer('common')) {
   yogas.forEach((y, i) => {
     findings.push({
       key: `yoga-${i}`, kind: 'yoga', house: null, weight: 44 - i, tag: 'named',
-      title: both((l) => (l === 'hi' ? y.name : yogaName(y.name))),
+      title: both((l) => yogaNameIn(y.name, l, yogaName(y.name))),
       sub: both((l) => (l === 'hi' ? 'योग' : 'Yog')),
-      fact: both((l) => [l === 'hi' ? `इस कुंडली में ${y.name} की शर्तें पूरी होती हैं।` : `This chart meets the conditions of ${yogaName(y.name)}.`]),
+      fact: both((l) => [l === 'hi' ? `इस कुंडली में ${yogaNameIn(y.name, 'hi', y.name)} की शर्तें पूरी होती हैं।` : `This chart meets the conditions of ${yogaName(y.name)}.`]),
       why: both((l) => [l === 'hi'
         ? 'योग ग्रहों की एक नामित स्थिति है। शर्तें पूरी होना एक बात है। वह कितना फल देगा, यह उसे बनाने वाले ग्रहों के बल और उनकी दशा पर निर्भर है।'
         : 'A Yog is a named arrangement of planets. Meeting its conditions is one thing. How much it gives depends on the strength of the planets that form it and on their periods.']),
@@ -512,7 +513,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
       texts: y.effect ? [passage({
         says: y.effect, source: YOGA_BOOK[y.source] || { ...BPHS, tier: y.tier || 'sloka' }, cite: y.citation,
         kind: y.source && y.source !== 'bphs' ? 'rendering' : 'translation',
-        applies: both((l) => (l === 'hi' ? `इस कुंडली में ${y.name} की शर्तें पूरी होती हैं।` : `This chart meets the conditions the text gives for ${yogaName(y.name)}.`)),
+        applies: both((l) => (l === 'hi' ? `इस कुंडली में ${yogaNameIn(y.name, 'hi', y.name)} की शर्तें पूरी होती हैं।` : `This chart meets the conditions the text gives for ${yogaName(y.name)}.`)),
       })] : [],
       inference: null, cite: y.citation || null,
       touch: () => 0, touchWord: () => '',

@@ -373,7 +373,7 @@ export function NorthIndianChart({
         const LEAD = 13
         // The English sub-label ("(Pisces)") is one more line in the stack
         // whenever the name style is not already English.
-        const enLine = namer.style !== 'english' ? 1 : 0
+        const enLine = namer.style !== 'english' && namer.style !== 'devanagari' ? 1 : 0
         const lines = occupants.length + enLine
         // Clamp: region 2 has cy=35, so five occupants would centre the stack
         // at y=-5 and print the sign label off the top of the viewBox.

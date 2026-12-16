@@ -766,9 +766,9 @@ export default function App() {
             {t('saved.title')}
             <span className="saved-hint">
               {acct
-                ? `signed in as ${acct.userid}`
+                ? (lang === 'hi' ? `${acct.userid} के रूप में साइन इन` : `signed in as ${acct.userid}`)
                 : profiles.length
-                  ? `${profiles.length} in this browser`
+                  ? (lang === 'hi' ? `इस ब्राउज़र में ${profiles.length}` : `${profiles.length} in this browser`)
                   : t('saved.here')}
             </span>
           </button>

@@ -1,0 +1,58 @@
+/* Hindi names of the Yogs, keyed by the engine's yoga KEY (api/yoga_rules.py YOGAS).
+ * Owner 2026-12-16: "when Hindi selected, everything is Hindi". Common Hindi spellings
+ * (docs/spelling-list.md). The descriptive keys (BPHS's unnamed Raj Yogs) get a short
+ * Hindi description of the same condition, never a name the text does not give.
+ * api/test_hi_passages.py checks that every key of the API catalogue has an entry. */
+export const YOGA_HI = {
+  Rajju: 'रज्जु योग', Musala: 'मुसल योग', Nala: 'नल योग', Maala: 'माला योग', Sarpa: 'सर्प योग',
+  Gada: 'गदा योग', Sakata: 'शकट योग', Vihaga: 'विहग योग', Sringataka: 'शृंगाटक योग', Hala: 'हल योग',
+  Vajra: 'वज्र योग', Yava: 'यव योग', Kamala: 'कमल योग', Vapi: 'वापी योग', Yupa: 'यूप योग', Sara: 'शर योग',
+  Sakthi: 'शक्ति योग', Danda: 'दंड योग', Nauka: 'नौका योग', Koota: 'कूट योग', Chatra: 'छत्र योग',
+  Chapa: 'चाप योग', Chakra: 'चक्र योग', Samudra: 'समुद्र योग', Veena: 'वीणा योग', Daama: 'दाम योग',
+  Paasa: 'पाश योग', Kedara: 'केदार योग', Soola: 'शूल योग', Yuga: 'युग योग', Gola: 'गोल योग',
+  Ruchaka: 'रुचक योग', Bhadra: 'भद्र योग', Hamsa: 'हंस योग', Malavya: 'मालव्य योग', Sasa: 'शश योग',
+  "Moon's house-class from the Sun (wealth/intelligence/skill)": 'सूर्य से चंद्र का भाव-वर्ग (धन, बुद्धि, कौशल)',
+  'Lunar Navamsa-aspect wealth yoga (day/night, Jupiter/Venus)': 'चंद्र के नवांश पर दृष्टि से धन योग (दिन या रात, गुरु या शुक्र)',
+  'Adhi Yoga from the Moon': 'चंद्र से अधि योग',
+  'Dhana Yoga from the Moon (benefics in Upachaya)': 'चंद्र से धन योग (उपचय में शुभ ग्रह)',
+  'Sunapha Yoga': 'सुनफा योग', 'Anapha Yoga': 'अनफा योग', 'Duradhara (Duradhura) Yoga': 'दुरधरा योग',
+  'Kemadruma Yoga': 'केमद्रुम योग', 'Vesi Yoga': 'वेशि योग', 'Vasi (Vosi) Yoga': 'वाशि योग',
+  'Ubhayachari Yoga': 'उभयचरी योग', 'Subha Yoga': 'शुभ योग', 'Asubha Yoga': 'अशुभ योग',
+  'Gajakesari Yoga': 'गजकेसरी योग', 'Amala Yoga': 'अमला योग', 'Parvata Yoga': 'पर्वत योग',
+  'Kahala Yoga': 'काहल योग', 'Chamara Yoga': 'चामर योग', 'Sankha Yoga': 'शंख योग', 'Bheri Yoga': 'भेरी योग',
+  'Mridanga Yoga': 'मृदंग योग', 'Srinatha Yoga': 'श्रीनाथ योग', 'Matsya Yoga': 'मत्स्य योग',
+  'Koorma Yoga': 'कूर्म योग', 'Khadga Yoga': 'खड्ग योग', 'Kusuma Yoga': 'कुसुम योग',
+  'Kalanidhi Yoga': 'कलानिधि योग', 'Kalpadruma Yoga (a.k.a. Parijata Yoga)': 'कल्पद्रुम योग (पारिजात योग)',
+  'Hari Yoga (Trimurthi)': 'हरि योग (त्रिमूर्ति)', 'Hara Yoga (Trimurthi)': 'हर योग (त्रिमूर्ति)',
+  'Brahma Yoga (Trimurthi)': 'ब्रह्म योग (त्रिमूर्ति)', 'Lagnadhi Yoga (Adhi Yoga from lagna)': 'लग्नाधि योग (लग्न से अधि योग)',
+  'Mahā Rāja Yoga (lagna-lord ↔ 5th-lord exchange)': 'महाराज योग (लग्नेश और पंचमेश का परिवर्तन)',
+  'Benefics in 1st/2nd/4th, malefic in 3rd': 'पहले, दूसरे, चौथे में शुभ ग्रह, तीसरे में पाप ग्रह',
+  'Luminary/benefic exalted in 2nd (wealth)': 'दूसरे भाव में उच्च का सूर्य, चंद्र या शुभ ग्रह (धन)',
+  'Dusthana debilitation + exalted lagna-lord aspecting lagna': 'दुःस्थान में नीच ग्रह और लग्न को देखता उच्च लग्नेश',
+  'Weak 6/8/12 lords + exalted-or-own lagna-lord aspecting lagna': 'निर्बल 6, 8, 12 के स्वामी और लग्न को देखता उच्च या स्वराशि का लग्नेश',
+  '10th-lord (own/exalted) aspecting lagna; benefics in kendras': 'लग्न को देखता स्वराशि या उच्च का दशमेश, केंद्रों में शुभ ग्रह',
+  '5th-lord – 9th-lord association (minister yoga)': 'पंचमेश और नवमेश का संबंध (मंत्री योग)',
+  '4th–10th exchange aspecting 5th & 9th lords': 'चौथे और दसवें के स्वामियों का परिवर्तन, पंचमेश और नवमेश पर दृष्टि',
+  '5th/10th/4th/lagna lords conjoined in the 9th': 'नौवें भाव में पंचमेश, दशमेश, चतुर्थेश और लग्नेश की युति',
+  'Kendra-lord + trikona-lord conjunction (4th/10th with 5th/9th)': 'केंद्रेश और त्रिकोणेश की युति (चौथे या दसवें के साथ पाँचवें या नौवें के स्वामी)',
+  '5th-lord in kendra with 9th-lord or lagna-lord': 'केंद्र में पंचमेश, नवमेश या लग्नेश के साथ',
+  'Jupiter in own 9th with Venus or 5th-lord': 'नौवें भाव में स्वराशि का गुरु, शुक्र या पंचमेश के साथ',
+  'Moon–Venus mutual 3rd/11th or mutual aspect': 'चंद्र और शुक्र परस्पर तीसरे और ग्यारहवें, या परस्पर दृष्टि',
+  'Strong Vargottama Moon aspected by 4+ planets': 'चार या अधिक ग्रहों से दृष्ट बलवान वर्गोत्तम चंद्र',
+  'Ascendant in Uttamāmśa aspected by 4+ (non-Moon)': 'उत्तमांश में लग्न, चंद्र के अलावा चार या अधिक ग्रहों से दृष्ट',
+  '1–3 planets in exaltation': 'एक से तीन ग्रह उच्च में', '4 or 5 planets in exaltation or Moolatrikona': 'चार या पाँच ग्रह उच्च या मूलत्रिकोण में',
+  '6 planets exalted (emperor)': 'छह ग्रह उच्च में (सम्राट)',
+  'Jup/Ven/Mer exalted + a benefic in a kendra': 'गुरु, शुक्र या बुध उच्च में और केंद्र में शुभ ग्रह',
+  'All benefics in kendras, malefics in 3/6/11': 'सब शुभ ग्रह केंद्रों में, पाप ग्रह 3, 6, 11 में',
+  'Lakshmi Yoga': 'लक्ष्मी योग', 'Harsha Yoga': 'हर्ष योग', 'Sarala Yoga': 'सरल योग', 'Vimala Yoga': 'विमल योग',
+  'Nicabhanga: a lord in a kendra': 'नीचभंग: केंद्र में स्वामी',
+  'Nicabhanga: the two lords in mutual kendras': 'नीचभंग: दोनों स्वामी परस्पर केंद्र में',
+  "Nicabhanga: aspected by its sign's lord": 'नीचभंग: अपनी राशि के स्वामी से दृष्ट',
+  'Pravrajya Yoga': 'प्रव्रज्या योग', 'Ava Yoga': 'अव योग', 'Nisswa Yoga': 'निःस्व योग', 'Mriti Yoga': 'मृति योग',
+  'Kuhu Yoga': 'कुहू योग', 'Pamara Yoga': 'पामर योग', 'Dushkriti Yoga': 'दुष्कृति योग', 'Nirbhagya Yoga': 'निर्भाग्य योग',
+  Duryoga: 'दुर्योग', 'Daridra Yoga': 'दरिद्र योग', 'Dharma-Karmadhipati Yoga': 'धर्म-कर्माधिपति योग',
+  'Budh-Aditya Yoga': 'बुध-आदित्य योग', 'Chandra-Mangal Yoga': 'चंद्र-मंगल योग',
+}
+
+/** The Yog's name for the reader's language: Hindi from the table, else the given English form. */
+export const yogaNameIn = (name, lang, english) => (lang === 'hi' && YOGA_HI[name]) || english

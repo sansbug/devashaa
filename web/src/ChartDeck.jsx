@@ -94,7 +94,7 @@ function SignCell({ sign, namer, rowSpan }) {
   return (
     <td rowSpan={rowSpan}>
       {namer.rasi(sign)}
-      {namer.style !== 'english' && <span className="dk-en">{namer.rasiEnglish(sign)}</span>}
+      {namer.style !== 'english' && namer.style !== 'devanagari' && <span className="dk-en">{namer.rasiEnglish(sign)}</span>}
     </td>
   )
 }
@@ -206,7 +206,7 @@ export function HighlightsCard({ chart, grahas, namer }) {
         <span className="dk-rbub" aria-hidden="true">{lagna + 1}</span>
         <span className="dk-hl-title">{t('deck.ascendant', 'Ascendant (Lagna)')}</span>
         <span className="dk-hl-text">
-          <b>{namer.rasi(lagna)}</b>{namer.style !== 'english' && <span className="dk-en"> ({namer.rasiEnglish(lagna)})</span>}{lagnaDeg != null && <> — {Math.floor(lagnaDeg)}°{pad2(Math.floor((lagnaDeg % 1) * 60))}′</>}
+          <b>{namer.rasi(lagna)}</b>{namer.style !== 'english' && namer.style !== 'devanagari' && <span className="dk-en"> ({namer.rasiEnglish(lagna)})</span>}{lagnaDeg != null && <> — {Math.floor(lagnaDeg)}°{pad2(Math.floor((lagnaDeg % 1) * 60))}′</>}
           {chart.lagna_nakshatra && <i>{namer.nakshatra(chart.lagna_nakshatra)} · {t('deck.pada', 'pada')} {chart.lagna_nakshatra.pada}</i>}
         </span>
       </div>
@@ -215,7 +215,7 @@ export function HighlightsCard({ chart, grahas, namer }) {
           <span className="dk-rbub" aria-hidden="true">{moon.rasi + 1}</span>
           <span className="dk-hl-title">{t('deck.moonsign', 'Moon Sign (Raashi)')}</span>
           <span className="dk-hl-text">
-            <b>{namer.rasi(moon.rasi)}</b>{namer.style !== 'english' && <span className="dk-en"> ({namer.rasiEnglish(moon.rasi)})</span>} — <Planet g={moon} namer={namer} deg size="s" />
+            <b>{namer.rasi(moon.rasi)}</b>{namer.style !== 'english' && namer.style !== 'devanagari' && <span className="dk-en"> ({namer.rasiEnglish(moon.rasi)})</span>} — <Planet g={moon} namer={namer} deg size="s" />
             {moon.nakshatra && <i>{namer.nakshatra(moon.nakshatra)} · {t('deck.pada', 'pada')} {moon.nakshatra.pada}</i>}
           </span>
         </div>
@@ -225,7 +225,7 @@ export function HighlightsCard({ chart, grahas, namer }) {
           <span className="dk-rbub" aria-hidden="true">{sun.rasi + 1}</span>
           <span className="dk-hl-title">{t('deck.sunsign', 'Sun Sign')}</span>
           <span className="dk-hl-text">
-            <b>{namer.rasi(sun.rasi)}</b>{namer.style !== 'english' && <span className="dk-en"> ({namer.rasiEnglish(sun.rasi)})</span>} — <Planet g={sun} namer={namer} deg size="s" />
+            <b>{namer.rasi(sun.rasi)}</b>{namer.style !== 'english' && namer.style !== 'devanagari' && <span className="dk-en"> ({namer.rasiEnglish(sun.rasi)})</span>} — <Planet g={sun} namer={namer} deg size="s" />
             {sun.nakshatra && <i>{namer.nakshatra(sun.nakshatra)} · {t('deck.pada', 'pada')} {sun.nakshatra.pada}</i>}
           </span>
         </div>
@@ -350,7 +350,7 @@ export default function ChartDeck({
                        onPointerEnter={() => onHoverSign?.(sign)} onPointerLeave={() => onHoverSign?.(null)}>
                 <summary>
                   <span className="dk-house-n">{t(ORDINAL[i + 1])}</span>
-                  <b>{namer.rasi(sign)}</b>{namer.style !== 'english' && <span className="dk-en"> ({namer.rasiEnglish(sign)})</span>}
+                  <b>{namer.rasi(sign)}</b>{namer.style !== 'english' && namer.style !== 'devanagari' && <span className="dk-en"> ({namer.rasiEnglish(sign)})</span>}
                   <span className="dk-house-occ">{occ.length ? occ.map((x) => <Bubble key={x.key} lord={x.key} size="s" />) : <span className="dk-en">—</span>}</span>
                   {lp.at != null && <span className="dk-house-lord" style={{ '--g': `var(--pc-${lp.lord})` }}><Bubble lord={lp.lord} size="s" /> {lp.own ? t('deck.own', 'own') : `→ ${lp.bhava}`}</span>}
                 </summary>

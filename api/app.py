@@ -359,6 +359,9 @@ def antardasa_plain_cells():
             out.append(antardasa_plain.plain_cell(maha, antar, positions, lagna))
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Sub-period evaluation failed: {e}"}), 500
+    if body.get("lang") == "hi":
+        import hi_passages
+        hi_passages.swap(out)
     return jsonify({"cells": out, "citation": antardasa.rules.CITATION})
 
 
@@ -640,6 +643,13 @@ def chart():
     except Exception as e:  # noqa: BLE001
         payload["dasha"] = {"error": f"Daśā calculation failed: {e}"}
 
+    if lang == "hi":
+        # Owner 2026-12-16: Hindi mode is all Hindi. Registered English passages with no Hindi
+        # edition get OUR Hindi, labelled (hi_by); see hi_passages.py.
+        import hi_passages
+        for _k in ("analysis", "dasha"):
+            if isinstance(payload.get(_k), dict):
+                hi_passages.swap(payload[_k])
     return jsonify(payload)
 
 

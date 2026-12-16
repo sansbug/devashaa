@@ -331,6 +331,26 @@ column. Facts only: no text, no reading. Today's Maha and Antar use 365.25-day y
 `shift_days` while the starting lord stays the same. The panel sends the CAST chart's time and place, not the form's.
 Test: `api/test_birthtime.py`. The /privacy page names this request.
 
+## Hindi mode is all Hindi (owner, 2026-12-16)
+
+"pls make sure when Hindi selected, everything is Hindi". For a passage with no Hindi edition on file the owner
+chose **"Our Hindi, labelled"**: devashaa's Hindi of the English translation, never of the Sanskrit.
+- `api/hi_passages.py` loads every `hi_passages_<corpus>.py` (`HI = {english: hindi}`, keyed by the EXACT English
+  the engine serves) and `swap()`s the `/api/chart` answer (analysis + dasha) and `/api/antardasa/plain` (the page
+  now sends `lang`) when `lang=hi`. A swapped dict carries `hi_by`: `devashaa` (ours) or `ojha` (a table with
+  `BY = "ojha"`). The `en` half of a bilingual pair and the reference fields are never touched.
+- The tables are GENERATED from numbered Hindi lines (the English keys are copied from the modules, never retyped).
+  A Moon-sign passage's Hindi keeps its "; " clause count (the nature list numbers it).
+- Ojha's Hindi Phaladīpikā (`C:\books\astro\442084303-…ojha-hindi-pdf.pdf`, a scan: render with pypdfium2) is the
+  source for ch.9 (`phaladipika_lagna_rules_hi.py`, `character(..., lang)`) and ch.8 vv.25-33 Rāhu and Ketu
+  (`hi_passages_phaladipika_nodes.py`): condensed from his artha, gender-neutralised, his asides left out.
+- The nature list shows who made the Hindi under each block, references on or off (`SimpleView.jsx HI_BY`).
+- Yog names: `web/src/yogaHi.js`. English sign names in brackets are not shown in Hindi (style `devanagari`).
+- Done 2026-12-16: Nakshatr (BJ 16, HS 28), Horā Sāra 21 + 29, Phaladīpikā 8 nodes + 9. ⚠ STILL ENGLISH in Hindi
+  mode: the ch.52-60 Antar-Dasha results and conditions, the ch.47 Dasha verse, Sārāvalī's aspect and dignity
+  gists, BPHS ch.34 quotes, bhava_effects verses, the corpora's `adaptation.note`, and most of the full analysis.
+  `api/test_hi_passages.py` pins what is done.
+
 ## Janm Patrika (`JanmPatrika.jsx`, `patrika.js`, `api/patrika.py`)
 
 Owner, 2026-12-14, from photos of the family patrika: "make any kundli like this … this is my family legacy".

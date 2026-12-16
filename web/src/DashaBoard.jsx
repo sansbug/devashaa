@@ -115,7 +115,7 @@ export default function DashaBoard({ tree, chart, namer, nameOf, birthMs, legend
     const positions = Object.fromEntries(chart.grahas.map((x) => [x.key, { rasi: x.rasi, longitude: x.longitude }]))
     fetch(`${API}/api/antardasa/plain`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pairs: [{ maha, antar }], positions, lagna: chart.lagna_rasi }),
+      body: JSON.stringify({ pairs: [{ maha, antar }], positions, lagna: chart.lagna_rasi, lang }),
     }).then((r) => (r.ok ? r.json() : null))
       .then((j) => { if (!dead && j && Array.isArray(j.cells)) setCell(j.cells[0] || null) })
       .catch(() => {})

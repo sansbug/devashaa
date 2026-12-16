@@ -263,7 +263,7 @@ export function stagesBar(l, names, grades) {
 }
 
 // ── 14. A North Indian chart (the worked example) ───────────────────────────────────────────────
-export function northChart(l, lagna, byHouse, mark = {}) {
+export function northChart(l, lagna, byHouse, mark = {}, label = null) {
   // House centres for a 400 × 400 North Indian square; house 1 is the top diamond.
   const C = { 1: [200, 110], 2: [100, 45], 3: [45, 100], 4: [110, 200], 5: [45, 300], 6: [100, 355], 7: [200, 290], 8: [300, 355], 9: [355, 300], 10: [290, 200], 11: [355, 100], 12: [300, 45] }
   const lines = '<rect x="2" y="2" width="396" height="396" fill="none" class="ink" stroke-width="2.5"/><path d="M2 2L398 398M398 2L2 398M200 2L2 200L200 398L398 200Z" fill="none" class="ink" stroke-width="2"/>'
@@ -272,7 +272,7 @@ export function northChart(l, lagna, byHouse, mark = {}) {
     const hl = mark[h] ? `<circle cx="${x}" cy="${y}" r="34" fill="${mark[h]}" opacity=".18"/>` : ''
     return `${hl}${text(x, y - 18 - (gs.length > 2 ? 8 : 0), sign, 'm', 12)}${gs.map((g, i) => text(x, y + i * 15 - (gs.length > 2 ? 8 : 0), g, 't', 12, ' font-weight="700"')).join('')}`
   }).join('')
-  const lab = l === 'hi' ? 'उदाहरण कुंडली (उत्तर भारतीय शैली)' : 'The example chart (North Indian style)'
+  const lab = label || (l === 'hi' ? 'उदाहरण कुंडली (उत्तर भारतीय शैली)' : 'The example chart (North Indian style)')
   return svg(400, 400, lab, lines + cells)
 }
 

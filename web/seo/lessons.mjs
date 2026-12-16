@@ -45,7 +45,7 @@ export function lessons(ctx) {
       [l === 'hi' ? 'अयनांश (लाहिड़ी)' : 'Ayanamsa (Lahiri)', `${ayText} · 16-12-2026`],
     ],
     sections: [
-      { h: T('The Earth turns once a day', 'पृथ्वी दिन में एक बार घूमती है'), body: [
+      { slot: 'lagn', h: T('The Earth turns once a day', 'पृथ्वी दिन में एक बार घूमती है'), body: [
         p('The Earth turns on its axis once a day. From the ground, the whole sky seems to turn the other way.',
           'पृथ्वी अपनी धुरी पर दिन में एक बार घूमती है। ज़मीन से पूरा आकाश उल्टी दिशा में घूमता दिखता है।'),
         p('So each of the twelve Raashis rises in the east in turn. The sign rising at the moment of birth is the Lagn.',
@@ -59,7 +59,7 @@ export function lessons(ctx) {
           'कुछ राशियाँ दूसरों से जल्दी उदय होती हैं, और समय अक्षांश के साथ बदलता है। इसलिए हमारा इंजन ठीक स्थान और मिनट के लिए लग्न निकालता है।'),
         passage('BPHS Vol I ch.3 vv.8-9', 'The positions of the planets for a given time be taken as per Drikganita. And with the help of Rashi durations applicable to the respective places, the ascendant at birth should be known.'),
       ] },
-      { h: T('The year: the Sun moves through the signs', 'वर्ष: सूर्य राशियों से होकर चलता है'), body: [
+      { slot: 'sun', h: T('The year: the Sun moves through the signs', 'वर्ष: सूर्य राशियों से होकर चलता है'), body: [
         p('The Earth goes round the Sun once in about 365¼ days.',
           'पृथ्वी लगभग 365¼ दिन में सूर्य का एक चक्कर लगाती है।'),
         p('Seen from the Earth, the Sun stands in front of one sign and then the next. It moves about one degree a day.',
@@ -70,7 +70,7 @@ export function lessons(ctx) {
           'As the Earth goes round, the line from the Earth through the Sun points to a new sign each month.',
           'पृथ्वी के घूमने पर पृथ्वी से सूर्य तक की रेखा हर महीने नई राशि की ओर जाती है।'),
       ] },
-      { h: T('One band of sky for every planet', 'हर ग्रह के लिए आकाश की एक पट्टी'), body: [
+      { slot: 'band', h: T('One band of sky for every planet', 'हर ग्रह के लिए आकाश की एक पट्टी'), body: [
         p('The Sun\'s yearly path across the stars is called the ecliptic. The orbits of the planets lie close to the same plane.',
           'तारों के बीच सूर्य का वार्षिक मार्ग क्रांतिवृत्त कहलाता है। ग्रहों की कक्षाएँ लगभग उसी तल में हैं।'),
         p('So the Moon and the planets always appear in a narrow band around the Sun\'s path. The Raashis and Nakshatrs divide this band.',
@@ -83,7 +83,7 @@ export function lessons(ctx) {
         p('Ketu is always opposite Rahu. Our engine uses the mean nodes, which always move backwards.',
           'केतु सदा राहु के सामने रहता है। हमारा इंजन मध्यम राहु केतु लेता है, जो सदा पीछे की ओर चलते हैं।'),
       ] },
-      { h: T('Why planets look retrograde', 'ग्रह वक्री क्यों दिखते हैं'), body: [
+      { slot: 'retro', h: T('Why planets look retrograde', 'ग्रह वक्री क्यों दिखते हैं'), body: [
         p('A chart shows the sky as seen from the Earth. The Earth moves too, so the view changes.',
           'कुंडली पृथ्वी से दिखता आकाश दिखाती है। पृथ्वी भी चलती है, इसलिए दृश्य बदलता है।'),
         p('The Earth moves faster than the outer planets. When it passes one, that planet seems to slip back against the stars for a while.',
@@ -98,7 +98,7 @@ export function lessons(ctx) {
         p('The Sun and the Moon never look retrograde. Our engine marks a planet retrograde when its daily motion is below zero.',
           'सूर्य और चंद्र कभी वक्री नहीं दिखते। हमारा इंजन ग्रह को वक्री तब मानता है जब उसकी दैनिक गति शून्य से कम हो।'),
       ] },
-      { h: T('Two zodiacs: sidereal and tropical', 'दो राशिचक्र: निरयण और सायन'), body: [
+      { slot: 'zodiac', h: T('Two zodiacs: sidereal and tropical', 'दो राशिचक्र: निरयण और सायन'), body: [
         p('The Earth\'s axis wobbles slowly. So the spring equinox point drifts against the stars, about one degree in 72 years.',
           'पृथ्वी की धुरी धीरे धीरे डोलती है। इसलिए वसंत विषुव बिंदु तारों के बीच खिसकता है, लगभग 72 वर्ष में एक अंश।'),
         p('The tropical zodiac starts its first sign at that moving point. Western astrology uses it.',
@@ -115,7 +115,7 @@ export function lessons(ctx) {
         ours('The Lahiri ayanamsa is a modern standard, not a value from BPHS. It is our engine\'s choice, computed with the Swiss Ephemeris.',
           'लाहिड़ी अयनांश एक आधुनिक मानक है, BPHS का मान नहीं। यह हमारे इंजन का चुनाव है, स्विस एफ़ेमेरिस से निकाला गया।'),
       ] },
-      { h: T('12 Raashis, 27 Nakshatrs and 108 padas', '12 राशियाँ, 27 नक्षत्र और 108 पाद'), body: [
+      { slot: 'wheel', h: T('12 Raashis, 27 Nakshatrs and 108 padas', '12 राशियाँ, 27 नक्षत्र और 108 पाद'), body: [
         p('The circle of 360° is cut into 12 Raashis of 30° each, starting from Mesh.',
           '360° का वृत्त 30° की 12 राशियों में बँटा है, मेष से शुरू होकर।'),
         passage('BPHS Vol I ch.4 vv.1-2', 'Śrī Viṣṇu, the Invisible, is Time personified. His limbs are the 12 Rāśis commencing from Aries.'),
@@ -131,7 +131,7 @@ export function lessons(ctx) {
         p('BPHS Vol II ch.46 vv.12-14 give the Nakshatr lords for the Dasha. The fitting of Nakshatrs onto signs is the translator\'s table in that chapter.',
           'BPHS खंड 2 अध्याय 46 श्लोक 12-14 दशा के लिए नक्षत्र स्वामी देते हैं। नक्षत्रों को राशियों पर बिठाना उसी अध्याय में अनुवादक की तालिका है।'),
       ] },
-      { h: T('The Moon\'s speed', 'चंद्र की गति'), body: [
+      { slot: 'moon', h: T('The Moon\'s speed', 'चंद्र की गति'), body: [
         p(`The Moon moves about ${dms(ms.mean)} a day on average. Over the four years from December 2026 its daily motion runs from ${dms(ms.min)} to ${dms(ms.max)}.`,
           `चंद्र औसतन लगभग ${dms(ms.mean)} प्रतिदिन चलता है। दिसंबर 2026 से चार वर्षों में उसकी दैनिक गति ${dms(ms.min)} से ${dms(ms.max)} तक है।`),
         p('So the Moon passes through one Nakshatr in about a day. It passes through one sign in about two and a quarter days.',
@@ -211,7 +211,7 @@ export function lessons(ctx) {
     h1: T('Planets, Raashis and Nakshatrs, card by card', 'ग्रह, राशियाँ और नक्षत्र, कार्ड दर कार्ड'),
     tool: { href: '/', label: T('See where they sit in your chart', 'देखें आपकी कुंडली में ये कहाँ हैं') },
     sections: [
-      { h: T('The nine planets, BPHS ch.3', 'नौ ग्रह, BPHS अध्याय 3'), body: [
+      { slot: 'planets', h: T('The nine planets, BPHS ch.3', 'नौ ग्रह, BPHS अध्याय 3'), body: [
         p('BPHS Vol I ch.3 v.10 names nine planets. They are Surya, Chandra, Mangal, Budh, Guru, Shukr, Shani, Rahu and Ketu.',
           'BPHS खंड 1 अध्याय 3 श्लोक 10 नौ ग्रहों के नाम देता है। वे सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु हैं।'),
         { cards: planetCards },
@@ -233,7 +233,7 @@ export function lessons(ctx) {
         p('The Dasha years on each card are BPHS Vol II ch.46 v.15.',
           'हर कार्ड पर दशा वर्ष BPHS खंड 2 अध्याय 46 श्लोक 15 से हैं।'),
       ] },
-      { h: T('The twelve Raashis, BPHS ch.4', 'बारह राशियाँ, BPHS अध्याय 4'), body: [
+      { slot: 'signs', h: T('The twelve Raashis, BPHS ch.4', 'बारह राशियाँ, BPHS अध्याय 4'), body: [
         p('Ch.4 describes each sign. It gives the lord, the element, the guna, when the sign is strong, how it rises and its direction.',
           'अध्याय 4 हर राशि का वर्णन करता है। वह स्वामी, तत्त्व, गुण, राशि कब बली है, कैसे उदय होती है और उसकी दिशा देता है।'),
         fig((l) => F.lordsWheel(l, signs(l), DATA.raashis, (k) => g(l, k), GCOL),
@@ -249,7 +249,7 @@ export function lessons(ctx) {
         p('Ch.4 gives no sign a lucky number, colour, gem or day. It does not call Mesh a ram or Singh a lion.',
           'अध्याय 4 किसी राशि को भाग्यशाली अंक, रंग, रत्न या दिन नहीं देता। वह मेष को मेढ़ा या सिंह को शेर नहीं कहता।'),
       ] },
-      { h: T('The 27 Nakshatrs', '27 नक्षत्र'), body: [
+      { slot: 'naks', h: T('The 27 Nakshatrs', '27 नक्षत्र'), body: [
         p('Each Nakshatr has a Dasha lord (BPHS Vol II ch.46 vv.12-14) and a deity (Vol I ch.6 vv.24-26).',
           'हर नक्षत्र का एक दशा स्वामी है (BPHS खंड 2 अध्याय 46 श्लोक 12-14) और एक देवता (खंड 1 अध्याय 6 श्लोक 24-26)।'),
         p('Gana, Yoni and Nadi come from Muhurta Chintamani ch.6, the text the site uses for Kundli Milan.',
@@ -283,7 +283,7 @@ export function lessons(ctx) {
     h1: T('Friends and enemies among the planets', 'ग्रहों में मित्र और शत्रु'),
     tool: { href: '/', label: T('See these relations in your own chart', 'अपनी कुंडली में ये संबंध देखें') },
     sections: [
-      { h: T('Natural friendship, BPHS ch.3 v.55', 'नैसर्गिक मित्रता, BPHS अध्याय 3 श्लोक 55'), body: [
+      { slot: 'natural', h: T('Natural friendship, BPHS ch.3 v.55', 'नैसर्गिक मित्रता, BPHS अध्याय 3 श्लोक 55'), body: [
         passage('BPHS Vol I ch.3 v.55', 'Note the signs which are the 4th, 2nd, 12th, 5th, 9th and the 8th from the Mūlatrikoṇa of a planet. The planets ruling such signs are its friends, apart from the lord of its exaltation sign. Lords other than these are its enemies. If a planet becomes its friend as well as its enemy … then it is neutral.'),
         p('Our engine applies this rule to each planet\'s Mul-Trikon sign. The grid below is the result.',
           'हमारा इंजन यह नियम हर ग्रह की मूलत्रिकोण राशि पर लगाता है। नीचे की तालिका उसका परिणाम है।'),
@@ -295,7 +295,7 @@ export function lessons(ctx) {
         p('BPHS gives Rahu and Ketu no Mul-Trikon. So this rule gives them no friends and no enemies.',
           'BPHS राहु और केतु को कोई मूलत्रिकोण नहीं देता। इसलिए यह नियम उन्हें न मित्र देता है न शत्रु।'),
       ] },
-      { h: T('Temporary friendship in a chart, BPHS ch.3 v.56', 'कुंडली में तात्कालिक मित्रता, BPHS अध्याय 3 श्लोक 56'), body: [
+      { slot: 'temporary', h: T('Temporary friendship in a chart, BPHS ch.3 v.56', 'कुंडली में तात्कालिक मित्रता, BPHS अध्याय 3 श्लोक 56'), body: [
         passage('BPHS Vol I ch.3 v.56', 'The planet posited in the [10th], 4th, [11th], 3rd, 2nd or the [12th] from another becomes mutual friend. There is enmity otherwise. (This applies to a given horoscope)',
           null, { note: 'Our scan is damaged at the bracketed numbers. The repairs are the ones recorded in the engine (api/relationships.py).' }),
         fig((l) => F.temporaryWheel(l, DATA.temporary_friend_houses),
@@ -308,7 +308,7 @@ export function lessons(ctx) {
         ours('Two planets in the same sign are not in the verse\'s list. We read that as temporary enmity, as the verse says enmity otherwise. Many modern books read it as friendship.',
           'एक ही राशि के दो ग्रह श्लोक की सूची में नहीं हैं। हम इसे तात्कालिक शत्रुता पढ़ते हैं, क्योंकि श्लोक बाकी को शत्रुता कहता है। कई आधुनिक पुस्तकें इसे मित्रता पढ़ती हैं।'),
       ] },
-      { h: T('The five-fold result, BPHS ch.3 vv.57-58', 'पंचधा परिणाम, BPHS अध्याय 3 श्लोक 57-58'), body: [
+      { slot: 'compound', h: T('The five-fold result, BPHS ch.3 vv.57-58', 'पंचधा परिणाम, BPHS अध्याय 3 श्लोक 57-58'), body: [
         passage('BPHS Vol I ch.3 vv.57-58', 'Should two planets be naturally and temporarily [friendly], they become [extremely] friendly. Friendship on one count and neutrality on another count make them friendly. Enmity on one count [combined] with [affinity] on the other turns [into] equality. Enmity and neutralship cause only enmity. Should there be enmity in both manners, extreme enmity is obtained.'),
         { table: { head: T(['Natural', 'Temporary', 'Five-fold result'], ['नैसर्गिक', 'तात्कालिक', 'पंचधा परिणाम']),
           rows: (l) => [['friend', 'friend', 'great'], ['neutral', 'friend', 'friend'], ['enemy', 'friend', 'neutral'], ['friend', 'enemy', 'neutral'], ['neutral', 'enemy', 'enemy'], ['enemy', 'enemy', 'greatE']].map((r) => r.map((x) => RW[x][l])),
@@ -344,7 +344,7 @@ export function lessons(ctx) {
     h1: T('Aspects and degrees, drawn', 'दृष्टि और अंश, चित्रों में'),
     tool: { href: '/', label: T('See the aspects and degrees in your chart', 'अपनी कुंडली में दृष्टि और अंश देखें') },
     sections: [
-      { h: T('Aspects by house, BPHS ch.26 vv.2-5', 'भाव से दृष्टि, BPHS अध्याय 26 श्लोक 2-5'), body: [
+      { slot: 'aspects', h: T('Aspects by house, BPHS ch.26 vv.2-5', 'भाव से दृष्टि, BPHS अध्याय 26 श्लोक 2-5'), body: [
         p('Every planet aspects the 7th house from itself fully. Mangal also aspects the 4th and 8th, Guru the 5th and 9th, and Shani the 3rd and 10th.',
           'हर ग्रह अपने से सातवें भाव को पूर्ण देखता है। मंगल 4 और 8 को भी देखता है, गुरु 5 और 9 को, और शनि 3 और 10 को।'),
         fig((l) => F.aspectWheels(l, [
@@ -378,7 +378,7 @@ export function lessons(ctx) {
         p('The chart draws those steps as the engine computes them. We do not smooth them.',
           'चित्र ये अंतर वैसे ही दिखाता है जैसे इंजन निकालता है। हम इन्हें चिकना नहीं करते।'),
       ] },
-      { h: T('Dignity by degree, BPHS ch.3 vv.49-54', 'अंश से गरिमा, BPHS अध्याय 3 श्लोक 49-54'), body: [
+      { slot: 'dignity', h: T('Dignity by degree, BPHS ch.3 vv.49-54', 'अंश से गरिमा, BPHS अध्याय 3 श्लोक 49-54'), body: [
         p('Verses 49 and 50 give each planet a sign of exaltation and a deepest degree. The fall is the same degree of the seventh sign.',
           'श्लोक 49 और 50 हर ग्रह को उच्च राशि और परम उच्च अंश देते हैं। नीच सातवीं राशि का वही अंश है।'),
         p('Verses 51 to 54 give each Mul-Trikon arc. The rest of that sign is the planet\'s own sign.',
@@ -392,7 +392,7 @@ export function lessons(ctx) {
         p('Budh\'s Kanya is cut three ways. It is exaltation to 15°, Mul-Trikon to 20°, and own sign after that.',
           'बुध की कन्या तीन भागों में बँटी है। 15° तक उच्च, 20° तक मूलत्रिकोण, और उसके बाद स्वराशि।'),
       ] },
-      { h: T('Degrees inside a sign: the five stages, BPHS ch.45 vv.3-4', 'राशि के भीतर अंश: पाँच अवस्थाएँ, BPHS अध्याय 45 श्लोक 3-4'), body: [
+      { slot: 'stages', h: T('Degrees inside a sign: the five stages, BPHS ch.45 vv.3-4', 'राशि के भीतर अंश: पाँच अवस्थाएँ, BPHS अध्याय 45 श्लोक 3-4'), body: [
         passage('BPHS Vol I ch.45 v.3', 'Infant, youthful, adolescent, old and dead are the states of planets placed in the ascending ord[e]r at the rate of six degrees in odd signs. This arrangement is reverse in the case of even signs.'),
         passage('BPHS Vol I ch.45 v.4', 'RESULTS : One fourth, half, full, negligible and ni[l] are the grades of results due to a planet in infant, youthful, adolescent, old and dead states.',
           null, { note: 'Our scan prints this verse in five pieces. The engine records how they join (api/avastha.py).' }),
@@ -404,7 +404,7 @@ export function lessons(ctx) {
         p('The odd signs are Mesh, Mithun, Singh, Tula, Dhanu and Kumbh.',
           'विषम राशियाँ मेष, मिथुन, सिंह, तुला, धनु और कुंभ हैं।'),
       ] },
-      { h: T('Combustion: close to the Sun', 'अस्त: सूर्य के पास'), body: [
+      { slot: 'combust', h: T('Combustion: close to the Sun', 'अस्त: सूर्य के पास'), body: [
         p('A planet close to Surya is called combust. BPHS gives no fixed distance for it.',
           'सूर्य के पास का ग्रह अस्त कहलाता है। BPHS इसके लिए कोई निश्चित दूरी नहीं देता।'),
         p('Its combustion in ch.7 vv.28-29 is a proportion across 0° to 180° from Surya.',
@@ -453,7 +453,7 @@ export function lessons(ctx) {
       [l === 'hi' ? 'जन्म नक्षत्र' : 'Birth Nakshatr', l === 'hi' ? NAK_HI[EX.moon_nakshatra] : EX.moon_nakshatra],
     ],
     sections: [
-      { h: T('The seven steps', 'सात कदम'), body: [
+      { slot: 'steps', h: T('The seven steps', 'सात कदम'), body: [
         fig((l) => F.stepsFlow(l, STEPS[l]),
           'The site reads a chart in these seven steps. Each step uses one rule from a named text.',
           'साइट कुंडली इन सात कदमों में पढ़ती है। हर कदम किसी नामित ग्रंथ का एक नियम लेता है।'),
@@ -535,5 +535,12 @@ export function lessons(ctx) {
     related: ['learn/aspects-and-degrees', 'learn/vimshottari-dasha', 'learn/navamsa-d9'],
   }
 
-  return [astronomy, properties, friendship, aspects, read]
+  // What the kundli chooser needs on the page (seo/study.mjs): names, lords, classes. Facts only, from data.json.
+  const study = {
+    graha: Object.fromEntries(NINE.map((k) => [k, [GRAHA[k].en, GRAHA[k].hi]])), signs: [RASI.en, RASI.hi], west: [RASI.west, RASI.hi], nakHi: NAK_HI,
+    rasiLord: DATA.raashis.map((r) => r.lord), rasiAttr: DATA.raashis.map((r) => ({ kind: [w('en', r.modality), w('hi', r.modality)], sex: [w('en', r.gender), w('hi', r.gender)] })),
+    naks: DATA.nakshatras.map((n) => ({ en: n.name, hi: NAK_HI[n.name], lord: n.lord, gana: [cls('en', n.gana), cls('hi', n.gana)], yoni: [cls('en', n.yoni), cls('hi', n.yoni)], nadi: [cls('en', n.nadi), cls('hi', n.nadi)] })),
+    natural: NREL, planets: Object.fromEntries(SEVEN.map((k) => [k, { exaltation: P[k].exaltation, debilitation: P[k].debilitation }])), example: EX,
+  }
+  return [astronomy, properties, friendship, aspects, read].map((pg) => ({ ...pg, study }))
 }

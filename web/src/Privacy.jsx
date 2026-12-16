@@ -85,6 +85,10 @@ export default function Privacy({ onBack }) {
             projection page: a month, a life area and whether it went well or
             badly. They are filed under that chart's birth date, time and place,
             so they carry the same details as a saved chart.</li>
+          <li><strong>Which kundli you chose to study</strong> on the Learn
+            pages: the saved chart’s id (its birth date, time and coordinates),
+            or the word “book” for the book’s example. A kundli made there joins
+            your saved charts.</li>
           <li>On <strong>Pūjā &amp; Havan</strong>: the place you chose for the
             timings, and the guide's settings (mode, language, voice).</li>
         </ul>
@@ -182,6 +186,9 @@ export default function Privacy({ onBack }) {
           positions to count the Kootas. “Find the days” for a wedding sends
           the wedding place, the dates you choose, and each person’s Moon
           position and Lagn sign. It sends no birth details.
+          On the Learn pages, choosing a saved kundli to study, or making a new
+          one there, sends its birth details to cast it, as casting a chart does.
+          The book’s example chart sends nothing.
         </p>
         <p>
           <strong>Nothing from any of those requests is written to disk or to

@@ -763,6 +763,15 @@ one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matchi
   gunas are NOT shown (its printed English is ambiguous for Guru); sign lords ch.4 vv.6-24. The worked example is
   BPHS I ch.29's standard nativity (the chart `api/test_karakas.py` pins, `EXAMPLE` in `tools/seo_export.py`):
   never a reader's chart. "Learn" sits in the top bar of App.jsx `siteHead` and PoojaApp (a real link, /hi/learn in Hindi).
+- **"Which kundli do you want to study?"** (owner, 2026-12-16: "take that kundli reference everywhere in explaining
+  items"; "it can use saved or create a new one there"; `web/seo/study.mjs`, served as `/learn/study.js` with
+  `figures.js` beside it). The five lessons' ONE script: a chooser (the reader's saved kundlis by NAME only, a new one
+  made on the page with the app's `/api/places` search and saved to `devashaa.profiles` like `profiles.js`, or the
+  book's ch.29 chart) and an "In X's kundli" box after each section with a `slot`. The box applies only the rule its
+  section states, to what `/api/chart` (or data.json's `example`) computed; no new doctrine. Hidden until the script
+  runs, so the page without JavaScript is unchanged. The choice is `devashaa.study` (on /privacy, with the request).
+  `slots()` is tested in Node on the book's chart; `node web/test_seo.mjs <api port>` also casts a test chart.
+  The API URL is baked in from `VITE_API_URL` at build time.
 - ⚠ `public/sw.js` never stores a /learn, /tools or /hi page as the app shell '/'.
 - `node web/test_seo.mjs` pins style, unique titles/descriptions, canonicals, references, the sensitive
   passages, the sitemap and the `/c/` noindex.

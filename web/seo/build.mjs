@@ -12,24 +12,38 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 import { PAGES, LASTMOD } from './pages.mjs'
 
-const WEB = join(dirname(fileURLToPath(import.meta.url)), '..')
+const HERE = dirname(fileURLToPath(import.meta.url))
+const WEB = join(HERE, '..')
 const SITE = 'https://devashaa.com'
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const BY_SLUG = Object.fromEntries(PAGES.map((pg) => [pg.slug, pg]))
 export const urlOf = (slug, l) => `${l === 'hi' ? '/hi' : ''}/${slug}`
+// The chart API the kundli chooser calls (the same one the app is built with), and a version that changes with the script.
+const API = process.env.VITE_API_URL || 'https://devashaa-api.onrender.com'
+const STUDY_V = createHash('sha256').update(readFileSync(join(HERE, 'study.mjs'))).update(readFileSync(join(HERE, 'figures.mjs'))).digest('hex').slice(0, 10)
+
 const UI = {
   en: { home: 'Home', learn: 'Learn', match: 'Kundli Milan', chart: 'Make a chart', panchang: 'Panchang', other: 'हिंदी में पढ़ें',
     refs: 'References', related: 'Read next', ours: 'Ours', oursNote: 'Our step, not a text\'s', passageNote: 'The text, rendered closely from its translation',
     show: 'Show this passage', sensitive: 'This passage names a loss or a death. It is shown whole when you open it.',
     footer: 'Devashaa is free and educational. Nothing is sold, and no remedy is prescribed.', method: 'Methodology', all: 'All references',
-    noJs: 'This page needs no JavaScript. The interactive tools do.', facts: 'At a glance', try: 'Try it' },
+    noJs: 'This page needs no JavaScript. The interactive tools do.', facts: 'At a glance', try: 'Try it',
+    studyQ: 'Which kundli do you want to study?', studyWhy: 'Choose one, and each section below shows what it says for that kundli.',
+    studyNew: 'Make a new kundli', studyName: 'Name', studyDate: 'Date of birth', studyTime: 'Time of birth', studyPlace: 'Place of birth',
+    studyPlaceHint: 'Type a town and choose it from the list.', studyCast: 'Make it and study it', studyCancel: 'Cancel',
+    studyPrivacy: 'Your saved kundlis stay in this browser. Choosing or making one sends its birth details to our chart server, which keeps nothing.' },
   hi: { home: 'होम', learn: 'सीखें', match: 'कुंडली मिलान', chart: 'कुंडली बनाएँ', panchang: 'पंचांग', other: 'Read in English',
     refs: 'संदर्भ', related: 'आगे पढ़ें', ours: 'हमारा', oursNote: 'हमारा कदम, किसी ग्रंथ का नहीं', passageNote: 'ग्रंथ का पाठ, उसके अनुवाद से निकट से',
     show: 'यह अंश दिखाएँ', sensitive: 'यह अंश किसी हानि या मृत्यु की बात करता है। खोलने पर यह पूरा दिखता है।',
     footer: 'देवाशा मुफ़्त और शैक्षिक है। कुछ बेचा नहीं जाता, और कोई उपाय नहीं बताया जाता।', method: 'कार्यप्रणाली', all: 'सभी संदर्भ',
-    noJs: 'इस पेज को JavaScript की ज़रूरत नहीं। इंटरैक्टिव टूल को है।', facts: 'एक नज़र में', try: 'आज़माएँ' },
+    noJs: 'इस पेज को JavaScript की ज़रूरत नहीं। इंटरैक्टिव टूल को है।', facts: 'एक नज़र में', try: 'आज़माएँ',
+    studyQ: 'आप कौन सी कुंडली पढ़ना चाहते हैं?', studyWhy: 'एक चुनें, तो नीचे हर भाग बताएगा कि उस कुंडली में क्या है।',
+    studyNew: 'नई कुंडली बनाएँ', studyName: 'नाम', studyDate: 'जन्म तिथि', studyTime: 'जन्म समय', studyPlace: 'जन्म स्थान',
+    studyPlaceHint: 'शहर का नाम लिखें और सूची से चुनें।', studyCast: 'बनाएँ और पढ़ें', studyCancel: 'रद्द करें',
+    studyPrivacy: 'आपकी सहेजी कुंडलियाँ इसी ब्राउज़र में रहती हैं। किसी को चुनने या बनाने पर उसका जन्म विवरण हमारे गणना सर्वर पर जाता है, जो कुछ नहीं रखता।' },
 }
 
 const CSS = `
@@ -73,6 +87,15 @@ ol.refs{font-size:.92rem}.related a{margin-right:1rem}
 .card h3{margin:0;font-size:1.12rem;color:var(--c)}.card .sub{margin:.1rem 0 .4rem;font-size:.85rem;color:var(--muted)}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .6rem;margin:0;font-size:.9rem}.card dt{color:var(--muted)}.card dd{margin:0;font-weight:600}
 .card .gap{font-weight:400;font-style:italic;color:var(--muted)}
+.study [hidden]{display:none!important}
+.study{background:var(--soft);border:2px solid var(--saffron);border-radius:14px;padding:.8rem 1rem;margin:1rem 0}.study h2{margin:.1rem 0 .3rem;font-size:1.2rem}
+.study-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.study select,.study input,.study button{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.study button{cursor:pointer;font-weight:650}.study button.go{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.study form{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem;margin-top:.7rem}.study label{display:grid;gap:.2rem;font-size:.9rem}
+.study .hits{list-style:none;margin:.2rem 0 0;padding:0;max-height:220px;overflow:auto}.study .hits button{width:100%;text-align:left;font-weight:400}
+.study .small{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}.study .msg{font-weight:650;color:var(--indigo)}
+.study-slot{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--saffron);border-radius:10px;padding:.6rem .9rem;margin:.8rem 0}
+.study-slot .study-h{display:block;color:var(--saffron);margin-bottom:.2rem}.study-slot p{margin:.3rem 0}.study-svg svg{width:100%;max-width:420px;height:auto}.study-svg .t{fill:var(--ink)}.study-svg .m{fill:var(--muted)}.study-svg .ink{stroke:var(--ink)}.study-svg .ln{stroke:var(--line)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:980px;margin:0 auto;padding:1rem}
 `
 
@@ -130,7 +153,17 @@ export function render(pg, l) {
       { '@type': 'BreadcrumbList', itemListElement: [...crumbs, pg.slug].map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: BY_SLUG[s].h1[l], item: SITE + urlOf(s, l) })) },
     ],
   }
-  const body = pg.sections.map((s) => `<section><h2>${esc(s.h[l])}</h2>${s.body.map((b) => block(b, l, u)).join('\n')}</section>`).join('\n')
+  const slot = (s) => (pg.study && s.slot ? `<div class="study-slot" data-slot="${s.slot}" aria-live="polite" hidden></div>` : '')
+  const body = pg.sections.map((s) => `<section><h2>${esc(s.h[l])}</h2>${s.body.map((b) => block(b, l, u)).join('\n')}${slot(s)}</section>`).join('\n')
+  // The kundli chooser (seo/study.mjs): hidden until its script runs, so a reader or crawler without JavaScript sees the plain lesson.
+  const study = pg.study ? `<section class="study" id="study" hidden><h2>${u.studyQ}</h2><p>${u.studyWhy}</p>
+<div class="study-row"><select id="study-select" aria-label="${u.studyQ}" disabled></select><button type="button" id="study-new">${u.studyNew}</button></div>
+<form id="study-form" hidden><label>${u.studyName}<input id="sf-name" autocomplete="off"></label><label>${u.studyDate}<input id="sf-date" type="date" required></label>
+<label>${u.studyTime}<input id="sf-time" type="time" required></label><label>${u.studyPlace}<input id="sf-place" autocomplete="off" placeholder="${u.studyPlaceHint}" required><ul class="hits" id="sf-hits"></ul></label>
+<div class="study-row"><button class="go" type="submit">${u.studyCast}</button><button type="button" id="sf-cancel">${u.studyCancel}</button></div></form>
+<p class="msg" id="study-msg" role="status"></p><p class="small">${u.studyPrivacy} <a href="/privacy">Privacy</a></p></section>` : ''
+  const studyScript = pg.study ? `<script type="application/json" id="study-data">${JSON.stringify({ ...pg.study, api: API }).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/learn/study.js?v=${STUDY_V}"></script>` : ''
   const hub = pg.hubList ? `<ul class="hub">${pg.hubList.map((s) => `<li><a href="${urlOf(s, l)}">${esc(BY_SLUG[s].h1[l])}</a><p>${esc(BY_SLUG[s].desc[l])}</p></li>`).join('')}</ul>` : ''
   const facts = pg.facts ? `<section aria-label="${u.facts}"><div class="facts">${pg.facts(l).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div></section>` : ''
   const refs = pg.refs.length ? `<section><h2>${u.refs}</h2><ol class="refs">${pg.refs.map(([book, where]) => `<li>${esc(book)}: ${esc(where)}.</li>`).join('')}</ol><p><a href="/references">${u.all}</a> · <a href="/methodology">${u.method}</a></p></section>` : ''
@@ -168,6 +201,7 @@ ${crumbs.length ? `<nav class="crumbs" aria-label="breadcrumb">${[...crumbs.map(
 <h1>${esc(pg.h1[l])}</h1>
 <p class="lead">${esc(pg.desc[l])}</p>
 <a class="cta" href="${esc(pg.tool.href)}">${esc(pg.tool.label[l])} →</a>
+${study}
 ${facts}
 ${hub}
 ${body}
@@ -177,6 +211,7 @@ ${related}
 </article>
 </main>
 <footer>${u.footer} ${u.noJs} <a href="/privacy">Privacy</a></footer>
+${studyScript}
 </body>
 </html>
 `
@@ -205,6 +240,10 @@ export function build(outDir = join(WEB, 'dist')) {
     writeFileSync(file, render(pg, l))
     n++
   }
+  // The kundli chooser's script and the one figure it draws with, served beside the lessons.
+  mkdirSync(join(outDir, 'learn'), { recursive: true })
+  writeFileSync(join(outDir, 'learn', 'study.js'), readFileSync(join(HERE, 'study.mjs'), 'utf8').replace("from './figures.mjs'", `from './figures.js?v=${STUDY_V}'`))
+  writeFileSync(join(outDir, 'learn', 'figures.js'), readFileSync(join(HERE, 'figures.mjs'), 'utf8'))
   writeFileSync(join(outDir, 'sitemap.xml'), sitemap(readFileSync(join(WEB, 'public', 'sitemap.xml'), 'utf8')))
   return n
 }

@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "api"))
 
 import ashtakavarga  # noqa: E402
 import ashtakoota_rules as AK  # noqa: E402
+import avastha  # noqa: E402
 import dasha_effects  # noqa: E402
 import dignity  # noqa: E402
 import functional  # noqa: E402
@@ -112,7 +113,9 @@ def example():
                 f = drishti.graha_drishti(sign[g], (sign[g] + h - 1) % 12, g)
                 if f >= 1.0:
                     aspects.append((sign[g] + h - 1 - L) % 12 + 1)
+        b = avastha.baladi(x)
         grahas[g] = {"lon": x, "sign": sign[g], "house": house[g], "deg": x % 30,
+                     "stage": b.get("state"), "grade": b.get("grade"),
                      "state": d["state"] if d else None, "d9": vargas.d9_navamsa(sign[g], x % 30),
                      "nakshatra": nk.name, "pada": nk.pada, "full_aspects_on_houses": aspects}
     prof = {r["graha"]: {"nature": r["nature"], "citation": r["citation"], "quote": r["quote"]}
@@ -121,7 +124,10 @@ def example():
     moon = vedic._nakshatra_of(EXAMPLE["moon"])
     lord = vimshottari.VIMSHOTTARI[(moon.index - 1) % 9]
     order = [vimshottari.VIMSHOTTARI[(moon.index - 1 + i) % 9] for i in range(4)]
-    return {"lagna": L, "grahas": grahas, "lagna_profile": prof,
+    seven = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn")
+    temporary = {a: {b: REL.temporary_relation(sign[a], sign[b]) for b in seven if b != a} for a in seven}
+    compound = {a: {b: REL.compound_relation(a, b, sign[a], sign[b]) for b in seven if b != a} for a in seven}
+    return {"lagna": L, "grahas": grahas, "lagna_profile": prof, "temporary": temporary, "compound": compound,
             "atmakaraka": k["atmakaraka"], "karakas": {r: v[0] for r, v in k["assignment"].items() if v},
             "moon_nakshatra": moon.name, "moon_fraction_gone": moon.fraction,
             "first_dasha": lord[0], "balance_years": (1 - moon.fraction) * lord[2],

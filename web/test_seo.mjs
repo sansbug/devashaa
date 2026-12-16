@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { PAGES, DATA } from './seo/pages.mjs'
 import { render, sitemap, urlOf } from './seo/build.mjs'
+import { slots, fromBook, fromPayload } from './seo/study.mjs'
 
 let fails = 0
 const ok = (label, cond, detail) => { if (!cond) fails++; console.log(`  ${cond ? 'PASS' : '**FAIL**'}  ${label}${!cond && detail ? `  → ${detail}` : ''}`) }
@@ -46,7 +47,10 @@ ok('the seven missing Brihat Jataka stanzas are declared, never filled', nak.sli
 const pages = PAGES.flatMap((pg) => ['en', 'hi'].map((l) => ({ pg, l, html: render(pg, l) })))
 ok('each page has its canonical and both hreflangs', pages.every(({ pg, l, html }) => html.includes(`<link rel="canonical" href="https://devashaa.com${urlOf(pg.slug, l)}">`)
   && html.includes('hreflang="en"') && html.includes('hreflang="hi"') && html.includes('hreflang="x-default"')))
-ok('no page carries a script to run (JSON-LD only)', pages.every(({ html }) => !/<script(?![^>]*application\/ld\+json)/.test(html)))
+// The one script: the kundli chooser on the five lessons (owner, 2026-12-16). Every other page runs nothing.
+const scriptsOf = (html) => [...html.matchAll(/<script[^>]*>/g)].map((m) => m[0]).filter((t) => !/application\/(ld\+)?json/.test(t))
+ok('no page carries a script to run, except the lessons\' kundli chooser', pages.every(({ pg, html }) => {
+  const s = scriptsOf(html); return pg.study ? s.length === 1 && /^<script type="module" src="\/learn\/study\.js\?v=/.test(s[0]) : s.length === 0 }))
 ok('no page is noindex', pages.every(({ html }) => /<meta name="robots" content="index, follow/.test(html)))
 ok('pages that state a text\'s rule list their references', PAGES.filter((pg) => !['learn', 'tools/panchang'].includes(pg.slug)).every((pg) => pg.refs.length > 0))
 ok('the Panchang page claims no verse and marks its convention as ours', (() => { const pg = PAGES.find((x) => x.slug === 'tools/panchang'); return pg.refs.length === 0 && pg.sections.some((s) => s.body.some((b) => b.ours && /not registered a verse/.test(b.ours.en))) })())
@@ -64,13 +68,36 @@ console.log('The illustrated lessons:')
 const LESSON_SLUGS = ['learn/astronomy', 'learn/planets-and-signs', 'learn/planet-friendship', 'learn/aspects-and-degrees', 'learn/read-a-chart']
 const lessonPages = LESSON_SLUGS.map((s) => PAGES.find((pg) => pg.slug === s))
 ok('the five lessons exist and the /learn hub lists them', lessonPages.every(Boolean) && LESSON_SLUGS.every((s) => PAGES.find((pg) => pg.slug === 'learn').hubList.includes(s)))
-ok('every lesson has at least one figure, drawn as inline SVG in both languages', lessonPages.every((pg) => ['en', 'hi'].every((l) => { const h = render(pg, l); return /<figure class="fig"><svg /.test(h) && !/<script(?! type="application\/ld\+json")/.test(h) })))
+ok('every lesson has at least one figure, drawn as inline SVG in both languages', lessonPages.every((pg) => ['en', 'hi'].every((l) => /<figure class="fig"><svg /.test(render(pg, l)))))
 ok('figures carry a label for screen readers', lessonPages.every((pg) => [...render(pg, 'en').matchAll(/<svg [^>]*>/g)].every((m) => /role="img" aria-label="[^"]+"/.test(m[0]))))
 ok('every animation can be switched off (prefers-reduced-motion)', /prefers-reduced-motion:reduce/.test(render(lessonPages[0], 'en')))
 ok('the aspects lesson says Rahu and Ketu cast no aspect, and that 3, 5, 7 are not "good"', (() => { const t = JSON.stringify(lessonPages[3]); return /does not name Rahu or Ketu/.test(t) && /no rule that the 3rd, 5th and 7th aspects are good/.test(t) })())
 ok('the worked example is the book\'s chart (ch.29), with no date, time or place of birth', (() => { const h = render(lessonPages[4], 'en'); return /ch\.29/.test(h) && !/\b(19|20)\d\d-\d\d-\d\d\b|\d{1,2}:\d\d\s?(am|pm)?\b/i.test(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')) })())
 ok('the reading steps label their order as ours', lessonPages[4].sections[0].body.some((b) => b.ours && /order of the steps is ours/.test(b.ours.en)))
 ok('planet cards mark what BPHS does not state (no element for Surya, no dignity for Rahu)', (() => { const h = render(lessonPages[1], 'en'); return (h.match(/class="gap">not stated/g) || []).length >= 10 })())
+
+
+console.log('Which kundli to study (seo/study.mjs):')
+const D = lessonPages[0].study
+ok('every lesson asks which kundli, hidden until its script runs (EN + HI)', lessonPages.every((pg) => ['en', 'hi'].every((l) => { const h = render(pg, l); return /<section class="study" id="study" hidden>/.test(h) && /id="study-new"/.test(h) && /id="sf-place"/.test(h) })))
+const slotKeys = lessonPages.flatMap((pg) => pg.sections.filter((s) => s.slot).map((s) => s.slot))
+const book = fromBook(D.example)
+const lines = (K, l) => Object.values(slots(K, l, D)).flat().map((it) => it.p).filter(Boolean)
+ok('every section with a slot gets lines for the book\'s chart, in both languages', ['en', 'hi'].every((l) => { const S = slots(book, l, D); return slotKeys.every((k) => S[k]?.length) }), slotKeys.filter((k) => !slots(book, 'en', D)[k]?.length))
+ok('the book\'s chart: our sentences keep the style (EN + HI)', !styleBreak(lines(book, 'en')) && !styleBreak(lines(book, 'hi')), styleBreak(lines(book, 'en')) || styleBreak(lines(book, 'hi')))
+ok('the owner\'s spellings in the chooser\'s English', !/\b(Jupiter|Mercury|Venus|Saturn|Mars|Lagna|Nakshatra|Mangala|Budha|Shukra)\b/.test(lines(book, 'en').join(' ')))
+ok('the chooser\'s box sends a kundli only to the chart API and says so on the page', /sends its birth details to our chart server/.test(render(lessonPages[0], 'en')))
+const studySrc = readFileSync(new URL('./seo/study.mjs', import.meta.url), 'utf8')
+ok('the chooser lists saved kundlis by name only, never their birth date or time', /opt\(p\.id, p\.name \|\| `\$\{u\.unnamed\}/.test(studySrc))
+ok('/privacy names the chooser\'s key and its request', /Which kundli you chose to study/.test(readFileSync(new URL('./src/Privacy.jsx', import.meta.url), 'utf8')) && /Learn pages, choosing a saved kundli/.test(readFileSync(new URL('./src/Privacy.jsx', import.meta.url), 'utf8')))
+// With the local API up (node web/test_seo.mjs 5199), cast a test chart and check every line the same way.
+const port = process.argv[2]
+if (port) {
+  const r = await fetch(`http://127.0.0.1:${port}/api/chart`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Test', date: '2000-01-01', time: '12:00', latitude: 28.61, longitude: 77.21, timezone: 'Asia/Kolkata', lang: 'en' }) })
+  const K = fromPayload(await r.json(), 'Test')
+  ok('a cast chart: every slot has lines, in the style (EN + HI)', ['en', 'hi'].every((l) => slotKeys.every((k) => slots(K, l, D)[k]?.length)) && !styleBreak(lines(K, 'en')) && !styleBreak(lines(K, 'hi')), styleBreak(lines(K, 'en')) || styleBreak(lines(K, 'hi')))
+}
 
 console.log('Sitemap and private pages:')
 const sm = sitemap(readFileSync(new URL('./public/sitemap.xml', import.meta.url), 'utf8'))

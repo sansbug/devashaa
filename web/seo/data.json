@@ -7,6 +7,8 @@
     "sign": 1,
     "house": 7,
     "deg": 7.205000000000005,
+    "stage": "vriddha",
+    "grade": "negligible",
     "state": "enemy",
     "d9": 11,
     "nakshatra": "Krittika",
@@ -20,6 +22,8 @@
     "sign": 0,
     "house": 6,
     "deg": 27.59611111111111,
+    "stage": "mrita",
+    "grade": "nil",
     "state": "neutral",
     "d9": 8,
     "nakshatra": "Krittika",
@@ -33,6 +37,8 @@
     "sign": 3,
     "house": 9,
     "deg": 6.312777777777768,
+    "stage": "vriddha",
+    "grade": "negligible",
     "state": "debilitated",
     "d9": 4,
     "nakshatra": "Pushya",
@@ -48,6 +54,8 @@
     "sign": 0,
     "house": 6,
     "deg": 14.903611111111111,
+    "stage": "yuva",
+    "grade": "full",
     "state": "neutral",
     "d9": 4,
     "nakshatra": "Bharani",
@@ -61,6 +69,8 @@
     "sign": 3,
     "house": 9,
     "deg": 26.120277777777773,
+    "stage": "bala",
+    "grade": "one_fourth",
     "state": "exalted",
     "d9": 10,
     "nakshatra": "Ashlesha",
@@ -76,6 +86,8 @@
     "sign": 0,
     "house": 6,
     "deg": 27.297222222222224,
+    "stage": "mrita",
+    "grade": "nil",
     "state": "neutral",
     "d9": 8,
     "nakshatra": "Krittika",
@@ -89,6 +101,8 @@
     "sign": 2,
     "house": 8,
     "deg": 3.1613888888888866,
+    "stage": "bala",
+    "grade": "one_fourth",
     "state": "friend",
     "d9": 6,
     "nakshatra": "Mrigashira",
@@ -104,6 +118,8 @@
     "sign": 3,
     "house": 9,
     "deg": 7.618333333333325,
+    "stage": "vriddha",
+    "grade": "negligible",
     "state": null,
     "d9": 5,
     "nakshatra": "Pushya",
@@ -115,6 +131,8 @@
     "sign": 9,
     "house": 3,
     "deg": 7.618333333333339,
+    "stage": "vriddha",
+    "grade": "negligible",
     "state": null,
     "d9": 11,
     "nakshatra": "Uttara Ashadha",
@@ -167,6 +185,122 @@
     "nature": null,
     "citation": "ch.34 vv.16-17",
     "quote": "ch.34 v.16 + note: the nodes own no rāśi, so BPHS 'has also not specifically classified [them] as malefic or benefic for the various ascendants'. They act per their dispositor, conjunction and occupied house. v.17 is the one positive rule — see node_yogakaraka()."
+   }
+  },
+  "temporary": {
+   "sun": {
+    "moon": "friend",
+    "mars": "friend",
+    "mercury": "friend",
+    "jupiter": "friend",
+    "venus": "friend",
+    "saturn": "friend"
+   },
+   "moon": {
+    "sun": "friend",
+    "mars": "friend",
+    "mercury": "enemy",
+    "jupiter": "friend",
+    "venus": "enemy",
+    "saturn": "friend"
+   },
+   "mars": {
+    "sun": "friend",
+    "moon": "friend",
+    "mercury": "friend",
+    "jupiter": "enemy",
+    "venus": "friend",
+    "saturn": "friend"
+   },
+   "mercury": {
+    "sun": "friend",
+    "moon": "enemy",
+    "mars": "friend",
+    "jupiter": "friend",
+    "venus": "enemy",
+    "saturn": "friend"
+   },
+   "jupiter": {
+    "sun": "friend",
+    "moon": "friend",
+    "mars": "enemy",
+    "mercury": "friend",
+    "venus": "friend",
+    "saturn": "friend"
+   },
+   "venus": {
+    "sun": "friend",
+    "moon": "enemy",
+    "mars": "friend",
+    "mercury": "enemy",
+    "jupiter": "friend",
+    "saturn": "friend"
+   },
+   "saturn": {
+    "sun": "friend",
+    "moon": "friend",
+    "mars": "friend",
+    "mercury": "friend",
+    "jupiter": "friend",
+    "venus": "friend"
+   }
+  },
+  "compound": {
+   "sun": {
+    "moon": "adhimitra",
+    "mars": "adhimitra",
+    "mercury": "mitra",
+    "jupiter": "adhimitra",
+    "venus": "sama",
+    "saturn": "sama"
+   },
+   "moon": {
+    "sun": "adhimitra",
+    "mars": "mitra",
+    "mercury": "sama",
+    "jupiter": "mitra",
+    "venus": "satru",
+    "saturn": "mitra"
+   },
+   "mars": {
+    "sun": "adhimitra",
+    "moon": "adhimitra",
+    "mercury": "sama",
+    "jupiter": "sama",
+    "venus": "mitra",
+    "saturn": "mitra"
+   },
+   "mercury": {
+    "sun": "adhimitra",
+    "moon": "adhisatru",
+    "mars": "mitra",
+    "jupiter": "mitra",
+    "venus": "sama",
+    "saturn": "mitra"
+   },
+   "jupiter": {
+    "sun": "adhimitra",
+    "moon": "adhimitra",
+    "mars": "sama",
+    "mercury": "sama",
+    "venus": "sama",
+    "saturn": "mitra"
+   },
+   "venus": {
+    "sun": "sama",
+    "moon": "adhisatru",
+    "mars": "mitra",
+    "mercury": "sama",
+    "jupiter": "mitra",
+    "saturn": "adhimitra"
+   },
+   "saturn": {
+    "sun": "sama",
+    "moon": "sama",
+    "mars": "sama",
+    "mercury": "adhimitra",
+    "jupiter": "mitra",
+    "venus": "adhimitra"
    }
   },
   "atmakaraka": "moon",
@@ -241,12 +375,12 @@
     4
    ],
    "natural": {
-    "mars": "friend",
     "mercury": "neutral",
-    "moon": "friend",
     "jupiter": "friend",
+    "venus": "enemy",
+    "moon": "friend",
     "saturn": "enemy",
-    "venus": "enemy"
+    "mars": "friend"
    }
   },
   "moon": {
@@ -268,12 +402,12 @@
     3
    ],
    "natural": {
-    "mars": "neutral",
     "mercury": "friend",
     "jupiter": "neutral",
-    "sun": "friend",
+    "venus": "neutral",
     "saturn": "neutral",
-    "venus": "neutral"
+    "mars": "neutral",
+    "sun": "friend"
    }
   },
   "mars": {
@@ -297,11 +431,11 @@
    ],
    "natural": {
     "mercury": "enemy",
-    "moon": "friend",
     "jupiter": "friend",
-    "sun": "friend",
+    "venus": "neutral",
+    "moon": "friend",
     "saturn": "neutral",
-    "venus": "neutral"
+    "sun": "friend"
    }
   },
   "mercury": {
@@ -324,12 +458,12 @@
     5
    ],
    "natural": {
-    "mars": "neutral",
-    "moon": "enemy",
     "jupiter": "neutral",
-    "sun": "friend",
+    "venus": "friend",
+    "moon": "enemy",
     "saturn": "neutral",
-    "venus": "friend"
+    "mars": "neutral",
+    "sun": "friend"
    }
   },
   "jupiter": {
@@ -352,12 +486,12 @@
     11
    ],
    "natural": {
-    "mars": "friend",
     "mercury": "enemy",
+    "venus": "enemy",
     "moon": "friend",
-    "sun": "friend",
     "saturn": "neutral",
-    "venus": "enemy"
+    "mars": "friend",
+    "sun": "friend"
    }
   },
   "venus": {
@@ -380,12 +514,12 @@
     6
    ],
    "natural": {
-    "mars": "neutral",
     "mercury": "friend",
-    "moon": "enemy",
     "jupiter": "neutral",
-    "sun": "enemy",
-    "saturn": "friend"
+    "moon": "enemy",
+    "saturn": "friend",
+    "mars": "neutral",
+    "sun": "enemy"
    }
   },
   "saturn": {
@@ -408,12 +542,12 @@
     10
    ],
    "natural": {
-    "mars": "enemy",
     "mercury": "friend",
-    "moon": "enemy",
     "jupiter": "neutral",
-    "sun": "enemy",
-    "venus": "friend"
+    "venus": "friend",
+    "moon": "enemy",
+    "mars": "enemy",
+    "sun": "enemy"
    }
   }
  },

@@ -35,6 +35,13 @@ const attrOf = (e, src, lang) => {
   return `${hiCite(e.citation)} — ${[hiName(s.author), s.translator && `अंग्रेज़ी अनुवाद: ${hiName(s.translator)}`].filter(Boolean).join(', ')}`
 }
 
+// Who made the Hindi of a passage (Hindi mode only). Shown with references on or off: it says
+// whose words the reader is reading, not which book.
+export const HI_BY = {
+  devashaa: 'हिंदी: devashaa का अनुवाद, ग्रंथ के अंग्रेज़ी अनुवाद से',
+  ojha: 'हिंदी: पं. गोपेश कुमार ओझा की व्याख्या से, संक्षेप में',
+}
+
 /** Who made the Hindi of a passage in Hindi mode: 'devashaa' (ours, from the English
  *  translation), 'ojha' (condensed from Ojha's Hindi edition), or null (English mode, or a
  *  passage that came in Hindi already, such as Phaladīpikā ch.9 from Ojha). */

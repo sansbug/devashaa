@@ -13,6 +13,7 @@
 import { useMemo, useState } from 'react'
 import { useLang } from './LangContext.jsx'
 import { buildFindings, rankFindings, TOPICS, TAGS } from './findings.js'
+import { HI_BY } from './nature.js'
 import { HOUSE } from './walkthrough.js'
 
 const TOP = 5
@@ -60,6 +61,7 @@ export function Passage({ t, L, refs }) {
         {body && <span>{t.kind === 'rendering' ? W(' · our rendering of the cited passage', ' · उद्धृत पाठ का हमारा भावार्थ') : W(' · the translator’s words', ' · अनुवादक के शब्द')}</span>}
       </p>
       )}
+      {body && t.hiBy && L === 'hi' && <p className="fd-attr"><span>{HI_BY[t.hiBy]}</span></p>}
       <p className="fd-applies"><i>{W('Why it applies:', 'यह क्यों लागू है:')}</i> {t.applies[L]}</p>
       {t.qualifier && t.qualifier[L] && <p className="fd-applies"><i>{W('Which part applies:', 'कौन-सा भाग लागू है:')}</i> {t.qualifier[L]}</p>}
       {t.exception && <p className="fd-applies"><i>{W('The text’s own exception for this ascendant:', 'इस लग्न के लिए पाठ का अपना अपवाद:')}</i> {t.exception}</p>}

@@ -143,8 +143,10 @@ export function buildFindings(chart, namer = makeNamer('common')) {
   const dignityVerses = (k) => (cls.dignity_readings || []).filter((r) => r.graha === k)
     .flatMap((r) => (r.sources || []).map((src) => ({ src, state: r.state, sign: r.sign, lord: r.lord, relation: r.relation })))
   /** One passage, as the finding carries it. `says` is null when the passage is SENSITIVE. */
-  const passage = ({ says, source, cite, kind, applies, house, flag }) => ({
+  const passage = ({ says, source, cite, kind, applies, house, flag, hiBy }) => ({
     ...(house ? { house } : {}),
+    // who made the Hindi of a passage served in Hindi (api/hi_passages.py): shown beside it
+    ...(hiBy ? { hiBy } : {}),
     says: says && !flag && !sensitive(says) ? says : null, held: !!says && (!!flag || sensitive(says)),
     // the whole passage, for a reader who asks to see it: shown entire or not at all, never with a clause cut out
     full: says || null,
@@ -338,7 +340,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     if (dv && dv.verse && (k === running.maha || k === running.antar)) {
       const fav = (dv.favourable || []).map((c) => c.condition), adv = (dv.adverse || []).map((c) => c.condition)
       const t = passage({
-        says: dv.verse, source: BPHS, cite: withBook(dv.citation), kind: 'translation',
+        says: dv.verse, source: BPHS, cite: withBook(dv.citation), kind: 'translation', hiBy: dv.hi_by,
         applies: both((l) => {
           const which = k === running.maha ? (l === 'hi' ? 'महादशा' : 'main period (Maha-Dasha)') : (l === 'hi' ? 'अंतर्दशा' : 'sub-period (Antar-Dasha)')
           return l === 'hi' ? `अभी ${nm(l, k)} की ${which} चल रही है। यह श्लोक दशा के स्वामी की स्थिति से दशा का फल बताता है।` : `${nm(l, k)}’s ${which} is running now. This verse judges a period by where its lord stands.`
@@ -357,7 +359,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     // BPHS: how the text classes this graha for this ascendant
     if (p && p.quote && !isNode && p.source === 'sloka') {
       texts.push(passage({
-        says: p.quote, source: BPHS, cite: withBook(p.citation), kind: 'translation',
+        says: p.quote, source: BPHS, cite: withBook(p.citation), kind: 'translation', hiBy: p.hi_by,
         applies: both((l) => (l === 'hi'
           ? `यह ${sign(l, lagna)} लग्न के लिए ग्रहों के शुभ-पाप होने का श्लोक है। आपका लग्न यही है।`
           : `This is the verse on which planets are favourable for a ${sign(l, lagna)} ascendant, which is yours.`)),
@@ -367,7 +369,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     for (const { src, on } of concordance(k, h, x.rasi)) {
       if (!src || !src.gist) continue
       texts.push(passage({
-        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive, hiBy: src.hi_by,
         // the house the reading is about, so a life area can gather it (lifeareas.js); a sign reading has none
         house: on === 'house' ? h : null,
         applies: both((l) => (on === 'house'
@@ -379,7 +381,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
     for (const { src, by, sign: sg, n } of aspectVerses(k)) {
       if (!src || !src.gist) continue
       texts.push(passage({
-        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive, hiBy: src.hi_by,
         applies: both((l) => (l === 'hi'
           ? `${nm(l, k)} ${sign(l, sg)} राशि में हैं। ${nm(l, by)} की पूर्ण दृष्टि उन पर है, अपने स्थान से ${HI_ORD[n]} स्थान पर।`
           : `${nm(l, k)} is in ${sign(l, sg)}. ${nm(l, by)} casts a full aspect on it, on the ${EN_ORD(n)} sign from its own place.`)),
@@ -410,7 +412,7 @@ export function buildFindings(chart, namer = makeNamer('common')) {
         return l === 'hi' ? `${here}। यह ग्रंथ उस राशि को ${what.hi} बताता है।` : `${here}. This text names that sign as ${what.en}.`
       }
       texts.push(passage({
-        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive,
+        says: src.gist, source: src.source || null, cite: src.citation, kind: 'rendering', flag: !!src.sensitive, hiBy: src.hi_by,
         applies: both(why),
       }))
     }

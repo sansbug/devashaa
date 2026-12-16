@@ -6,7 +6,7 @@
  * which daśā periods are current and when they end. Every reading, strength and
  * verdict stays in the full analysis, where it carries its source.
  */
-import { buildNature } from './nature.js'
+import { buildNature, HI_BY } from './nature.js'
 import { useEffect, useMemo, useState } from 'react'
 import { buildWalkthrough, HOUSE } from './walkthrough.js'
 import { useLang } from './LangContext.jsx'
@@ -224,12 +224,6 @@ export function HouseExplorer({ story, house, setHouse, onFull }) {
  *  rule) of the sign the Moon is in. The whole description is shown, flattering and unflattering together, as the
  *  text's statement about a TYPE; the moon-in-sign readings of the other registered texts follow. References
  *  (book, verse) show only when the reader has turned them on. */
-// Who made the Hindi of a passage (Hindi mode only). Shown with references on or off: it says
-// whose words the reader is reading, not which book.
-export const HI_BY = {
-  devashaa: 'हिंदी: devashaa का अनुवाद, ग्रंथ के अंग्रेज़ी अनुवाद से',
-  ojha: 'हिंदी: पं. गोपेश कुमार ओझा की व्याख्या से, संक्षेप में',
-}
 export function WhoCard({ chart, namer, refs }) {
   const { lang } = useLang()
   const W = (en, hi) => (lang === 'hi' ? hi : en)

@@ -21,9 +21,25 @@ const fmtD = (s) => (s || '').slice(0, 10)
 const sv = (v) => (v == null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2))
 const n1 = (v) => (v == null ? '—' : Number(v).toFixed(1))
 const n2 = (v) => (v == null ? '—' : Number(v).toFixed(2))
+// A saham's formula in Hindi: each term named (the arithmetic is unchanged).
+const TERM_HI = {
+  sun: 'सूर्य', moon: 'चंद्र', mars: 'मंगल', mercury: 'बुध', jupiter: 'गुरु', venus: 'शुक्र', saturn: 'शनि',
+  asc: 'लग्न', lord_asc: 'लग्नेश', lord_sun: 'सूर्य राशि का स्वामी', lord_moon: 'चंद्र राशि का स्वामी',
+  exalt_sun: 'सूर्य का उच्च', exalt_moon: 'चंद्र का उच्च', deg105: '105°',
+}
+const termHi = (w) => {
+  if (TERM_HI[w]) return TERM_HI[w]
+  let m = w.match(/^lord_cusp(\d+)$/)
+  if (m) return `भाव ${m[1]} के मध्य का स्वामी`
+  m = w.match(/^cusp(\d+)$/)
+  if (m) return `भाव ${m[1]} का मध्य`
+  return w
+}
+const formulaHi = (f) => f.replace('saham:', '').split(' ').map(termHi).join(' ')
 const dms = (deg) => { const d = Math.floor(deg); const m = Math.round((deg - d) * 60); return `${d}°${String(m).padStart(2, '0')}′` }
 
 const ITH_TYPE = { vartamana: 'vartamāna', purna: 'pūrṇa', bhavishyat: 'bhaviṣyat' }
+const ITH_TYPE_HI = { vartamana: 'वर्तमान', purna: 'पूर्ण', bhavishyat: 'भविष्यत्' }
 const YOGA_TONE = {
   itthasala: 'good', isarapha: 'bad', nakta: 'help', yamaya: 'help', manau: 'bad', kambula: 'good',
   gairi_kambula: 'good', khallasara: 'bad', rudda: 'bad', duphalikuttha: 'good', dutthottha: 'help',
@@ -117,6 +133,7 @@ function Stated({ e, lead, t }) {
  *  Charak's stated results for both, the hints that apply as flags, the yogas
  *  it takes part in, and — separately labelled — this site's own projection. */
 function MuddaReadings({ mudda, phala, projection, nm, rs, G, themeName, t }) {
+  const { lang } = useLang()
   const lag = phala.lagna
   return (
     <Card
@@ -165,7 +182,7 @@ function MuddaReadings({ mudda, phala, projection, nm, rs, G, themeName, t }) {
                 <span className="vp-ph-src">{t('vp.phala.yogas', 'yogas this lord takes part in')}:</span>
                 {r.yogas.map((y, j) => (
                   <span key={j} className={`vp-yoga ${YOGA_TONE[y.yoga] || 'help'}`} title={r.fructification ? `${r.fructification.citation}: ${r.fructification.gist}` : ''}>
-                    {y.yoga === 'itthasala' ? 'Itthaśāla' : 'Īśarāpha'}{y.type ? ` ${ITH_TYPE[y.type] || y.type}` : ''} · {nm(y.with)}
+                    {y.yoga === 'itthasala' ? (lang === 'hi' ? 'इत्थशाल' : 'Itthaśāla') : (lang === 'hi' ? 'ईशराफ' : 'Īśarāpha')}{y.type ? ` ${(lang === 'hi' ? ITH_TYPE_HI : ITH_TYPE)[y.type] || y.type}` : ''} · {nm(y.with)}
                   </span>
                 ))}
               </div>
@@ -203,7 +220,7 @@ function Card({ title, sub, cite, children, className = '' }) {
 }
 
 export default function VarshaphalPanel({ date, time, place, namer, chartStyle = 'north' }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [year, setYear] = useState(null)
   const [data, setData] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -217,14 +234,14 @@ export default function VarshaphalPanel({ date, time, place, namer, chartStyle =
     setBusy(true); setErr('')
     fetch(`${API}/api/varshaphal`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date, time, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone, year }),
+      body: JSON.stringify({ date, time, latitude: place.latitude, longitude: place.longitude, timezone: place.timezone, year, lang }),
     })
       .then((r) => r.json())
       .then((j) => { if (!alive) return; if (j.error) setErr(j.error); else { setData(j); setMuddaVar(j.mudda?.default || 'prorated') } })
       .catch((e) => alive && setErr(String(e)))
       .finally(() => alive && setBusy(false))
     return () => { alive = false }
-  }, [date, time, place, year])
+  }, [date, time, place, year, lang])
 
   if (!date || !time || !place) return null
   const nm = (k) => (k ? namer.grahaKey(k) : '—')
@@ -410,7 +427,7 @@ export default function VarshaphalPanel({ date, time, place, namer, chartStyle =
                     {Object.entries(yg.houses).map(([k, h]) => {
                       const chips = []
                       if (h.same_lord) chips.push(['same', t('vp.yogas.samelord', 'lagneśa is also kāryeśa'), 'off'])
-                      if (h.itthasala) chips.push(['itthasala', `Itthaśāla · ${h.itthasala.type}${h.itthasala.variant ? ' *' : ''} (${nm(h.itthasala.fast)} ${n1(h.itthasala.gap)}° ${t('vp.yogas.behind', 'behind')} ${nm(h.itthasala.slow)}, ${t('vp.yogas.orb', 'orb')} ${h.itthasala.orb})`, 'good'])
+                      if (h.itthasala) chips.push(['itthasala', `${lang === 'hi' ? 'इत्थशाल' : 'Itthaśāla'} · ${(lang === 'hi' ? ITH_TYPE_HI : ITH_TYPE)[h.itthasala.type] || h.itthasala.type}${h.itthasala.variant ? ' *' : ''} (${nm(h.itthasala.fast)} ${n1(h.itthasala.gap)}° ${t('vp.yogas.behind', 'behind')} ${nm(h.itthasala.slow)}, ${t('vp.yogas.orb', 'orb')} ${h.itthasala.orb})`, 'good'])
                       if (h.isarapha) chips.push(['isarapha', `Īśarāpha (${nm(h.isarapha.fast)} ${n1(h.isarapha.separation)}° ${t('vp.yogas.ahead', 'ahead')})`, 'bad'])
                       if (h.nakta) chips.push(['nakta', `Nakta ${t('vp.yogas.via', 'via')} ${h.nakta.via.map(nm).join(', ')}`, 'help'])
                       if (h.yamaya) chips.push(['yamaya', `Yamayā ${t('vp.yogas.via', 'via')} ${h.yamaya.via.map(nm).join(', ')}`, 'help'])
@@ -442,7 +459,7 @@ export default function VarshaphalPanel({ date, time, place, namer, chartStyle =
                     {yg.pairs.map((pr, i) => (
                       <li key={i}>
                         <G k={pr.a} /> · <G k={pr.b} />
-                        {pr.itthasala && <span className="vp-yoga good">Itthaśāla {pr.itthasala.type} — {nm(pr.itthasala.fast)} {n1(pr.itthasala.gap)}° {t('vp.yogas.behind', 'behind')} {nm(pr.itthasala.slow)} ({t('vp.yogas.orb', 'orb')} {pr.itthasala.orb}){pr.itthasala.variant ? ` — ${pr.itthasala.variant}` : ''}</span>}
+                        {pr.itthasala && <span className="vp-yoga good">{lang === 'hi' ? 'इत्थशाल' : 'Itthaśāla'} {(lang === 'hi' ? ITH_TYPE_HI : ITH_TYPE)[pr.itthasala.type] || pr.itthasala.type} — {nm(pr.itthasala.fast)} {n1(pr.itthasala.gap)}° {t('vp.yogas.behind', 'behind')} {nm(pr.itthasala.slow)} ({t('vp.yogas.orb', 'orb')} {pr.itthasala.orb}){pr.itthasala.variant ? ` — ${pr.itthasala.variant}` : ''}</span>}
                         {pr.isarapha && <span className="vp-yoga bad">Īśarāpha — {nm(pr.isarapha.fast)} {n1(pr.isarapha.separation)}° {t('vp.yogas.ahead', 'ahead')}</span>}
                       </li>
                     ))}
@@ -463,7 +480,7 @@ export default function VarshaphalPanel({ date, time, place, namer, chartStyle =
                   {data.sahams.filter((s) => allSahams || CORE.has(s.key)).map((s) => (
                     <tr key={s.key} className={`vp-sah-${s.strength.verdict}`}>
                       <td><b>{s.key}</b><span className="dt-rail-dur"> · {s.gloss}{s.strength.inverted ? ` · ${t('vp.sahams.inverted', 'better weak')}` : ''}</span></td>
-                      <td className="dt-rail-dur">{s.formula.replace('saham:', '')}</td>
+                      <td className="dt-rail-dur">{lang === 'hi' ? formulaHi(s.formula) : s.formula.replace('saham:', '')}</td>
                       <td>{rs(s.sign)} {dms(s.deg)}</td>
                       <td>{s.house}</td>
                       <td className="dt-tbl-lord" style={{ '--g': `var(--gr-${s.lord})` }}><G k={s.lord} /> <span className="dt-rail-dur">{n1(s.lord_vishwa_bala)}</span></td>

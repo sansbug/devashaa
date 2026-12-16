@@ -543,6 +543,41 @@ const MANUAL = {
     en: 'Each column is the chart cast again by the same engine. Each edge is found to about a second. No text is applied here.',
     hi: 'हर स्तंभ उसी गणना से फिर बनी कुंडली है। हर सीमा लगभग एक सेकंड तक ठीक निकाली गई है। यहाँ किसी ग्रंथ का नियम नहीं लगाया गया।',
   },
+  // ── full analysis in Hindi (owner 2026-12-16: "everything Hindi") ─────────
+  'pj.ld.built': { en: 'Moved most by', hi: 'सबसे अधिक असर' },
+  'shadbala.explain.summary': { en: 'What the six strengths mean', hi: 'छह बलों का अर्थ' },
+  'shadbala.explain.lead': {
+    en: 'Ṣaḍbala ("six strengths") gauges how much capacity each graha has to deliver its results. Parāśara’s six components (BPHS ch.27) are computed here by B. V. Raman’s method. They are summed in virūpa (60 virūpa = 1 rūpa). The sum is weighed against a minimum requirement to give each graha a strong / weak verdict.',
+    hi: 'षड्बल ("छह बल") यह आँकता है कि हर ग्रह में अपने फल देने की कितनी क्षमता है। पराशर के छह अंश (BPHS अध्याय 27) यहाँ बी. वी. रमन की विधि से निकाले गए हैं। इन्हें विरूप में जोड़ा जाता है (60 विरूप = 1 रूप)। कुल को न्यूनतम आवश्यकता से तौलकर हर ग्रह को बलवान / दुर्बल कहा जाता है।',
+  },
+  'shadbala.explain.sthana': {
+    en: 'Strength from placement. It counts exaltation and own-sign dignity, and standing across the seven divisional charts (saptavargaja). It also counts odd/even sign, a kendra, and the decanate (drekkāṇa).',
+    hi: 'स्थिति से बल। इसमें उच्च और अपनी राशि का मान, और सात वर्ग कुंडलियों में स्थिति (सप्तवर्गज) गिनी जाती है। इसमें विषम/सम राशि, केंद्र और द्रेष्काण भी गिने जाते हैं।',
+  },
+  'shadbala.explain.dik': {
+    en: 'Strength from direction. Jupiter and Mercury are strong in the east (Ascendant), the Sun and Mars in the south (10th). Saturn is strong in the west (7th), the Moon and Venus in the north (4th).',
+    hi: 'दिशा से बल। गुरु और बुध पूर्व (लग्न) में बलवान हैं, सूर्य और मंगल दक्षिण (दसवें) में। शनि पश्चिम (सातवें) में बलवान है, चंद्र और शुक्र उत्तर (चौथे) में।',
+  },
+  'shadbala.explain.kala': {
+    en: 'Strength from the time of birth. It counts day vs night, the waxing/waning Moon (pakṣa) and the day- and night-thirds. It also counts the lords of the year/month/day/hour, the Sun’s northward/southward course (ayana), and planetary war (yuddha).',
+    hi: 'जन्म के समय से बल। इसमें दिन या रात, बढ़ता/घटता चंद्र (पक्ष) और दिन-रात के तिहाई भाग गिने जाते हैं। इसमें वर्ष/मास/दिन/होरा के स्वामी, सूर्य का उत्तर/दक्षिण मार्ग (अयन) और ग्रह युद्ध भी गिने जाते हैं।',
+  },
+  'shadbala.explain.cheshta': {
+    en: 'Strength from motion, chiefly retrogression (vakra). The Sun and Moon draw theirs from ayana and pakṣa instead.',
+    hi: 'गति से बल, मुख्यतः वक्री होने से। सूर्य और चंद्र यह बल अयन और पक्ष से पाते हैं।',
+  },
+  'shadbala.explain.naisargika': {
+    en: 'A fixed, intrinsic ranking: Sun (strongest) › Moon › Venus › Jupiter › Mercury › Mars › Saturn (weakest).',
+    hi: 'एक स्थिर, स्वाभाविक क्रम: सूर्य (सबसे बलवान) › चंद्र › शुक्र › गुरु › बुध › मंगल › शनि (सबसे दुर्बल)।',
+  },
+  'shadbala.explain.drik': {
+    en: 'Strength from aspects received. Benefic aspects add, malefic aspects subtract. It is the only component that can be negative.',
+    hi: 'मिली दृष्टियों से बल। शुभ दृष्टियाँ जोड़ती हैं, पाप दृष्टियाँ घटाती हैं। यही एक अंश है जो ऋणात्मक हो सकता है।',
+  },
+  'shadbala.explain.nodes': {
+    en: 'The result is each graha’s potency, its capacity to deliver. Rāhu and Ketu are assigned no Ṣaḍbala.',
+    hi: 'परिणाम हर ग्रह की शक्ति है, यानी फल देने की उसकी क्षमता। राहु और केतु को कोई षड्बल नहीं दिया जाता।',
+  },
 }
 
 // Chrome (the 482 extracted panel strings) plus the hand-written entry-experience

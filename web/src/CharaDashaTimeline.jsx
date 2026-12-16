@@ -34,7 +34,7 @@ const yearOfMs = (ms) => new Date(ms).getUTCFullYear()
 
 export default function CharaDashaTimeline({ chara, lagna, jdUt, namer }) {
   const [direction, setDirection] = useState('direct')
-  const { t } = useLang()
+  const { t, lang } = useLang()
   if (!chara?.lengths?.length || lagna === undefined || lagna === null) return null
 
   const bySign = Object.fromEntries(chara.lengths.map((l) => [l.sign, l]))
@@ -77,7 +77,7 @@ export default function CharaDashaTimeline({ chara, lagna, jdUt, namer }) {
         <button type="button" className={direction === 'reverse' ? 'on' : ''}
                 onClick={() => setDirection('reverse')}
                 title={t('cd.btn.reverse.title')}>{t('cd.btn.reverse')}</button>
-        <span className="cd-total">{total}-year cycle · from lagna {namer.rasiFull(lagna)}</span>
+        <span className="cd-total">{lang === 'hi' ? `${total} वर्ष का चक्र · लग्न ${namer.rasiFull(lagna)} से` : `${total}-year cycle · from lagna ${namer.rasiFull(lagna)}`}</span>
       </div>
 
       {current && (
@@ -147,11 +147,17 @@ export default function CharaDashaTimeline({ chara, lagna, jdUt, namer }) {
         </table>
       </div>
 
+      {lang === 'hi' ? (
+      <p className="dasha-note">
+        जैमिनी चर दशा<span className="src"> · {chara.citation}। अवधियों की लंबाई स्रोत के हल किए उदाहरणों से जाँची गई है। क्रम की दिशा पाठक चुनता है, स्रोत नहीं बताता (पुस्तक अध्याय 3)</span>। {chara.rejections?.[0]}
+      </p>
+      ) : (
       <p className="dasha-note">
         Jaimini Chara Dasha<span className="src"> · {chara.citation}. Lengths validated against the
         source’s worked examples. The sequence direction is user-selected, not
         sourced (book Ch.3)</span>. {chara.rejections?.[0]}
       </p>
+      )}
     </div>
   )
 }

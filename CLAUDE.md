@@ -336,8 +336,10 @@ Test: `api/test_birthtime.py`. The /privacy page names this request.
 "pls make sure when Hindi selected, everything is Hindi". For a passage with no Hindi edition on file the owner
 chose **"Our Hindi, labelled"**: devashaa's Hindi of the English translation, never of the Sanskrit.
 - `api/hi_passages.py` loads every `hi_passages_<corpus>.py` (`HI = {english: hindi}`, keyed by the EXACT English
-  the engine serves) and `swap()`s the `/api/chart` answer (analysis + dasha) and `/api/antardasa/plain` (the page
-  now sends `lang`) when `lang=hi`. A swapped dict carries `hi_by`: `devashaa` (ours) or `ojha` (a table with
+  the engine serves) and `swap()`s, when `lang=hi`, the WHOLE `/api/chart` answer, `/api/antardasa/plain`,
+  `/api/antardasa`, `/api/varshaphal` and `/api/explain` (each page sends `lang`). A table may also set
+  `PATTERNS = [(regex, hindi)]` for a label built from a template with numbers (`hi_passages_engine_labels.py`:
+  "Ishta 28.16 and Kashta 31.84, of 60 …", "67.28° short of exact"); the regex must match the whole string. A swapped dict carries `hi_by`: `devashaa` (ours) or `ojha` (a table with
   `BY = "ojha"`). The `en` half of a bilingual pair and the reference fields are never touched.
 - The tables are GENERATED from numbered Hindi lines (the English keys are copied from the modules, never retyped).
   A Moon-sign passage's Hindi keeps its "; " clause count (the nature list numbers it).
@@ -350,8 +352,16 @@ chose **"Our Hindi, labelled"**: devashaa's Hindi of the English translation, ne
   22-29 (aspects), BPHS ch.34 quotes, the ch.47 Dasha verse, the bhava_effects verses (`KEYS={'text'}`) and the ch.52-60
   Antar-Dasha lists, conditions and polarity words (`KEYS` = `results` / `predicate` / `polarity_word`: a table with
   `KEYS` swaps only under those keys, because short words like "adverse" are also code values). "Brahmin" stays
-  ब्राह्मण, "Sudra" शूद्र: faithful, not glossed. ⚠ STILL ENGLISH in Hindi mode: the corpora's `adaptation.note`
-  and most of the full analysis (`detail` / `label` / `boundary_open` fields). `api/test_hi_passages.py` pins what is done.
+  ब्राह्मण, "Sudra" शूद्र: faithful, not glossed. Full analysis, same day: BPHS ch.25 upagrahas, ch.45 Shayanadi and Deeptadi /
+  Lajjitadi, the yoga effects (yoga_rules + extra), the Varshaphal gists, hints, saham glosses and notes, the
+  Vimsopaka band words, the Ishta/Kashta and uccha labels, the nodes' reasons, the Shadbala method notes and the
+  Chara Dasha rule; on the page the interface labels, varga topics, chart hover cards, theme names, Dasha notes,
+  Shadbala explanation, Ask chips (the English query is still what is sent), saham formulas and Tajika yoga names.
+  A book's name inside an effect becomes "ग्रंथ के अनुसार" (the references-off scrub knows only English names).
+  ⚠ STILL ENGLISH in Hindi mode (not visible on the reference chart, but in the payload): the corpora's
+  `adaptation.note`, yoga `condition` / `strength_note` / `adaptation`, `derived_reasons`, the Dasha `verdicts`
+  details ("ruled by moon, a natural friend"), the navamsa techniques, `boundary_open`, parts of the Ask answers,
+  and one varshesha step template (tajika.py). `api/test_hi_passages.py` pins what is done.
 - ⚠ A passage is held until asked by its WORDS (`findings.js SENSITIVE`, en + hi). The server serves our Hindi of a
   held English passage only if the LIVE page's Hindi pattern holds it (`hi_passages.LIVE_HI_HOLD`); otherwise the
   English goes out. After a frontend deploy that changes `SENSITIVE.hi`, copy the new pattern into `LIVE_HI_HOLD`.

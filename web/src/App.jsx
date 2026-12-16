@@ -100,9 +100,29 @@ const VARGA_SIG = {
   D45: 'conduct & all indications (patrilineal)',
   D60: 'all matters & past-life karma (the finest, heavily weighted)',
 }
+const VARGA_SIG_HI = {
+  D1: 'शरीर और पूरा जीवन',
+  D2: 'धन और साधन',
+  D3: 'भाई-बहन और साहस',
+  D4: 'भाग्य, संपत्ति और घर',
+  D7: 'संतान और वंश',
+  D9: 'जीवनसाथी, विवाह और धर्म, और ग्रह का भीतरी बल',
+  D10: 'करियर, कर्म और पद',
+  D12: 'माता-पिता और कुल',
+  D16: 'वाहन, सुख और आनंद',
+  D20: 'आध्यात्मिक साधना और उपासना',
+  D24: 'शिक्षा और विद्या',
+  D27: 'कुल मिलाकर बल और दुर्बलताएँ',
+  D30: 'कष्ट, अरिष्ट और चरित्र',
+  D40: 'शुभ और अशुभ फल (मातृ पक्ष)',
+  D45: 'आचरण और सभी संकेत (पितृ पक्ष)',
+  D60: 'सभी विषय और पूर्व जन्म का कर्म (सबसे सूक्ष्म, सबसे अधिक भार)',
+}
 const VARGA_SIG_NOTE = 'BPHS ch.6 gives the sixteen divisions’ calculation and '
   + 'names. The life-area each is read for is classical / traditional usage, not '
   + 'a BPHS śloka.'
+const VARGA_SIG_NOTE_HI = 'BPHS अध्याय 6 सोलह वर्गों की गणना और नाम देता है। '
+  + 'हर वर्ग से कौन सा जीवन-क्षेत्र देखा जाता है, यह परंपरा का प्रयोग है, BPHS का श्लोक नहीं।'
 
 // Names come from the active name style (see naming.js) — full, never abbreviated.
 // The ṣoḍaśavarga matrix is wider than the page as a result and scrolls
@@ -897,7 +917,7 @@ export default function App() {
                 </button>
                 {!simple && (
                 <button type="button" className="rg-open" onClick={openGuide}>
-                  How to read this chart →
+                  {lang === 'hi' ? 'यह कुंडली कैसे पढ़ें →' : 'How to read this chart →'}
                 </button>
                 )}
                 <ModeSwitch mode={mode} setMode={setMode} />
@@ -905,10 +925,12 @@ export default function App() {
                   <div className="rg-nudge" role="note">
                     <button type="button" className="rg-nudge-x" onClick={dismissNudge}
                             aria-label="Dismiss">×</button>
-                    <p>New here? A quick walkthrough reads your chart <em>with</em> you,
-                      one step at a time.</p>
+                    {lang === 'hi'
+                      ? <p>पहली बार आए हैं? एक छोटा परिचय आपकी कुंडली को आपके <em>साथ</em> पढ़ता है, एक-एक कदम।</p>
+                      : <p>New here? A quick walkthrough reads your chart <em>with</em> you,
+                      one step at a time.</p>}
                     <button type="button" className="rg-nudge-go" onClick={openGuide}>
-                      Start the walkthrough →
+                      {lang === 'hi' ? 'परिचय शुरू करें →' : 'Start the walkthrough →'}
                     </button>
                   </div>
                 )}
@@ -1040,11 +1062,11 @@ export default function App() {
             <div className="controls">
               <div className="styles">
                 <button type="button" className={style === 'south' ? 'on' : ''}
-                        onClick={() => setStyle('south')}>South Indian</button>
+                        onClick={() => setStyle('south')}>{lang === 'hi' ? 'दक्षिण भारतीय' : 'South Indian'}</button>
                 <button type="button" className={style === 'north' ? 'on' : ''}
-                        onClick={() => setStyle('north')}>North Indian</button>
+                        onClick={() => setStyle('north')}>{lang === 'hi' ? 'उत्तर भारतीय' : 'North Indian'}</button>
                 <button type="button" className={style === 'wheel' ? 'on' : ''}
-                        onClick={() => setStyle('wheel')}>Sky wheel</button>
+                        onClick={() => setStyle('wheel')}>{lang === 'hi' ? 'आकाश चक्र' : 'Sky wheel'}</button>
                 {!snap && (
                   <button type="button" className={style === 'panchang' ? 'on' : ''}
                           onClick={() => setStyle('panchang')}>{t('panchang.tab', 'Pañcāṅga')}</button>
@@ -1062,8 +1084,8 @@ export default function App() {
               {style !== 'panchang' && (
                 <div className="varga-name">
                   <strong>{VARGA_LABELS.find(([k]) => k === varga)[1]}</strong>
-                  <span className="varga-sig"> — read for {VARGA_SIG[varga]}</span>
-                  <span className="varga-tier" title={VARGA_SIG_NOTE}>traditional</span>
+                  <span className="varga-sig">{lang === 'hi' ? ` — इससे देखा जाता है: ${VARGA_SIG_HI[varga]}` : ` — read for ${VARGA_SIG[varga]}`}</span>
+                  <span className="varga-tier" title={lang === 'hi' ? VARGA_SIG_NOTE_HI : VARGA_SIG_NOTE}>{lang === 'hi' ? 'परंपरागत' : 'traditional'}</span>
                 </div>
               )}
               {!snap && (
@@ -1126,7 +1148,7 @@ export default function App() {
                 onPin={pinGraha}
                 highlightSign={rowSign}
                 analysis={chart.analysis && !chart.analysis.error ? chart.analysis : null}
-                vargaSig={VARGA_SIG[varga]}
+                vargaSig={(lang === 'hi' ? VARGA_SIG_HI : VARGA_SIG)[varga]}
                 noHover={style === 'south'}
                 drishti={chart.analysis && !chart.analysis.error ? chart.analysis.drishti : null}
                 dashaLords={dashaLords}
@@ -1182,7 +1204,7 @@ export default function App() {
                 onPickSubject={pinGraha}
                 onHoverSign={setRowSign}
                 analysis={chart.analysis && !chart.analysis.error ? chart.analysis : null}
-                vargaSig={VARGA_SIG[varga]}
+                vargaSig={(lang === 'hi' ? VARGA_SIG_HI : VARGA_SIG)[varga]}
               />
             )}
           </section>
@@ -1396,7 +1418,7 @@ export default function App() {
                   <tr>
                     <th>Graha</th>
                     {VARGA_LABELS.map(([k, label]) => (
-                      <th key={k} title={`${label}: read for ${VARGA_SIG[k]} (traditional)`}>{k}</th>
+                      <th key={k} title={lang === 'hi' ? `${label}: ${VARGA_SIG_HI[k]} (परंपरागत)` : `${label}: read for ${VARGA_SIG[k]} (traditional)`}>{k}</th>
                     ))}
                   </tr>
                 </thead>

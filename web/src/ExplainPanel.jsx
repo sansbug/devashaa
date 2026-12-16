@@ -25,6 +25,14 @@ function HeldEffect({ text, quoted }) {
 }
 
 const EXAMPLES = ['Jupiter in the 2nd house', 'Gajakesari yoga', 'How is September 2026 looking?', 'Chance of marriage next year', 'When did my career rise?']
+// The chip's label in Hindi; the question sent stays the English one the router reads.
+const EXAMPLES_HI = {
+  'Jupiter in the 2nd house': 'दूसरे भाव में गुरु',
+  'Gajakesari yoga': 'गजकेसरी योग',
+  'How is September 2026 looking?': 'सितंबर 2026 कैसा दिखता है?',
+  'Chance of marriage next year': 'अगले वर्ष विवाह की संभावना',
+  'When did my career rise?': 'मेरा करियर कब उठा?',
+}
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const monLabel = (ym) => { if (!ym) return ''; const [y, m] = String(ym).split('-').map(Number); return m ? `${MON[m - 1]} ${y}` : String(ym) }
 const ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th']
@@ -370,7 +378,7 @@ export default function ExplainPanel({ date, time, place, namer, initialQuery })
                placeholder={t('explain.placeholder', 'e.g. Jupiter in the 2nd house · Gajakesari yoga · my career')} aria-label={t('explain.title', 'Ask your chart')} />
         <button type="submit" disabled={busy || !q.trim()}>{busy ? t('explain.asking', 'Reading…') : t('explain.ask', 'Ask')}</button>
       </form>
-      <div className="xp-eg">{EXAMPLES.map((ex) => (<button type="button" key={ex} className="xp-chip" onClick={() => ask(ex)}>{ex}</button>))}</div>
+      <div className="xp-eg">{EXAMPLES.map((ex) => (<button type="button" key={ex} className="xp-chip" onClick={() => ask(ex)}>{lang === 'hi' ? EXAMPLES_HI[ex] || ex : ex}</button>))}</div>
 
       {err && <p className="rc-err">{err}</p>}
       {data && data.parsed === null && (

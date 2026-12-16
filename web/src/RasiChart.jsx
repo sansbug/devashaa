@@ -116,8 +116,18 @@ const DIGNITY_WORD = {
   own: 'in its own sign', friend: "in a friend's sign",
   neutral: "in a neutral's sign", enemy: "in an enemy's sign",
 }
-function dignityPhrase(d) {
+const DIGNITY_WORD_HI = {
+  exalted: 'उच्च', debilitated: 'नीच', moolatrikona: 'मूलत्रिकोण में',
+  own: 'अपनी राशि में', friend: 'मित्र की राशि में',
+  neutral: 'सम की राशि में', enemy: 'शत्रु की राशि में',
+}
+const KIND_HI = { kendra: 'केंद्र', 'trikoṇa': 'त्रिकोण', 'duḥsthāna': 'दुःस्थान' }
+function dignityPhrase(d, lang) {
   if (!d) return ''
+  if (lang === 'hi') {
+    const arcHi = Math.abs(d.uccha_distance).toFixed(2)
+    return `: ${DIGNITY_WORD_HI[d.state] ?? d.state}, उच्च बिंदु से ${arcHi}° ${d.uccha_distance < 0 ? 'पहले' : 'आगे'} (उच्च बल ${d.uccha_bala})`
+  }
   const word = DIGNITY_WORD[d.state] ?? d.state
   // uccha_distance is signed: negative means the graha has not yet reached its
   // deep-exaltation point.
@@ -154,7 +164,7 @@ const DRISHTI_CASTERS = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', '
  * labelled as an engine extension. Pointer-events none; never steals the hover.
  */
 export function BhavaHoverCard({ sign, lagna, grahas, vargaKey, analysis, namer, vargaSig, sticky, transitHere }) {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   if (sign == null || !analysis) return null
   const isD1 = vargaKey === 'D1'
   const bhava = bhavaOf(sign, lagna)
@@ -181,7 +191,8 @@ export function BhavaHoverCard({ sign, lagna, grahas, vargaKey, analysis, namer,
   const lordKey = RASI_LORD[sign]
   const lord = grahas.find((g) => g.key === lordKey)
   const kind = [[1, 4, 7, 10].includes(bhava) && 'kendra', [1, 5, 9].includes(bhava) && 'trikoṇa',
-                [6, 8, 12].includes(bhava) && 'duḥsthāna'].filter(Boolean).join(' · ')
+                [6, 8, 12].includes(bhava) && 'duḥsthāna'].filter(Boolean)
+    .map((k) => (lang === 'hi' ? KIND_HI[k] : k)).join(' · ')
   const frac = (f) => (f >= 0.99 ? t('chart.full', 'full') : f >= 0.74 ? '¾' : f >= 0.49 ? '½' : '¼')
   const gistOf = (g) => {
     const r = readings.find((x) => x.graha === g.key && x.house === bhava)
@@ -212,7 +223,7 @@ export function BhavaHoverCard({ sign, lagna, grahas, vargaKey, analysis, namer,
             return (
               <div key={g.key} className="bhc-occ">
                 <b>{namer.graha(g)}{g.retrograde ? ' ℞' : ''}</b>
-                {isD1 && g.dignity && DIGNITY_WORD[g.dignity.state] ? `, ${DIGNITY_WORD[g.dignity.state]}` : ''}
+                {isD1 && g.dignity && DIGNITY_WORD[g.dignity.state] ? `, ${(lang === 'hi' ? DIGNITY_WORD_HI : DIGNITY_WORD)[g.dignity.state]}` : ''}
                 {r && <div className="bhc-gist">“{r.txt}” <span className="bhc-cite">— {r.cite}</span></div>}
               </div>
             )
@@ -239,13 +250,14 @@ export function BhavaHoverCard({ sign, lagna, grahas, vargaKey, analysis, namer,
 }
 
 function GrahaTag({ g, namer, active, onHover, onPin }) {
+  const { lang } = useLang() || {}
   return (
     <span className={`tag${g.retrograde ? ' rx' : ''}${active ? ' active' : ''}`}
           onPointerEnter={() => onHover?.(g.key)}
           onPointerLeave={() => onHover?.(null)}
           onClick={() => onPin?.(g.key)}
           title={`${g.name_en} — ${g.rasi_name_en} ${g.degree}°${pad2(g.minute)}'${pad2(g.second)}"` +
-                 `${g.retrograde ? ' (retrograde)' : ''}${dignityPhrase(g.dignity)}`}>
+                 `${g.retrograde ? (lang === 'hi' ? ' (वक्री)' : ' (retrograde)') : ''}${dignityPhrase(g.dignity, lang)}`}>
       <span className="tag-name">
         {namer.graha(g)}
         {g.retrograde && <sup>℞</sup>}

@@ -84,7 +84,7 @@ export default function DashaTree({
   const [data, setData] = useState(dasha)   // {default_year_days, variants}
   const [variant, setVariant] = useState('360')
   const [loading, setLoading] = useState(false)
-  const { t } = useLang()
+  const { t, lang } = useLang()
 
   useEffect(() => {
     if (!antarMaha || !positions || lagna === undefined || lagna === null) return
@@ -92,13 +92,13 @@ export default function DashaTree({
     fetch(`${API}/api/antardasa`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ maha_lord: antarMaha, positions, lagna }),
+      body: JSON.stringify({ maha_lord: antarMaha, positions, lagna, lang }),
     })
       .then((r) => r.json())
       .then((j) => { if (!cancelled) setAntarCells(j.error ? null : j.cells) })
       .catch(() => { if (!cancelled) setAntarCells(null) })
     return () => { cancelled = true }
-  }, [antarMaha, positions, lagna])
+  }, [antarMaha, positions, lagna, lang])
 
   // A fresh chart resets to the (precomputed) Viṁśottarī that came with it.
   useEffect(() => {
@@ -300,10 +300,16 @@ export default function DashaTree({
         ))}
       </div>
       </details>
+      {lang === 'hi' ? (
+      <p className="dasha-note">
+        तिथियाँ जन्म स्थान के स्थानीय समय में ({tree.timezone})। <span className="src">{tree.system}, {tree.citation} के अनुसार। </span>कैलेंडर पर तिथियों के लिए {tree.year_system} वर्ष।
+      </p>
+      ) : (
       <p className="dasha-note">
         Dates in birth-place local time ({tree.timezone}). <span className="src">{tree.system} per{' '}
         {tree.citation}. </span>{tree.year_system} year for calendar projection.
       </p>
+      )}
     </div>
   )
 }

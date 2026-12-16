@@ -23,6 +23,11 @@ const FAMILY = {
   dusthana: 'Phaladīpikā 6.57', nicabhanga: 'Nīcabhaṅga', pravrajya: 'Pravrajyā',
   conjunction: 'Bṛhat Jātaka 14',
 }
+// In Hindi the family is named, not the book (a book name is the reference, shown with references on).
+const FAMILY_HI = {
+  nabhasa: 'नाभस', mahapurusha: 'महापुरुष', raja: 'राज', dusthana: 'दुःस्थान', nicabhanga: 'नीचभंग',
+  pravrajya: 'प्रव्रज्या', conjunction: 'युति',
+}
 // Non-BPHS yogas name their book on the chip (BPHS is the panel's default).
 const BOOK = { phaladipika: 'Phaladīpikā', brihat_jataka: 'Bṛhat Jātaka' }
 // Long provenance string → the chapter/verse tail for the chip.
@@ -96,7 +101,7 @@ export default function YogaPanel({ data, namer }) {
                    + (y.strength && !y.strength.fructifies ? ' yoga-dormant' : '')}>
               <div className="yoga-head">
                 <span className="yoga-name">{yogaNameIn(y.name, lang, yogaName(y.name))}</span>
-                <span className="yoga-fam">{t(FAMILY[y.family] || y.family)}</span>
+                <span className="yoga-fam">{(lang === 'hi' && FAMILY_HI[y.family]) || t(FAMILY[y.family] || y.family)}</span>
                 {y.computability === 'strength_gated' && !y.strength && (
                   <span className="yoga-sg" title={y.strength_note || t('yoga.sg.title')}>
                     {t('yoga.sg.unverified')}

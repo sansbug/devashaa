@@ -30,6 +30,10 @@ HI: dict[str, str] = {}
 HI_KEYED: dict[str, dict[str, str]] = {}
 ORIGIN: dict[str, str] = {}    # english -> "devashaa" (ours) or "ojha" (a table taken from Ojha's Hindi edition)
 CORPORA: dict[str, int] = {}
+# Tables may also set PATTERNS = [(regex, hindi)]: a label the engine builds from a template with numbers or
+# names in it ("Ishta 28.16 and Kashta 31.84, of 60."). The regex must match the WHOLE string; the Hindi uses
+# \1, \2 … for the groups. Our wording, labelled devashaa like the rest.
+PATTERNS: list[tuple[re.Pattern, str]] = []
 
 for _path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "hi_passages_*.py"))):
     _name = os.path.splitext(os.path.basename(_path))[0]
@@ -40,6 +44,7 @@ for _path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "hi_passag
     if not getattr(_m, "KEYS", ()):
         HI.update(_m.HI)
     ORIGIN.update(dict.fromkeys(_m.HI, getattr(_m, "BY", "devashaa")))
+    PATTERNS.extend((re.compile(_p), _r) for _p, _r in getattr(_m, "PATTERNS", ()))
 ALL: dict[str, str] = {k: v for t in (*HI_KEYED.values(), HI) for k, v in t.items()}   # every pair, for tests
 
 
@@ -64,6 +69,14 @@ def norm(s: str) -> str:
     return _WS.sub(" ", s).strip()
 
 
+def _by_pattern(s: str) -> str | None:
+    for rx, rep in PATTERNS:
+        m = rx.fullmatch(s)
+        if m:
+            return m.expand(rep)
+    return None
+
+
 def hi_of(english: str) -> str | None:
     """Our Hindi for one registered English passage, or None."""
     if not isinstance(english, str):
@@ -82,6 +95,8 @@ def swap(x):
                 continue
             if isinstance(v, str):
                 h = (HI.get(norm(v)) or HI_KEYED.get(k, {}).get(norm(v))) if len(v) > 3 or k in HI_KEYED else None
+                if h is None and PATTERNS and len(v) > 3:
+                    h = _by_pattern(norm(v))
                 if h is not None and _safe(v, h):
                     x[k] = h
                     hit = hit or ORIGIN.get(norm(v), "devashaa")

@@ -1013,7 +1013,9 @@ function LifeArc({ data, nm, t, namer, date, time, place, mc, runMc, mcBusy, mcM
 
 export default function MatrixPanel({ date, time, place, namer }) {
   const { t } = useLang()
-  const [data, setData] = useState(null)
+  const [raw, setData] = useState(null)
+  // Area names in the reader's language (the server sends English names).
+  const data = useMemo(() => raw && { ...raw, themes: (raw.themes || []).map((th) => ({ ...th, name: t('matrix.theme.' + th.key, th.name) })) }, [raw, t])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [open, setOpen] = useState(null)

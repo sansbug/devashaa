@@ -324,6 +324,9 @@ def antardasa_cells():
             "maraka": v["maraka"], "remedy": v["remedy"],
             "no_verdict": v["no_verdict"],
         }
+    if body.get("lang") == "hi":
+        import hi_passages
+        hi_passages.swap(slim)
     return jsonify({
         "maha_lord": maha,
         "chapter": f"BPHS Vol II ch.{antardasa.rules.CHAPTER_OF[maha]}",
@@ -647,9 +650,10 @@ def chart():
         # Owner 2026-12-16: Hindi mode is all Hindi. Registered English passages with no Hindi
         # edition get OUR Hindi, labelled (hi_by); see hi_passages.py.
         import hi_passages
-        for _k in ("analysis", "dasha"):
-            if isinstance(payload.get(_k), dict):
-                hi_passages.swap(payload[_k])
+        # The whole answer: only registered English (exact, or a registered template) is replaced.
+        for _k, _v in payload.items():
+            if isinstance(_v, (dict, list)):
+                hi_passages.swap(_v)
     return jsonify(payload)
 
 
@@ -875,6 +879,9 @@ def matrix_explain_endpoint():
                                      geo={"latitude": lat, "longitude": lon, "timezone": tz_name})
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Explain failed: {e}"}), 500
+    if lang == "hi":
+        import hi_passages
+        hi_passages.swap(out)
     return jsonify(out)
 
 
@@ -1393,6 +1400,10 @@ def varshaphal_route():
             out["projection"] = {"error": f"projection unavailable: {e}"}
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Varṣaphala failed: {e}"}), 500
+    if body.get("lang") == "hi":
+        # Hindi mode is all Hindi (owner 2026-12-16): our Hindi of the registered passages, labelled.
+        import hi_passages
+        hi_passages.swap(out)
     return jsonify(out)
 
 

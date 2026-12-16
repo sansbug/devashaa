@@ -346,10 +346,12 @@ chose **"Our Hindi, labelled"**: devashaa's Hindi of the English translation, ne
   (`hi_passages_phaladipika_nodes.py`): condensed from his artha, gender-neutralised, his asides left out.
 - The nature list shows who made the Hindi under each block, references on or off (`SimpleView.jsx HI_BY`).
 - Yog names: `web/src/yogaHi.js`. English sign names in brackets are not shown in Hindi (style `devanagari`).
-- Done 2026-12-16: Nakshatr (BJ 16, HS 28), Horā Sāra 21 + 29, Phaladīpikā 8 nodes + 9, Sārāvalī 45 (dignity),
-  BPHS ch.34 quotes and the ch.47 Dasha verse. ⚠ STILL ENGLISH in Hindi mode: the ch.52-60 Antar-Dasha results and
-  conditions, Sārāvalī's aspect gists, bhava_effects verses, the corpora's `adaptation.note`, and most of the full
-  analysis. `api/test_hi_passages.py` pins what is done.
+- Done 2026-12-16: Nakshatr (BJ 16, HS 28), Horā Sāra 21 + 29, Phaladīpikā 8 nodes + 9, Sārāvalī 45 (dignity) and
+  22-29 (aspects), BPHS ch.34 quotes, the ch.47 Dasha verse, the bhava_effects verses (`KEYS={'text'}`) and the ch.52-60
+  Antar-Dasha lists, conditions and polarity words (`KEYS` = `results` / `predicate` / `polarity_word`: a table with
+  `KEYS` swaps only under those keys, because short words like "adverse" are also code values). "Brahmin" stays
+  ब्राह्मण, "Sudra" शूद्र: faithful, not glossed. ⚠ STILL ENGLISH in Hindi mode: the corpora's `adaptation.note`
+  and most of the full analysis (`detail` / `label` / `boundary_open` fields). `api/test_hi_passages.py` pins what is done.
 - ⚠ A passage is held until asked by its WORDS (`findings.js SENSITIVE`, en + hi). The server serves our Hindi of a
   held English passage only if the LIVE page's Hindi pattern holds it (`hi_passages.LIVE_HI_HOLD`); otherwise the
   English goes out. After a frontend deploy that changes `SENSITIVE.hi`, copy the new pattern into `LIVE_HI_HOLD`.

@@ -13,6 +13,7 @@ import { useLang } from './LangContext.jsx'
 import { Bubble } from './DashaGlyphs.jsx'
 import { buildDashaReading } from './dashareading.js'
 import { SENSITIVE } from './findings.js'
+import { HI_BY } from './nature.js'
 import { API } from './config.js'
 import { SUTTON, nakshatraTie, tieLine } from './planetmatrix.js'
 import { makeLayers, LAYERS_BASIS } from './dashalayers.js'
@@ -51,10 +52,11 @@ function Branch({ b, L }) {
           {' '}<button type="button" className="sv-link" onClick={() => setAsked(true)}>{W('Show the whole list', 'पूरी सूची दिखाएँ')}</button>
         </p>
       ) : <blockquote>{b.results}</blockquote>}
+      {L === 'hi' && b.hi_by && (!held || asked) && <p className="fd-attr"><span>{HI_BY[b.hi_by]}</span></p>}
       <p className="fd-applies">
         <i>{W('Applies because the sub-period’s planet is', 'लागू है क्योंकि अंतर्दशा का ग्रह')}</i>{' '}
-        {b.met.map((m) => m.predicate).join(W(', and ', ', और '))}.
-        {b.polarity_word ? <> {W('The text’s own word for this branch:', 'इस शाखा के लिए ग्रंथ का अपना शब्द:')} “{b.polarity_word}”.</> : null}
+        {b.met.map((m) => m.predicate).join(W(', and ', ', और '))}{W('.', '।')}
+        {b.polarity_word ? <> {W('The text’s own word for this branch:', 'इस शाखा के लिए ग्रंथ का अपना शब्द:')} “{b.polarity_word}”{W('.', '।')}</> : null}
       </p>
     </div>
   )

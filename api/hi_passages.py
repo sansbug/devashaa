@@ -25,6 +25,9 @@ import re
 
 _WS = re.compile(r"\s+")
 HI: dict[str, str] = {}
+# Tables that set KEYS = {...} are swapped only under those keys: their English (a short word such
+# as "adverse", or a condition) may also be a code value elsewhere in a payload.
+HI_KEYED: dict[str, dict[str, str]] = {}
 ORIGIN: dict[str, str] = {}    # english -> "devashaa" (ours) or "ojha" (a table taken from Ojha's Hindi edition)
 CORPORA: dict[str, int] = {}
 
@@ -32,8 +35,12 @@ for _path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "hi_passag
     _name = os.path.splitext(os.path.basename(_path))[0]
     _m = importlib.import_module(_name)
     CORPORA[_name[len("hi_passages_"):]] = len(_m.HI)
-    HI.update(_m.HI)
+    for _key in getattr(_m, "KEYS", ()):
+        HI_KEYED.setdefault(_key, {}).update(_m.HI)
+    if not getattr(_m, "KEYS", ()):
+        HI.update(_m.HI)
     ORIGIN.update(dict.fromkeys(_m.HI, getattr(_m, "BY", "devashaa")))
+ALL: dict[str, str] = {k: v for t in (*HI_KEYED.values(), HI) for k, v in t.items()}   # every pair, for tests
 
 
 # The English half of a bilingual pair, and the reference fields, are never swapped.
@@ -46,7 +53,7 @@ _KEEP = frozenset({"en", "citation", "source", "translator", "author", "text_nam
 # holds it. LIVE_HI_HOLD must be the pattern of the DEPLOYED page: update it to findings.js's
 # after each frontend deploy that changes SENSITIVE.hi (test_hi_passages checks the rest).
 EN_HOLD = re.compile("\\b(not (be )?long[- ]lived|(will|does|do) not live( long)?|destr(oy|oyed|uction)\\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\\w*|short-lived|short life|longevity|life-?span|widow\\w*|bereave\\w*|bereft of (his |her |a |the )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\\w*|unchaste|go to hell|go without a (wife|spouse)|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\\b", re.I)
-LIVE_HI_HOLD = re.compile('मृत्यु|मरण|मारक|मारने|अल्पायु|स्वल्पायु|थोड़ी आयु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता|जीवनसाथी|भाई|बहन)[^।]{0,16}(नाश|नष्ट|हानि|वियोग|क्षय)')
+LIVE_HI_HOLD = re.compile('मृत्यु|मरण|नरक|मारक|मारने|अल्पायु|स्वल्पायु|थोड़ी आयु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता|जीवनसाथी|भाई|बहन)[^।]{0,16}(नाश|नष्ट|हानि|वियोग|क्षय)')
 
 
 def _safe(english: str, hindi: str) -> bool:
@@ -61,7 +68,8 @@ def hi_of(english: str) -> str | None:
     """Our Hindi for one registered English passage, or None."""
     if not isinstance(english, str):
         return None
-    return HI.get(norm(english))
+    n = norm(english)
+    return HI.get(n) or next((t[n] for t in HI_KEYED.values() if n in t), None)
 
 
 def swap(x):
@@ -73,7 +81,7 @@ def swap(x):
             if k in _KEEP:
                 continue
             if isinstance(v, str):
-                h = HI.get(norm(v)) if len(v) > 3 else None
+                h = (HI.get(norm(v)) or HI_KEYED.get(k, {}).get(norm(v))) if len(v) > 3 or k in HI_KEYED else None
                 if h is not None and _safe(v, h):
                     x[k] = h
                     hit = hit or ORIGIN.get(norm(v), "devashaa")

@@ -21,7 +21,7 @@ def _gists(data):
 
 def test_every_table_is_hindi():
     assert P.HI, "no Hindi tables loaded"
-    for en, hi in P.HI.items():
+    for en, hi in P.ALL.items():
         assert en == P.norm(en), f"key not normalised: {en[:60]}"
         assert DEV.search(hi), f"no Hindi for: {en[:60]}"
         assert not DEV.search(en), f"key is not English: {en[:60]}"
@@ -100,7 +100,7 @@ def test_a_held_passage_stays_held_in_hindi():
     js = open(os.path.join(os.path.dirname(__file__), "..", "web", "src", "findings.js"), encoding="utf-8").read()
     en = re.compile(re.search(r"^  en: /(.*)/i,$", js, re.M).group(1), re.I)
     hi = re.compile(re.search(r"^  hi: /(.*)/,$", js, re.M).group(1))
-    bad = [e[:70] for e, h in P.HI.items() if en.search(e) and not hi.search(h)]
+    bad = [e[:70] for e, h in P.ALL.items() if en.search(e) and not hi.search(h)]
     assert not bad, bad
 
 

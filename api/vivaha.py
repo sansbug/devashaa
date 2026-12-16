@@ -963,7 +963,7 @@ def _lagna_checks(sign, part, st, bride, groom, sun_lon):
     for who, p, who_hi in (("bride", bride, "वधू"), ("groom", groom, "वर")):
         if not p:
             continue
-        for src, base, se, sh in (("lagna", p.get("lagna_sign"), "Lagn", "जन्म लग्न"), ("moon", p.get("moon_sign"), "Moon sign", "जन्म राशि")):
+        for src, base, se, sh in (("lagna", p.get("lagna_sign"), "Lagn", "के जन्म लग्न"), ("moon", p.get("moon_sign"), "Moon sign", "की जन्म राशि")):
             if base is None:
                 continue
             if (base + 7) % 12 == sign:
@@ -971,14 +971,14 @@ def _lagna_checks(sign, part, st, bride, groom, sun_lon):
                 if l0 == lord or _friends(l0, lord):
                     out.append(_c("eighth", "ok", ["6.46"],
                                   f"{{s:{sign}}} rising is the eighth sign from the {who}'s {se}. The verse lifts the fault because the two lords are the same or friends.",
-                                  f"{{s:{sign}}} लग्न {who_hi} की {sh} से आठवीं राशि है। दोनों स्वामी एक या मित्र हैं, इसलिए श्लोक दोष हटाता है।", who=who))
+                                  f"{{s:{sign}}} लग्न {who_hi} {sh} से आठवीं राशि है। दोनों स्वामी एक या मित्र हैं, इसलिए श्लोक दोष हटाता है।", who=who))
                 elif sign in EIGHTH_FREE:
                     out.append(_c("eighth", "ok", ["6.46", "6.47"],
                                   f"{{s:{sign}}} rising is the eighth sign from the {who}'s {se}. The next verse frees this sign from the fault.",
-                                  f"{{s:{sign}}} लग्न {who_hi} की {sh} से आठवीं राशि है। अगला श्लोक इस राशि को दोष से मुक्त करता है।", who=who))
+                                  f"{{s:{sign}}} लग्न {who_hi} {sh} से आठवीं राशि है। अगला श्लोक इस राशि को दोष से मुक्त करता है।", who=who))
                 else:
                     out.append(_c("eighth", "avoid", ["6.46"], f"{{s:{sign}}} rising is the eighth sign from the {who}'s {se}.",
-                                  f"{{s:{sign}}} लग्न {who_hi} की {sh} से आठवीं राशि है।", who=who))
+                                  f"{{s:{sign}}} लग्न {who_hi} {sh} से आठवीं राशि है।", who=who))
             if src == "lagna" and (base + 11) % 12 == sign:
                 out.append(_c("twelfth", "avoid", ["6.48"],
                               f"{{s:{sign}}} rising is the twelfth sign from the {who}'s Lagn. The verse says this brings quarrels.",

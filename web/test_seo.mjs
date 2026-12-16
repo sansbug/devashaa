@@ -78,6 +78,11 @@ ok('figures carry a label for screen readers', lessonPages.every((pg) => [...ren
 ok('every animation can be switched off (prefers-reduced-motion)', /prefers-reduced-motion:reduce/.test(render(lessonPages[0], 'en')))
 ok('the aspects lesson says Rahu and Ketu cast no aspect, and that 3, 5, 7 are not "good"', (() => { const t = JSON.stringify(lessonPages[3]); return /does not name Rahu or Ketu/.test(t) && /no rule that the 3rd, 5th and 7th aspects are good/.test(t) })())
 ok('the worked example is the book\'s chart (ch.29), with no date, time or place of birth', (() => { const h = render(lessonPages[4], 'en'); return /ch\.29/.test(h) && !/\b(19|20)\d\d-\d\d-\d\d\b|\d{1,2}:\d\d\s?(am|pm)?\b/i.test(h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')) })())
+ok('the Why sections: v.55 worked for Surya, the reasons the texts do not give, and the astronomy labelled ours', (() => {
+  const fr = lessonPages[2], pr = lessonPages[1], txt = (pg) => JSON.stringify(pg.sections)
+  return /Why these friends/.test(txt(fr)) && /does not say why these six places/.test(txt(fr))
+    && pr.sections.some((s) => /Why these sign lords/.test(s.h.en) && s.body.some((b) => b.ours && /time round the Sun/.test(b.ours.en)) && s.body.some((b) => b.ours && /No text we have registered gives it as the reason/.test(b.ours.en)))
+    && pr.sections.some((s) => /Why a Nakshatr has a lord/.test(s.h.en)) })())
 ok('the reading steps label their order as ours', lessonPages[4].sections[0].body.some((b) => b.ours && /order of the steps is ours/.test(b.ours.en)))
 ok('planet cards mark what BPHS does not state (no element for Surya, no dignity for Rahu)', (() => { const h = render(lessonPages[1], 'en'); return (h.match(/class="gap">not stated/g) || []).length >= 10 })())
 

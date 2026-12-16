@@ -765,6 +765,12 @@ one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matchi
   gunas are NOT shown (its printed English is ambiguous for Guru); sign lords ch.4 vv.6-24. The worked example is
   BPHS I ch.29's standard nativity (the chart `api/test_karakas.py` pins, `EXAMPLE` in `tools/seo_export.py`):
   never a reader's chart. "Learn" sits in the top bar of App.jsx `siteHead` and PoojaApp (a real link, /hi/learn in Hindi).
+- **The "Why?" sections** (owner, 2026-12-16: "add the why section to the lessons"): planet-friendship works BPHS ch.3 v.55
+  for Surya and tables the count for all seven (`count55`, which must equal the engine's grid or the build throws);
+  planets-and-signs says the texts give no reason for the properties, shows the sign-lord pattern out from Kark and
+  Singh, the fall opposite the exaltation, and the Nakshatr lords repeating in the Dasha order (each checked against
+  data.json at build time). The orbital periods beside the sign lords are astronomy, labelled OURS: no registered text
+  gives them as the reason. Reasons from other writers are not registered and not shown.
 - **"Which kundli do you want to study?"** (owner, 2026-12-16: "take that kundli reference everywhere in explaining
   items"; "it can use saved or create a new one there"; `web/seo/study.mjs`, served as `/learn/study.js` with
   `figures.js` beside it). The five lessons' ONE script: a chooser (the reader's saved kundlis by NAME only, a new one

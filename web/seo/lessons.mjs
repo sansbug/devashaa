@@ -203,6 +203,49 @@ export function lessons(ctx) {
     ] }
   })
   const NAK_CLASS = { Soft: T('soft', 'मृदु'), Light: T('light, swift', 'क्षिप्र'), Fixed: T('fixed', 'ध्रुव'), Mutable: T('moving', 'चर'), Mixed: T('mixed', 'मिश्र'), Fierce: T('fierce', 'उग्र'), Sharp: T('sharp', 'तीक्ष्ण') }
+  // "Why?" (owner, 2026-12-16): what the texts give as a reason, and what they leave unexplained. Every pattern named
+  // here is checked against data.json when the pages are built, so the page cannot state one the data does not show.
+  const LORD = DATA.raashis.map((r) => r.lord)
+  const OUTWARD = ['mercury', 'venus', 'mars', 'jupiter', 'saturn']
+  if (LORD[3] !== 'moon' || LORD[4] !== 'sun' || OUTWARD.some((k, i) => LORD[(14 - i) % 12] !== k || LORD[5 + i] !== k)) throw new Error('lessons: the sign-lord pattern does not hold')
+  if (SEVEN.some((k) => P[k].debilitation[0] !== (P[k].exaltation[0] + 6) % 12 || P[k].debilitation[1] !== P[k].exaltation[1])) throw new Error('lessons: a fall is not opposite its exaltation')
+  const NAK_ORDER = DATA.vimshottari.map((v) => v.key)
+  if (DATA.nakshatras.some((n, i) => n.lord !== NAK_ORDER[i % 9])) throw new Error('lessons: the Nakshatr lords do not follow the Dasha order')
+  const nakN = (l, i) => (l === 'hi' ? NAK_HI[DATA.nakshatras[i].name] : DATA.nakshatras[i].name)
+  const whyProps = [{ h: T('Why these properties? What the texts say and do not say', 'ये गुण ऐसे क्यों हैं? ग्रंथ क्या कहते हैं और क्या नहीं'), body: [
+    p('Ch.3 and ch.4 state each planet\'s and each sign\'s properties as facts. They give no reason for them.',
+      'अध्याय 3 और 4 हर ग्रह और हर राशि के गुण तथ्य की तरह बताते हैं। वे इनका कोई कारण नहीं देते।'),
+    p('So the sex, the element and the nature of a planet are the text\'s own statements. No verse explains them.',
+      'इसलिए ग्रह का लिंग, तत्त्व और स्वभाव ग्रंथ के अपने कथन हैं। कोई श्लोक इन्हें समझाता नहीं।'),
+  ] }, { h: T('Why these sign lords? A pattern in the table', 'ये राशि स्वामी क्यों? तालिका में एक क्रम'), body: [
+    p(`Chandra rules ${sname('en', 3)} and Surya rules ${sname('en', 4)}. Going out from these two signs both ways, each next pair of signs has one lord.`,
+      `चंद्र ${sname('hi', 3)} का स्वामी है और सूर्य ${sname('hi', 4)} का। इन दो राशियों से दोनों ओर चलें, तो हर अगली जोड़ी का एक ही स्वामी है।`),
+    { table: { head: T(['Lord', 'Sign before Kark', 'Sign after Singh'], ['स्वामी', 'कर्क से पहले की राशि', 'सिंह के बाद की राशि']),
+      rows: (l) => [[g(l, 'moon'), sname(l, 3), '·'], [g(l, 'sun'), '·', sname(l, 4)], ...OUTWARD.map((k, i) => [g(l, k), sname(l, (14 - i) % 12), sname(l, 5 + i)])],
+      caption: T('BPHS Vol I ch.4 vv.6-24 name each sign\'s lord. The table only lines them up.', 'BPHS खंड 1 अध्याय 4 श्लोक 6-24 हर राशि का स्वामी बताते हैं। तालिका बस उन्हें क्रम में रखती है।') } },
+    ours('The order Budh, Shukr, Mangal, Guru, Shani is also the order of their time round the Sun. It takes about 88 days, 225 days, 687 days, 12 years and 29½ years.',
+      'बुध, शुक्र, मंगल, गुरु, शनि का क्रम सूर्य की परिक्रमा के समय का क्रम भी है। इसमें लगभग 88 दिन, 225 दिन, 687 दिन, 12 वर्ष और 29½ वर्ष लगते हैं।'),
+    ours('That is astronomy, and we point it out. No text we have registered gives it as the reason for the lords.',
+      'यह खगोल है, और हम इसे बस दिखाते हैं। हमारे दर्ज किसी ग्रंथ में इसे स्वामियों का कारण नहीं बताया गया।'),
+  ] }, { h: T('Exaltation and fall, opposite each other', 'उच्च और नीच, एक दूसरे के सामने'), body: [
+    p('Each planet\'s deepest fall is the point exactly opposite its deepest exaltation, 180° away. Verses 49 and 50 give both points.',
+      'हर ग्रह का परम नीच उसके परम उच्च के ठीक सामने का बिंदु है, 180° दूर। श्लोक 49 और 50 दोनों बिंदु बताते हैं।'),
+    p('The verses do not say why a planet is exalted in its sign.',
+      'श्लोक यह नहीं बताते कि ग्रह अपनी उच्च राशि में ही उच्च क्यों है।'),
+  ] }, { h: T('Why a Nakshatr has a lord', 'नक्षत्र का स्वामी क्यों होता है'), body: [
+    p(`The Nakshatr lords run in one order of nine. It starts at ${nakN('en', 0)}, again at ${nakN('en', 9)} and again at ${nakN('en', 18)}, so it fills the 27 three times.`,
+      `नक्षत्रों के स्वामी नौ के एक ही क्रम में चलते हैं। यह ${nakN('hi', 0)} से, फिर ${nakN('hi', 9)} से और फिर ${nakN('hi', 18)} से शुरू होता है, इसलिए 27 को तीन बार भरता है।`),
+    p(`The order is ${and('en', NAK_ORDER.map((k) => g('en', k)))}. It is the order of the Vimsottari Maha-Dashas in BPHS Vol II ch.46 vv.12-15.`,
+      `क्रम ${and('hi', NAK_ORDER.map((k) => g('hi', k)))} है। यही BPHS खंड 2 अध्याय 46 श्लोक 12-15 में विंशोत्तरी महादशाओं का क्रम है।`),
+    p('The text gives this order to time the Dashas. It does not say why the order runs this way.',
+      'ग्रंथ यह क्रम दशाओं का समय निकालने के लिए देता है। वह यह नहीं बताता कि क्रम ऐसा क्यों है।'),
+    p('Rahu and Ketu rule no sign in BPHS. Yet each of them is the lord of three Nakshatrs.',
+      'BPHS में राहु और केतु किसी राशि के स्वामी नहीं हैं। फिर भी दोनों तीन तीन नक्षत्रों के स्वामी हैं।'),
+    p('So the two kinds of lord do different jobs. A sign\'s lord takes part in dignity and friendship. A Nakshatr\'s lord, in these texts, times the Dasha.',
+      'इसलिए दोनों तरह के स्वामी अलग काम करते हैं। राशि का स्वामी गरिमा और मित्रता में आता है। इन ग्रंथों में नक्षत्र का स्वामी दशा का समय तय करता है।'),
+    p('A planet\'s own sign, exaltation and fall are judged by sign. No verse in BPHS ch.3 or ch.4 gives a planet a Nakshatr of its own in that way.',
+      'ग्रह की स्वराशि, उच्च और नीच राशि से देखे जाते हैं। BPHS अध्याय 3 या 4 का कोई श्लोक ग्रह को इसी तरह अपना नक्षत्र नहीं देता।'),
+  ] }]
   const properties = {
     slug: 'learn/planets-and-signs',
     title: T('The nine planets, 12 Raashis and 27 Nakshatrs: what the texts say about each', 'नौ ग्रह, 12 राशियाँ और 27 नक्षत्र: ग्रंथ हर एक के बारे में क्या कहते हैं'),
@@ -264,6 +307,7 @@ export function lessons(ctx) {
             NAK_CLASS[DATA.nak_quality[i].value][l]]),
           caption: T(`Class: ${DATA.nak_quality[0].source}.`, `वर्ग: ${DATA.nak_quality[0].source}।`) } },
       ] },
+      ...whyProps,
     ],
     refs: [[REF.bphs1, 'ch.3 vv.10-11, 19-20, 22, 49-54; ch.4 vv.1-24; ch.6 vv.24-26'], [REF.bphs2, 'ch.46 vv.12-15'], [REF.mc, 'vv.25, 29, 34'],
       [DATA.nak_quality[0].source, 'the muhurta class (traditional tier)']],
@@ -275,6 +319,47 @@ export function lessons(ctx) {
   // ══════════════════════════════════════════════════════════════════════════════════════════
   const NREL = Object.fromEntries(SEVEN.map((k) => [k, P[k].natural]))
   const RW = { friend: T('friend', 'मित्र'), neutral: T('neutral', 'सम'), enemy: T('enemy', 'शत्रु'), great: T('great friend', 'अधिमित्र'), greatE: T('great enemy', 'अधिशत्रु') }
+  // The v.55 count, run here from data.json and checked against the engine's grid (P[k].natural): the reason
+  // the text gives for each friend, shown step by step (owner, 2026-12-16, "why section").
+  const COUNTED = [2, 4, 5, 8, 9, 12]
+  const count55 = (k) => {
+    const mt = P[k].moolatrikona[0], exL = LORD[P[k].exaltation[0]]
+    const lords = COUNTED.map((h) => LORD[(mt + h - 1) % 12])
+    const out = {}
+    for (const o of SEVEN) {
+      if (o === k) continue
+      const owns = P[o].owns.map((sg) => (sg - mt + 12) % 12 + 1)
+      const f = owns.some((h) => COUNTED.includes(h)) || o === exL, e = owns.some((h) => !COUNTED.includes(h))
+      out[o] = f && e ? 'neutral' : f ? 'friend' : 'enemy'
+    }
+    return { mt, exL, lords, out }
+  }
+  for (const k of SEVEN) { const { out } = count55(k); if (SEVEN.some((o) => o !== k && out[o] !== NREL[k][o])) throw new Error(`lessons: the v.55 count for ${k} disagrees with the engine`) }
+  const S55 = count55('sun')
+  const byRel = (l, k, rel) => { const xs = SEVEN.filter((o) => o !== k && NREL[k][o] === rel).map((o) => g(l, o)); return xs.length ? xs.join(', ') : '·' }
+  const whyFriends = { h: T('Why these friends? The count, planet by planet', 'ये मित्र क्यों? गिनती, ग्रह दर ग्रह'), body: [
+    p('Verse 55 is the reason the text gives. Every friend and enemy comes from one count of signs, so the grid follows from the signs.',
+      'श्लोक 55 ही वह कारण है जो ग्रंथ देता है। हर मित्र और शत्रु राशियों की एक गिनती से आता है, इसलिए तालिका राशियों से निकलती है।'),
+    p(`Take Surya. Its Mul-Trikon is ${sname('en', S55.mt)}. The 2nd, 4th, 5th, 8th, 9th and 12th signs from it are ${and('en', COUNTED.map((h) => sname('en', (S55.mt + h - 1) % 12)))}.`,
+      `सूर्य को लें। उसका मूलत्रिकोण ${sname('hi', S55.mt)} है। उससे 2, 4, 5, 8, 9 और 12वीं राशियाँ ${and('hi', COUNTED.map((h) => sname('hi', (S55.mt + h - 1) % 12)))} हैं।`),
+    p(`Their lords are ${and('en', [...new Set(S55.lords)].map((k) => g('en', k)))}. The lord of Surya's exaltation sign, ${sname('en', P.sun.exaltation[0])}, is ${g('en', S55.exL)}.`,
+      `इनके स्वामी ${and('hi', [...new Set(S55.lords)].map((k) => g('hi', k)))} हैं। सूर्य की उच्च राशि ${sname('hi', P.sun.exaltation[0])} का स्वामी ${g('hi', S55.exL)} है।`),
+    p('Chandra, Mangal and Guru rule only counted signs, or the exaltation sign. So they are Surya\'s friends.',
+      'चंद्र, मंगल और गुरु केवल गिनी गई राशियों के, या उच्च राशि के, स्वामी हैं। इसलिए वे सूर्य के मित्र हैं।'),
+    p(`Budh rules ${sname('en', 5)}, a counted sign, and also ${sname('en', 2)}, which is not counted. Counted both ways, Budh is neutral to Surya.`,
+      `बुध ${sname('hi', 5)} का स्वामी है, जो गिनी गई राशि है, और ${sname('hi', 2)} का भी, जो नहीं गिनी गई। दोनों ओर गिने जाने से बुध सूर्य के लिए सम है।`),
+    p('Shukr and Shani rule only signs that are not counted. So they are Surya\'s enemies.',
+      'शुक्र और शनि केवल उन राशियों के स्वामी हैं जो नहीं गिनी गईं। इसलिए वे सूर्य के शत्रु हैं।'),
+    { table: { head: T(['Planet', 'Mul-Trikon', 'Exaltation lord', 'Friends', 'Neutral', 'Enemies'], ['ग्रह', 'मूलत्रिकोण', 'उच्च राशि का स्वामी', 'मित्र', 'सम', 'शत्रु']),
+      rows: (l) => SEVEN.map((k) => { const c = count55(k); return [g(l, k), sname(l, c.mt), g(l, c.exL), byRel(l, k, 'friend'), byRel(l, k, 'neutral'), byRel(l, k, 'enemy')] }),
+      caption: T('The same count for each planet, with the sign lords of ch.4 vv.6-24. It gives the grid above, cell for cell.', 'हर ग्रह के लिए वही गिनती, अध्याय 4 श्लोक 6-24 के राशि स्वामियों के साथ। इससे ऊपर की तालिका खाने दर खाना बनती है।') } },
+    p('When a counted sign belongs to the planet itself, it is left out. Budh is exalted in its own Kanya, so it gains no friend that way.',
+      'जब गिनी गई राशि ग्रह की अपनी हो, तो वह छोड़ दी जाती है। बुध अपनी ही कन्या में उच्च है, इसलिए उसे इस तरह कोई मित्र नहीं मिलता।'),
+    p('BPHS does not say why these six places count as friendly. It states the count and then uses it.',
+      'BPHS यह नहीं बताता कि ये छह स्थान मित्रता के क्यों गिने जाते हैं। वह गिनती बताता है और फिर उसका उपयोग करता है।'),
+    ours('Other writers offer reasons for the count. We have not registered any of them, so this page gives none.',
+      'दूसरे लेखक इस गिनती के कारण बताते हैं। हमने उनमें से कोई दर्ज नहीं किया, इसलिए यह पेज कोई कारण नहीं देता।'),
+  ] }
   const friendship = {
     slug: 'learn/planet-friendship',
     title: T('Planet friendship and enmity in BPHS: natural, temporary and five-fold', 'BPHS में ग्रहों की मित्रता और शत्रुता: नैसर्गिक, तात्कालिक और पंचधा'),
@@ -316,6 +401,7 @@ export function lessons(ctx) {
         p('The five-fold relation to a sign\'s lord grades a planet\'s strength by sign in ch.27 vv.2-4.',
           'राशि के स्वामी से पंचधा संबंध अध्याय 27 श्लोक 2-4 में राशि से ग्रह के बल का दर्जा तय करता है।'),
       ] },
+      whyFriends,
       { h: T('What the verses do not say', 'श्लोक क्या नहीं कहते'), body: [
         p('In these verses, friendship grades a planet\'s place and strength. It is not a verdict on two people.',
           'इन श्लोकों में मित्रता ग्रह के स्थान और बल का दर्जा तय करती है। यह दो लोगों पर कोई निर्णय नहीं है।'),
@@ -325,7 +411,7 @@ export function lessons(ctx) {
           'पूरे विश्लेषण में ग्रह तालिका आपकी अपनी कुंडली के लिए तीनों संबंध दिखाती है।'),
       ] },
     ],
-    refs: [[REF.bphs1, 'ch.3 vv.55-58, ch.27 vv.2-4'], [REF.mc, 'vv.27-28']],
+    refs: [[REF.bphs1, 'ch.3 vv.55-58, ch.4 vv.6-24, ch.27 vv.2-4'], [REF.mc, 'vv.27-28']],
     related: ['learn/planets-and-signs', 'learn/aspects-and-degrees', 'tools/kundli-matching'],
   }
 

@@ -12,14 +12,16 @@ import { useState, useEffect, useRef } from 'react'
 import { API } from './config.js'
 import { useLang } from './LangContext.jsx'
 import { SENSITIVE } from './findings.js'
+import { yogaNameIn } from './yogaHi.js'
 
 // A yoga effect that speaks of a death, a lifespan or a bereavement is shown only on request, whole.
 const sensitive = (s) => SENSITIVE.en.test(String(s || '')) || SENSITIVE.hi.test(String(s || ''))
 function HeldEffect({ text, quoted }) {
   const [asked, setAsked] = useState(false)
+  const { t } = useLang()
   if (sensitive(text) && !asked) {
-    return (<span className="fd-held">The text’s effect here speaks of a death, a lifespan or a bereavement, so it is not shown unasked.{' '}
-      <button type="button" className="sv-link" onClick={() => setAsked(true)}>Show the whole passage</button></span>)
+    return (<span className="fd-held">{t('classical.held', 'This passage speaks of a death, a short life or the loss of a loved one. It is shown whole, and only when you ask.')}{' '}
+      <button type="button" className="sv-link" onClick={() => setAsked(true)}>{t('classical.showWhole', 'Show the whole passage')}</button></span>)
   }
   return quoted ? <>“{text}”</> : text
 }
@@ -34,6 +36,7 @@ const EXAMPLES_HI = {
   'When did my career rise?': 'मेरा करियर कब उठा?',
 }
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const MON_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नव', 'दिस']
 const monLabel = (ym) => { if (!ym) return ''; const [y, m] = String(ym).split('-').map(Number); return m ? `${MON[m - 1]} ${y}` : String(ym) }
 const ORD = ['', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th']
 const NEUTRAL = [122, 127, 140], ISTA = [43, 138, 111], KASTA = [176, 63, 54]
@@ -70,6 +73,11 @@ function Spark({ series, windows }) {
 
 export default function ExplainPanel({ date, time, place, namer, initialQuery }) {
   const { t, lang } = useLang()
+  // A change's name in the page language (matrix.change.* as in the projection panel).
+  // Month names in the page language (the module-level monLabel is English).
+  const MONL = lang === 'hi' ? MON_HI : MON
+  const monLabel = (ym) => { if (!ym) return ''; const [y, m] = String(ym).split('-').map(Number); return m ? `${MONL[m - 1]} ${y}` : String(ym) }
+  const chg = (e) => (e.key && e.direction ? t('matrix.change.' + e.key + '.' + e.direction, e.label) : e.label)
   const nm = (k) => (namer && namer.grahaKey ? namer.grahaKey(k) : k)
   const rasiName = (i) => (namer && namer.rasi ? namer.rasiFull(i) : i)
   const facetName = (f) => t('matrix.facet.' + f, f)
@@ -239,7 +247,7 @@ export default function ExplainPanel({ date, time, place, namer, initialQuery })
     if (data.kind === 'yoga') {
       const y = data.yoga
       return (<div className="xp-result">
-        <div className="xp-head"><span className="xp-q">{y.name}</span>
+        <div className="xp-head"><span className="xp-q">{yogaNameIn(y.name, lang, y.name)}</span>
           <span className={'xp-inchart ' + (y.present ? 'yes' : 'no')}>{y.present ? t('explain.present', 'present in your chart') : t('explain.notpresent', 'not in your chart')}</span>
           {y.family && <span className="xp-fam">{y.family}</span>}</div>
         <div className="xp-block"><h4>{t('explain.whatItMeans', 'What it means')} <span className="xp-tier">{y.tier === 'classical' ? 'classical' : 'śloka'}</span></h4>
@@ -306,13 +314,13 @@ export default function ExplainPanel({ date, time, place, namer, initialQuery })
           <div className="xp-block"><h4>{t('explain.inWindow', 'Marked in this window')}</h4>
             <ul className="xp-events">
               {data.events.map((e, i) => (<li key={'e' + i}><span className={'xp-ev ' + (e.good ? 'up' : 'down')}>{e.good ? '▲' : '▼'}</span> {e.name} · {monLabel(e.from.slice(0, 7))}{e.to.slice(0, 7) !== e.from.slice(0, 7) ? `–${monLabel(e.to.slice(0, 7))}` : ''}</li>))}
-              {data.changes.map((e, i) => (<li key={'c' + i}><span className="xp-ev">↻</span> {e.label} · {monLabel((e.date || '').slice(0, 7))}<span className="xp-ev-d"> · {t('matrix.trig.' + e.triggerType, e.triggerType)}</span></li>))}
+              {data.changes.map((e, i) => (<li key={'c' + i}><span className="xp-ev">↻</span> {chg(e)} · {monLabel((e.date || '').slice(0, 7))}<span className="xp-ev-d"> · {t('matrix.trig.' + e.triggerType, e.triggerType)}</span></li>))}
             </ul></div>)}
         <div className="xp-block"><h4>{t('explain.transitsThen', 'Slow transits then')}</h4>
           {data.transits.map((tr) => tr.sign != null && (
             <p className="xp-aside" key={tr.graha}>{nm(tr.graha)} {t('explain.todayIn', 'in')} {rasiName(tr.sign)} · {ORD[tr.houseFromLagna]} {t('explain.fromLagna', 'from lagna')} · <b className={'xp-tone-' + tr.tone}>{t('explain.tone.' + tr.tone, tr.tone)}</b>{tr.bindu != null ? ` (${tr.bindu}/8)` : ''}<GochLine gc={tr.gochara} /></p>))}</div>
         {pc && (<div className="xp-block"><h4>{t('explain.auspicious', 'Auspicious days')} <span className="xp-tier">pañcāṅga</span></h4>
-          <p className="xp-aside">{pc.auspicious} {t('explain.auspN', 'auspicious')} · {pc.mixed} {t('explain.mixedN', 'mixed')} · {pc.inauspicious} {t('explain.inauspN', 'inauspicious')} {t('explain.of', 'of')} {pc.days} — {t('explain.bestDays', 'best')}: {pc.best.map((b) => `${Number(b.date.slice(8, 10))} ${MON[Number(b.date.slice(5, 7)) - 1]} (${b.score})`).join(', ')}</p></div>)}
+          <p className="xp-aside">{pc.auspicious} {t('explain.auspN', 'auspicious')} · {pc.mixed} {t('explain.mixedN', 'mixed')} · {pc.inauspicious} {t('explain.inauspN', 'inauspicious')} {t('explain.of', 'of')} {pc.days} — {t('explain.bestDays', 'best')}: {pc.best.map((b) => `${Number(b.date.slice(8, 10))} ${MONL[Number(b.date.slice(5, 7)) - 1]} (${b.score})`).join(', ')}</p></div>)}
         {foot}
       </div>)
     }
@@ -332,7 +340,7 @@ export default function ExplainPanel({ date, time, place, namer, initialQuery })
         {data.focus && (<div className="xp-block"><h4>{monLabel(data.focus.from)}{data.focus.to !== data.focus.from ? ` — ${monLabel(data.focus.to)}` : ''}</h4>
           <p className="xp-aside"><b className={'xp-tone-' + (data.focus.tone === 'supportive' ? 'supportive' : data.focus.tone === 'challenging' ? 'straining' : 'neutral')}>{t('explain.focus.' + data.focus.tone, data.focus.tone)}</b> · {sv(data.focus.v)} ({t('explain.agreement', 'agreement')} {Math.round((data.focus.cf || 0) * 100)}%)
             {data.focus.delta != null && <> · {sv(data.focus.delta)} {t('explain.vsLifeMean', 'vs its life average')}</>}
-            {data.focus.changesInWindow && data.focus.changesInWindow.length > 0 && (<> — {data.focus.changesInWindow.map((c) => `${c.label} · ${monLabel((c.date || '').slice(0, 7))}`).join('; ')}</>)}</p></div>)}
+            {data.focus.changesInWindow && data.focus.changesInWindow.length > 0 && (<> — {data.focus.changesInWindow.map((c) => `${chg(c)} · ${monLabel((c.date || '').slice(0, 7))}`).join('; ')}</>)}</p></div>)}
         <div className="xp-block"><h4>{past ? t('explain.strongWindowsPast', 'When it ran strongest') : t('explain.strongWindows', 'The stronger windows ahead')}</h4>
           {data.windows.length ? (<ul className="xp-events">
             {data.windows.map((x, i) => (<li key={i}><span className="xp-ev up">▲</span> {winLabel(x)}{x.peak !== x.from || x.peak !== x.to ? ` · ${t('explain.peak', 'peak')} ${past ? x.peak : monLabel(x.peak)}` : ''}<span className="xp-ev-d">{x.age != null ? ` · ${t('explain.ageWord', 'age')} ${x.age}` : ''} · {nm(x.maha)}{x.antar ? `–${nm(x.antar)}` : ''} {t('matrix.dashaword', 'daśā')} · +{(x.delta ?? x.v).toFixed ? (x.delta ?? x.v).toFixed(2) : x.delta} {t('explain.aboveMean', 'above its life average')}</span>
@@ -341,11 +349,11 @@ export default function ExplainPanel({ date, time, place, namer, initialQuery })
           </ul>) : (<p className="xp-aside">{past ? t('explain.noPastWin', 'No years stood clearly above this axis’s own life average.') : t('explain.noFutWin', 'No standout windows in the 3-year horizon. The marked signals below carry the answer.')}</p>)}</div>
         {!past && data.changes.length > 0 && (<div className="xp-block"><h4>{t('explain.markedSignals', 'Marked signals')}</h4>
           <ul className="xp-events">{data.changes.map((e, i) => (
-            <li key={i}><span className={'xp-ev ' + (e.direction === 'down' ? 'down' : 'up')}>{e.direction === 'down' ? '▼' : e.direction === 'shift' ? '↻' : '▲'}</span> {e.label} · {monLabel((e.date || '').slice(0, 7))}<span className="xp-ev-d"> · {t('matrix.trig.' + e.triggerType, e.triggerType)} · {Math.round((e.cf || 0) * 100)}%</span>
+            <li key={i}><span className={'xp-ev ' + (e.direction === 'down' ? 'down' : 'up')}>{e.direction === 'down' ? '▼' : e.direction === 'shift' ? '↻' : '▲'}</span> {chg(e)} · {monLabel((e.date || '').slice(0, 7))}<span className="xp-ev-d"> · {t('matrix.trig.' + e.triggerType, e.triggerType)} · {Math.round((e.cf || 0) * 100)}%</span>
               {e.bhps && (<div className="xp-wq"><span className="xp-wq-tag">{e.bhps.general ? t('explain.bhpsPeriodTag', 'BPHS · this period') : 'BPHS'}</span> “{e.bhps.text}” <span className="xp-wq-cite">— {e.bhps.cite}</span></div>)}
             </li>))}</ul></div>)}
         {data.indications && data.indications.length > 0 && (<div className="xp-block"><h4>{t('explain.indications', 'Standing yoga indications')} <span className="xp-tier">śloka</span></h4>
-          {data.indications.map((ind, i) => (<div key={i} className="xp-wq xp-wq-yoga"><span className="xp-wq-tag">{ind.yoga}</span> <HeldEffect text={ind.effect} quoted /> <span className="xp-wq-cite">— {ind.citation}</span>
+          {data.indications.map((ind, i) => (<div key={i} className="xp-wq xp-wq-yoga"><span className="xp-wq-tag">{yogaNameIn(ind.yoga, lang, ind.yoga)}</span> <HeldEffect text={ind.effect} quoted /> <span className="xp-wq-cite">— {ind.citation}</span>
             {ind.windows && ind.windows.length > 0 && (<span className="xp-ev-d"> · {t('explain.likelyIn', 'most likely to fructify in')} {ind.windows.map((w) => `${nm(w.lord)} ${t('matrix.dashaword', 'daśā')} ${w.from}–${w.to}`).join(', ')}</span>)}</div>))}</div>)}
         <p className="xp-aside">{past ? t('explain.pastNote', 'The chart cannot know what happened. These are the windows where this axis was most activated, read the same way the future is projected.') : t('explain.futNote', 'Percentages are the clocks’ agreement (conviction), not a probability of a real event. They are an indication, never a promise.')}</p>
         {foot}

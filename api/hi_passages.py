@@ -32,7 +32,8 @@ ORIGIN: dict[str, str] = {}    # english -> "devashaa" (ours) or "ojha" (a table
 CORPORA: dict[str, int] = {}
 # Tables may also set PATTERNS = [(regex, hindi)]: a label the engine builds from a template with numbers or
 # names in it ("Ishta 28.16 and Kashta 31.84, of 60."). The regex must match the WHOLE string; the Hindi uses
-# \1, \2 … for the groups. Our wording, labelled devashaa like the rest.
+# \1, \2 … for the groups, or is a function of the match (to name a planet in Hindi). Our wording, labelled
+# devashaa like the rest.
 PATTERNS: list[tuple[re.Pattern, str]] = []
 
 for _path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "hi_passages_*.py"))):
@@ -73,7 +74,26 @@ def _by_pattern(s: str) -> str | None:
     for rx, rep in PATTERNS:
         m = rx.fullmatch(s)
         if m:
-            return m.expand(rep)
+            return rep(m) if callable(rep) else m.expand(rep)
+    return None
+
+
+_VERSE_NO = re.compile(r"^(\d+(?:[-–]\d+)?\.)\s+(.+)$", re.S)
+_LONG = 5   # words: a sentence this long is never a code value, so every table may answer for it
+
+
+def _near(n: str) -> str | None:
+    """A registered passage as another answer quotes it: under any key, without its last full stop, with one
+    added, or behind a verse number ("13-16. The Hamsa native …"). Only for sentences of _LONG words or more."""
+    if len(n.split()) < _LONG:
+        return None
+    for v in (n, n + ".", n[:-1] if n.endswith(".") else None):
+        if v and v in ALL:
+            return ALL[v]
+    m = _VERSE_NO.match(n)
+    if m:
+        h = _near(m[2])
+        return f"{m[1]} {h}" if h else None
     return None
 
 
@@ -95,13 +115,14 @@ def swap(x):
                 continue
             if isinstance(v, str):
                 h = (HI.get(norm(v)) or HI_KEYED.get(k, {}).get(norm(v))) if len(v) > 3 or k in HI_KEYED else None
-                if h is None and PATTERNS and len(v) > 3:
-                    h = _by_pattern(norm(v))
+                if h is None and len(v) > 3:
+                    h = _near(norm(v)) or (_by_pattern(norm(v)) if PATTERNS else None)
                 if h is not None and _safe(v, h):
                     x[k] = h
                     hit = hit or ORIGIN.get(norm(v), "devashaa")
             elif isinstance(v, list) and v and all(isinstance(s, str) for s in v):
-                new = [h if (h := HI.get(norm(s))) and _safe(s, h) else s for s in v]
+                new = [h if (h := HI.get(norm(s)) or _near(norm(s)) or (_by_pattern(norm(s)) if PATTERNS else None))
+                       and _safe(s, h) else s for s in v]
                 if new != v:
                     x[k] = new
                     hit = hit or "devashaa"

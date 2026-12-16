@@ -698,6 +698,7 @@ def _explain_period(chart, m_out, intent, lang, geo=None):
                 continue
             if _overlaps(e.get("from", e.get("date", "")), e.get("to", e.get("date", ""))):
                 changes.append({"group": grp, "label": e.get("label"), "date": e.get("date"),
+                                "key": e.get("key"), "direction": e.get("direction"),
                                 "cf": e.get("cf"), "triggerType": e.get("triggerType")})
     mid = months[len(months) // 2]
     mid_jd = swe.julday(mid[0], mid[1], 15, 12.0, swe.GREG_CAL)
@@ -761,7 +762,7 @@ def _resolve_results(cell, cond):
     return ""
 
 
-def _bhps_for_window(chart, tk, maha, antar, good=True):
+def _bhps_for_window(chart, tk, maha, antar, good=True, lang="en"):
     """The SPECIFIC classical prediction for a (mahā, antar) window, theme-matched.
     BPHS ch.52-60's antardaśā conditions are chart-gated (they fire on the antar
     lord's house in THIS chart) and their results are concrete event lists — 'birth
@@ -799,13 +800,21 @@ def _bhps_for_window(chart, tk, maha, antar, good=True):
     if not pick:
         return None
     cond, text = pick
-    if len(text) > 240:
+    if lang == "hi":
+        # Our Hindi of the WHOLE result list, before it is cut (a cut list matches no table).
+        import hi_passages
+        h = hi_passages.hi_of(text)
+        if h and hi_passages._safe(text, h):
+            text = h
+    import hi_passages
+    held = hi_passages.EN_HOLD.search(text) or hi_passages.LIVE_HI_HOLD.search(text)
+    if len(text) > 240 and not held:   # a held passage is never cut: the cut could drop the word that holds it
         text = text[:240].rsplit(",", 1)[0] + "…"
     return {"text": text, "cite": f"{cell.get('chapter', 'BPHS')} vv.{cell.get('verses')}",
             "reading": cond.get("reading"), "general": best is None}
 
 
-def _yoga_indications(chart, m_out, tk):
+def _yoga_indications(chart, m_out, tk, lang="en"):
     """Detected yogas whose cited BPHS effect speaks to the asked theme, each tied
     (classical principle) to the daśā windows of its forming grahas — a standing
     promise and WHEN it is most likely to fructify. Quote + citation only."""
@@ -835,7 +844,15 @@ def _yoga_indications(chart, m_out, tk):
             windows = [{"from": s["from"], "to": s["to"], "lord": s["lord"]}
                        for s in ribbon if s.get("lord") in grahas]
         eff = meta.get("effect") or ""
-        if len(eff) > 240:
+        if lang == "hi":
+            # Our Hindi of the WHOLE registered passage, before it is cut (a cut passage matches no table).
+            import hi_passages
+            h = hi_passages.hi_of(eff)
+            if h and hi_passages._safe(eff, h):
+                eff = h
+        import hi_passages
+        held = hi_passages.EN_HOLD.search(eff) or hi_passages.LIVE_HI_HOLD.search(eff)
+        if len(eff) > 240 and not held:   # a held passage is never cut: the cut could drop the word that holds it
             eff = eff[:240].rsplit(",", 1)[0] + "…"
         out.append({"yoga": name, "effect": eff, "citation": meta.get("citation"),
                     "grahas": grahas, "windows": windows})
@@ -901,7 +918,7 @@ def _explain_when(chart, m_out, intent, lang, geo=None):
             w["delta"] = round(w["v"] - mu, 3)
             w["age"] = w["peak"] - by
             w["v"], w["cf"] = round(w["v"], 3), round(w["cf"], 2)
-            w["bhps"] = _bhps_for_window(chart, tk, w["maha"], w["antar"], good=True)
+            w["bhps"] = _bhps_for_window(chart, tk, w["maha"], w["antar"], good=True, lang=lang)
         focus = None
         if intent.get("window"):
             wy1, wm1, wy2, wm2 = intent["window"]
@@ -922,7 +939,7 @@ def _explain_when(chart, m_out, intent, lang, geo=None):
                          "tone": "supportive" if d >= 0.07 else "challenging" if d <= -0.07 else "neutral",
                          "changesInWindow": []}
         return {**base, "windows": wins[:4], "changes": [], "focus": focus,
-                "indications": _yoga_indications(chart, m_out, tk),
+                "indications": _yoga_indications(chart, m_out, tk, lang),
                 "ageFloor": floor, "lifeMean": round(mu, 3), "relative": True,
                 "empty": not wins}
 
@@ -961,7 +978,7 @@ def _explain_when(chart, m_out, intent, lang, geo=None):
         w["delta"] = round(w["v"] - mu, 3)
         w["age"] = int(w["peak"][:4]) - by
         w["v"], w["cf"] = round(w["v"], 3), round(w["cf"], 2)
-        w["bhps"] = _bhps_for_window(chart, tk, w.get("maha"), w.get("antar"), good=True)
+        w["bhps"] = _bhps_for_window(chart, tk, w.get("maha"), w.get("antar"), good=True, lang=lang)
 
     sig_keys = {s["key"] for s in _matrix.CHANGE_SIGS
                 if s.get("theme") == tk and not s.get("care")}
@@ -972,10 +989,10 @@ def _explain_when(chart, m_out, intent, lang, geo=None):
                     and int(e["date"][:4]) - by >= floor:
                 changes.append({"label": e.get("label"), "date": e.get("date"),
                                 "cf": e.get("cf"), "triggerType": e.get("triggerType"),
-                                "direction": e.get("direction"),
+                                "key": e.get("key"), "direction": e.get("direction"),
                                 "maha": e.get("maha"), "antar": e.get("antar"),
                                 "bhps": _bhps_for_window(chart, tk, e.get("maha"), e.get("antar"),
-                                                         good=e.get("direction") != "down")})
+                                                         good=e.get("direction") != "down", lang=lang)})
     changes.sort(key=lambda e: e.get("date") or "")
 
     focus = None
@@ -991,7 +1008,7 @@ def _explain_when(chart, m_out, intent, lang, geo=None):
                      "tone": "supportive" if fv >= 0.08 else "challenging" if fv <= -0.08 else "neutral",
                      "changesInWindow": [c for c in changes if c["date"] and lo <= c["date"][:7] <= hi]}
     return {**base, "windows": wins[:4], "changes": changes[:5], "focus": focus,
-            "indications": _yoga_indications(chart, m_out, tk),
+            "indications": _yoga_indications(chart, m_out, tk, lang),
             "ageFloor": floor, "lifeMean": round(mu, 3), "relative": True,
             "empty": not wins and not changes}
 

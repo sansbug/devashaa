@@ -358,10 +358,19 @@ chose **"Our Hindi, labelled"**: devashaa's Hindi of the English translation, ne
   Chara Dasha rule; on the page the interface labels, varga topics, chart hover cards, theme names, Dasha notes,
   Shadbala explanation, Ask chips (the English query is still what is sent), saham formulas and Tajika yoga names.
   A book's name inside an effect becomes "ग्रंथ के अनुसार" (the references-off scrub knows only English names).
-  ⚠ STILL ENGLISH in Hindi mode (not visible on the reference chart, but in the payload): the corpora's
-  `adaptation.note`, yoga `condition` / `strength_note` / `adaptation`, `derived_reasons`, the Dasha `verdicts`
-  details ("ruled by moon, a natural friend"), the navamsa techniques, `boundary_open`, parts of the Ask answers,
-  and one varshesha step template (tajika.py). `api/test_hi_passages.py` pins what is done.
+  Then the payload's remaining fields (owner: "translate the remaining English fields too"): every corpus's
+  `adaptation.note`, yoga `condition` / `strength_note` / `adaptation` / `name_source`, the ch.34 lordship and
+  maraka reasons and notes, the Dasha verdict details, the navamsa techniques, the engine's method notes, and
+  the Ask answers. Templated sentences are `PATTERNS` in `hi_passages_engine_labels.py` (a replacement may be a
+  function, to name a planet in Hindi). A passage another answer quotes without its last full stop, behind a
+  verse number, or under another key is found too (`_near`, sentences of 5+ words). The Ask answer translates a
+  passage BEFORE cutting it to 240 characters, and never cuts a held passage (the cut could drop the held word).
+  In a field that is not a reference (refs-off shows it) a person's name becomes "अनुवादक" / "एक आधुनिक लेखक";
+  `name_source` and `adaptation` are reference keys and keep the name.
+  ⚠ LEFT ENGLISH ON PURPOSE: values the page uses as lookup keys and translates itself (yoga names, verdict
+  conditions such as "in the 6th, the 8th, or the 12th house", Nakshatr deities, upagraha names, theme names,
+  change labels), snake_case codes, and Saturn's vargottama gloss "longevity and self-restraint" (held in
+  English; no faithful Hindi carries a held word). `api/test_hi_passages.py` pins what is done.
 - ⚠ A passage is held until asked by its WORDS (`findings.js SENSITIVE`, en + hi). The server serves our Hindi of a
   held English passage only if the LIVE page's Hindi pattern holds it (`hi_passages.LIVE_HI_HOLD`); otherwise the
   English goes out. After a frontend deploy that changes `SENSITIVE.hi`, copy the new pattern into `LIVE_HI_HOLD`.

@@ -45,7 +45,7 @@ const KENDRA = [1, 4, 7, 10]
  *  fidelity. (Narrower than the walkthrough's CARE: wealth, family, character and standing ARE shown, attributed.) */
 export const SENSITIVE = {
   en: /\b(not (be )?long[- ]lived|(will|does|do) not live( long)?|destr(oy|oyed|uction)\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\w*|short-lived|short life|longevity|life-?span|widow\w*|bereave\w*|bereft of (his |her |a |the )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\w*|unchaste|go to hell|go without a (wife|spouse)|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\b/i,
-  hi: /मृत्यु|मरण|अल्पायु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता)[^।]{0,12}(नाश|हानि|वियोग)/,
+  hi: /मृत्यु|मरण|मारक|मारने|अल्पायु|स्वल्पायु|थोड़ी आयु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता|जीवनसाथी|भाई|बहन)[^।]{0,16}(नाश|नष्ट|हानि|वियोग|क्षय)/,
 }
 /** Why a ch.13 clause applies to this chart — our words for the verse's own condition (api/dhana_bhava.py). */
 const DHANA_WHY = {

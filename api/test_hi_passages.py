@@ -90,3 +90,25 @@ def test_every_yog_has_a_hindi_name():
     js = open(os.path.join(os.path.dirname(__file__), "..", "web", "src", "yogaHi.js"), encoding="utf-8").read()
     missing = [k for k in Y.YOGAS if f"'{k}':" not in js and f'"{k}":' not in js and f"  {k}:" not in js and f" {k}: " not in js]
     assert not missing, missing
+
+
+def test_a_held_passage_stays_held_in_hindi():
+    """The page holds a passage until asked by matching its words (web/src/findings.js
+    SENSITIVE). A Hindi rendering of an English passage the English pattern holds must be
+    held by the Hindi pattern too, or Hindi mode would show it unasked."""
+    import os
+    js = open(os.path.join(os.path.dirname(__file__), "..", "web", "src", "findings.js"), encoding="utf-8").read()
+    en = re.compile(re.search(r"^  en: /(.*)/i,$", js, re.M).group(1), re.I)
+    hi = re.compile(re.search(r"^  hi: /(.*)/,$", js, re.M).group(1))
+    bad = [e[:70] for e, h in P.HI.items() if en.search(e) and not hi.search(h)]
+    assert not bad, bad
+
+
+def test_server_guard_uses_the_page_english_pattern():
+    import os
+    js = open(os.path.join(os.path.dirname(__file__), "..", "web", "src", "findings.js"), encoding="utf-8").read()
+    assert P.EN_HOLD.pattern == re.search(r"^  en: /(.*)/i,$", js, re.M).group(1)
+    s = "Phaladipika reads a native with Rahu in the 8th bhava as short-lived, given to impure acts, impaired in a limb, subject to wind-disease, and having few children."
+    d = {"gist": s}
+    P.swap(d)
+    assert d["gist"] == s or P.LIVE_HI_HOLD.search(d["gist"]), "a held passage is never served in a Hindi the page would show"

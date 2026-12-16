@@ -40,6 +40,19 @@ for _path in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "hi_passag
 _KEEP = frozenset({"en", "citation", "source", "translator", "author", "text_name"})
 
 
+# The page holds a passage until asked by matching its words (web/src/findings.js SENSITIVE).
+# A Hindi rendering is served only when the LIVE page's Hindi pattern holds it whenever the
+# English pattern holds the English; otherwise the English is kept, and the English pattern
+# holds it. LIVE_HI_HOLD must be the pattern of the DEPLOYED page: update it to findings.js's
+# after each frontend deploy that changes SENSITIVE.hi (test_hi_passages checks the rest).
+EN_HOLD = re.compile("\\b(not (be )?long[- ]lived|(will|does|do) not live( long)?|destr(oy|oyed|uction)\\w* (at once )?(of |both )?(the )?(coborn|co-born|preborn|afterborn|later born|wife|children|mother|father)|(preborn|afterborn|coborn|co-born|wife|children) will be destroyed|no offspring|no children|quit the world|death|die[sd]?|dying|dead|kill\\w*|short-lived|short life|longevity|life-?span|widow\\w*|bereave\\w*|bereft of (his |her |a |the )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|progeny|issue)|childless|issueless|adulter\\w*|unchaste|go to hell|go without a (wife|spouse)|los(e|es|ing|s) (of )?(his |her |a |the |one's )?(first |eldest |elder |younger |only )?(child\\w*|sons?|daughters?|wife|husband|spouse|father|mother|parents?|brothers?|sisters?)|other(s'|'s)? (wives|women|men)|another('s)? (wife|woman))\\b", re.I)
+LIVE_HI_HOLD = re.compile('मृत्यु|मरण|अल्पायु|जीवित नहीं|दीर्घायु नहीं|आयु क्षीण|विधवा|विधुर|निःसंतान|संतानहीन|व्यभिचार|परस्त्री|परपुरुष|(पुत्र|संतान|पत्नी|पति|पिता|माता)[^।]{0,12}(नाश|हानि|वियोग)')
+
+
+def _safe(english: str, hindi: str) -> bool:
+    return not EN_HOLD.search(english) or bool(LIVE_HI_HOLD.search(hindi))
+
+
 def norm(s: str) -> str:
     return _WS.sub(" ", s).strip()
 
@@ -61,11 +74,11 @@ def swap(x):
                 continue
             if isinstance(v, str):
                 h = HI.get(norm(v)) if len(v) > 3 else None
-                if h is not None:
+                if h is not None and _safe(v, h):
                     x[k] = h
                     hit = hit or ORIGIN.get(norm(v), "devashaa")
             elif isinstance(v, list) and v and all(isinstance(s, str) for s in v):
-                new = [HI.get(norm(s), s) for s in v]
+                new = [h if (h := HI.get(norm(s))) and _safe(s, h) else s for s in v]
                 if new != v:
                     x[k] = new
                     hit = hit or "devashaa"

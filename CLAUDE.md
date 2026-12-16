@@ -777,6 +777,9 @@ one page each), and the tool pages /tools/dasha-calculator, /tools/kundli-matchi
 - **The app's theme** (owner, 2026-12-16: "same theme of background in learn tab"): every static page carries index.html's
   one-line theme script (copied at build time) and the five themes' colours, read from App.css's `:root[data-theme=…]`
   blocks at build time (`THEMES` in build.mjs). No theme chosen = Clean, as in the app. Edit a theme in App.css only.
+  The top bar is the app's too (same day): the logo is rendered from `src/Logo.jsx` at build time (vite's
+  `transformWithOxc` + react-dom/server), the tab names come from `i18n-chrome.js` `site.*`, and EN / हिं link to the
+  page in the other language. No settings or Sign in there: those need the app.
 - ⚠ `public/sw.js` never stores a /learn, /tools or /hi page as the app shell '/'.
 - `node web/test_seo.mjs` pins style, unique titles/descriptions, canonicals, references, the sensitive
   passages, the sitemap and the `/c/` noindex.

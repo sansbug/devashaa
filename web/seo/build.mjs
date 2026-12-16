@@ -9,9 +9,9 @@
  * script, nothing to run, so a crawler and a reader with JavaScript off get the whole page.
  * Content and rules: pages.mjs. Test: node web/test_seo.mjs.
  */
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { PAGES, LASTMOD } from './pages.mjs'
 
@@ -26,21 +26,34 @@ const API = process.env.VITE_API_URL || 'https://devashaa-api.onrender.com'
 // The app's colour themes (App.css), so a Learn page wears the theme the reader chose in the app (owner, 2026-12-16).
 // Read at build time so the two never drift. The page sets data-theme with index.html's own early script.
 const APP_CSS = readFileSync(join(HERE, '..', 'src', 'App.css'), 'utf8')
-const THEME_MAP = { bg: 'paper', 'bg-image': 'bg-image', panel: 'card', ink: 'ink', dim: 'muted', line: 'line', sunken: 'soft' }
+const THEME_MAP = { bg: ['paper'], 'bg-image': ['bg-image'], panel: ['card', 'panel'], ink: ['ink'], dim: ['muted', 'dim'], line: ['line'],
+  sunken: ['soft', 'sunken'], accent: ['accent'], 'accent-soft': ['accent-soft'], 'logo-hi': ['logo-hi'] }
 export const THEMES = Object.fromEntries([...APP_CSS.matchAll(/:root\[data-theme='(\w+)'\]\s*\{([^}]*)\}/g)]
   .filter(([, , body]) => /--bg:/.test(body)).map(([, name, body]) => {
     const vars = Object.fromEntries([...body.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v.trim().replace(/\s+/g, ' ')]))
     return [name, { dark: /color-scheme:\s*dark/.test(body), vars }]
   }))
-const THEME_CSS = Object.entries(THEMES).map(([name, { dark, vars }]) => `:root[data-theme='${name}']{color-scheme:${dark ? 'dark' : 'light'};${
-  Object.entries(THEME_MAP).filter(([k]) => vars[k]).map(([k, v]) => `--${v}:${vars[k]}`).join(';')}${dark ? ';--link:#9da3ff;--head:#c4c7ff' : ''}}`).join('\n')
+// Clean is also the page with no script, as in the app.
+const THEME_CSS = Object.entries(THEMES).map(([name, { dark, vars }]) => `${name === 'clean' ? ':root,' : ''}:root[data-theme='${name}']{color-scheme:${dark ? 'dark' : 'light'};${
+  Object.entries(THEME_MAP).filter(([k]) => vars[k]).flatMap(([k, vs]) => vs.map((v) => `--${v}:${vars[k]}`)).join(';')}${dark ? ';--link:#9da3ff;--head:#c4c7ff' : ''}}`).join('\n')
 const THEME_SCRIPT = (readFileSync(join(HERE, '..', 'index.html'), 'utf8').match(/<script>(\(function\(\)\{var d='clean'[\s\S]*?)<\/script>/) || [])[1]
 if (!THEME_SCRIPT || Object.keys(THEMES).length < 2) throw new Error('seo/build: the app theme block or index.html theme script was not found')
 export { THEME_SCRIPT }
+// The app's top bar (owner, 2026-12-16: "make the top bar match the app header too"): its logo is rendered here
+// from the app's own Logo.jsx, and its tab names come from the app's string table, so the two cannot drift.
+const { transformWithOxc } = await import('vite')
+const { renderToStaticMarkup } = await import('react-dom/server')
+const { createElement } = await import('react')
+const LOGO_TMP = join(HERE, '.logo-build.tmp.mjs')
+writeFileSync(LOGO_TMP, (await transformWithOxc(readFileSync(join(HERE, '..', 'src', 'Logo.jsx'), 'utf8'), 'Logo.jsx', { jsx: { runtime: 'automatic' } })).code)
+let LOGO
+try { LOGO = renderToStaticMarkup(createElement((await import(pathToFileURL(LOGO_TMP).href)).default)) } finally { rmSync(LOGO_TMP, { force: true }) }
+const { CHROME } = await import('../src/i18n-chrome.js')
+const TAB = (k, l) => CHROME[`site.${k}`][l]
 const STUDY_V = createHash('sha256').update(readFileSync(join(HERE, 'study.mjs'))).update(readFileSync(join(HERE, 'figures.mjs'))).digest('hex').slice(0, 10)
 
 const UI = {
-  en: { home: 'Home', learn: 'Learn', match: 'Kundli Milan', chart: 'Make a chart', panchang: 'Panchang', other: 'हिंदी में पढ़ें',
+  en: { home: 'Home', learn: 'Learn', match: 'Kundli Milan', chart: 'Make a chart', panchang: 'Panchang', other: 'हिंदी में पढ़ें', langGroup: 'Language',
     refs: 'References', related: 'Read next', ours: 'Ours', oursNote: 'Our step, not a text\'s', passageNote: 'The text, rendered closely from its translation',
     show: 'Show this passage', sensitive: 'This passage names a loss or a death. It is shown whole when you open it.',
     footer: 'Devashaa is free and educational. Nothing is sold, and no remedy is prescribed.', method: 'Methodology', all: 'All references',
@@ -49,7 +62,7 @@ const UI = {
     studyNew: 'Make a new kundli', studyName: 'Name', studyDate: 'Date of birth', studyTime: 'Time of birth', studyPlace: 'Place of birth',
     studyPlaceHint: 'Type a town and choose it from the list.', studyCast: 'Make it and study it', studyCancel: 'Cancel',
     studyPrivacy: 'Your saved kundlis stay in this browser. Choosing or making one sends its birth details to our chart server, which keeps nothing.' },
-  hi: { home: 'होम', learn: 'सीखें', match: 'कुंडली मिलान', chart: 'कुंडली बनाएँ', panchang: 'पंचांग', other: 'Read in English',
+  hi: { home: 'होम', learn: 'सीखें', match: 'कुंडली मिलान', chart: 'कुंडली बनाएँ', panchang: 'पंचांग', other: 'Read in English', langGroup: 'भाषा',
     refs: 'संदर्भ', related: 'आगे पढ़ें', ours: 'हमारा', oursNote: 'हमारा कदम, किसी ग्रंथ का नहीं', passageNote: 'ग्रंथ का पाठ, उसके अनुवाद से निकट से',
     show: 'यह अंश दिखाएँ', sensitive: 'यह अंश किसी हानि या मृत्यु की बात करता है। खोलने पर यह पूरा दिखता है।',
     footer: 'देवाशा मुफ़्त और शैक्षिक है। कुछ बेचा नहीं जाता, और कोई उपाय नहीं बताया जाता।', method: 'कार्यप्रणाली', all: 'सभी संदर्भ',
@@ -66,10 +79,17 @@ ${THEME_CSS}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background-color:var(--paper);background-image:var(--bg-image,none);background-attachment:fixed;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
 a{color:var(--link)}
-header.top{background:linear-gradient(90deg,#3b3f9e,#7a3fa0 55%,#e8730c);color:#fff}
-header.top .in{max-width:980px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center}
-header.top a{color:#fff;text-decoration:none;font-weight:600}header.top .brand{font-size:1.2rem;margin-right:auto}
-header.top .lang{background:rgba(255,255,255,.18);padding:.15rem .6rem;border-radius:99px}
+header.topbar{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:.4rem 1.4rem;flex-wrap:wrap;padding:.9rem 1rem .8rem;border-bottom:1px solid var(--line);font:15px/1.5 'Segoe UI',system-ui,sans-serif}
+.topbar-logo{text-decoration:none;display:inline-flex;flex:none}.logo{display:inline-flex;align-items:center;gap:.5rem;margin:0}
+.logo-mark{color:var(--dim);flex:none;width:34px;height:34px}.logo-text{display:flex;flex-direction:column;line-height:1.05}
+.logo-word{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:1.35rem;letter-spacing:.06em;color:var(--accent)}.logo-tag{display:none}
+:root[data-theme='clean'] .logo-word,:root:not([data-theme]) .logo-word{font-family:inherit;font-weight:700;letter-spacing:0;color:var(--ink)}
+:root[data-theme='clean'] .logo-mark,:root:not([data-theme]) .logo-mark{background:#fc546c;border-radius:28%;--line:#fff;--dim:#fff;--accent:#fff;--logo-hi:#fff1b8;width:38px;height:38px}
+nav.site-tabs{display:flex;flex-wrap:wrap;gap:.25rem}nav.site-tabs a{color:var(--dim);text-decoration:none;font-size:.9rem;padding:.42rem .95rem;border-radius:999px}
+nav.site-tabs a:hover{color:var(--ink);background:var(--sunken)}nav.site-tabs a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.lang-switch{display:inline-flex;gap:.2rem;margin-left:auto}.lang-btn{background:var(--sunken);border:1px solid var(--line);color:var(--dim);border-radius:5px;padding:.2rem .5rem;font-size:.74rem;min-width:2rem;text-align:center;text-decoration:none}
+.lang-btn:hover{color:var(--ink)}.lang-btn.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:560px){header.topbar{gap:.3rem .6rem}.logo-word{font-size:1.15rem}nav.site-tabs a{padding:.36rem .7rem;font-size:.84rem}}
 main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 3rem}
 nav.crumbs{font-size:.9rem;color:var(--muted)}nav.crumbs a{color:var(--muted)}
 h1{font-size:2rem;line-height:1.2;margin:.4rem 0 .6rem;color:var(--head)}
@@ -209,7 +229,7 @@ export function render(pg, l) {
 <style>${CSS.trim()}</style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="/">${l === 'hi' ? 'देवाशा' : 'Devashaa'}</a><a href="${urlOf('learn', l)}">${u.learn}</a><a href="/">${u.chart}</a><a href="${urlOf('tools/kundli-matching', l)}">${u.match}</a><a href="${urlOf('tools/panchang', l)}">${u.panchang}</a><a class="lang" hreflang="${other}" lang="${other}" href="${urlOf(pg.slug, other)}">${u.other}</a></div></header>
+<header class="topbar"><a class="topbar-logo" href="/">${LOGO}</a><nav class="site-tabs" aria-label="${TAB('sections', l)}"><a href="/">${TAB('jyotisha', l)}</a><a href="/pooja">${TAB('pooja', l)}</a><a href="/match">${TAB('match', l)}</a><a href="/vedela/">${TAB('vedela', l)}</a><a class="on" aria-current="page" href="${urlOf('learn', l)}">${TAB('learn', l)}</a></nav><div class="lang-switch" role="group" aria-label="${u.langGroup}">${['en', 'hi'].map((x) => `<a class="lang-btn${x === l ? ' on' : ''}" lang="${x}" hreflang="${x}" title="${x === 'en' ? 'English' : 'हिंदी'}"${x === l ? ' aria-current="true"' : ''} href="${urlOf(pg.slug, x)}">${x === 'en' ? 'EN' : 'हिं'}</a>`).join('')}</div></header>
 <main>
 ${crumbs.length ? `<nav class="crumbs" aria-label="breadcrumb">${[...crumbs.map((s) => `<a href="${urlOf(s, l)}">${esc(BY_SLUG[s].h1[l])}</a>`), esc(pg.h1[l])].join(' › ')}</nav>` : ''}
 <article>

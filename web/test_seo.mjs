@@ -53,6 +53,7 @@ const themeTag = (html) => html.includes(`<script>${THEME_SCRIPT}</script>`)
 const scriptsOf = (html) => [...html.replace(`<script>${THEME_SCRIPT}</script>`, '').matchAll(/<script[^>]*>/g)].map((m) => m[0]).filter((t) => !/application\/(ld\+)?json/.test(t))
 ok('every page sets the app\'s theme with index.html\'s own script', pages.every(({ html }) => themeTag(html)))
 ok('the Learn pages carry every app theme, with its background', ['clean', 'lotus', 'midnight', 'blossom', 'tulasi'].every((t) => THEMES[t] && THEMES[t].vars.bg) && pages.every(({ html }) => /:root\[data-theme='midnight'\]\{color-scheme:dark;--paper:#0a0f1e/.test(html)))
+ok('every page has the app\'s top bar: its logo, the five sections with Learn marked, EN and हिं', pages.every(({ html }) => /<header class="topbar"><a class="topbar-logo" href="\/"><div class="logo"><svg class="logo-mark/.test(html) && /<a class="on" aria-current="page" href="(\/hi)?\/learn">/.test(html) && html.includes('href="/pooja"') && html.includes('href="/match"') && html.includes('href="/vedela/"') && />EN<\/a>/.test(html) && />हिं<\/a>/.test(html)))
 ok('no page carries a script to run, except the lessons\' kundli chooser', pages.every(({ pg, html }) => {
   const s = scriptsOf(html); return pg.study ? s.length === 1 && /^<script type="module" src="\/learn\/study\.js\?v=/.test(s[0]) : s.length === 0 }))
 ok('no page is noindex', pages.every(({ html }) => /<meta name="robots" content="index, follow/.test(html)))

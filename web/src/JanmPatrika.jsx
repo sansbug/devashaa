@@ -89,42 +89,53 @@ function Page({ sa, sub, children, className = '' }) {
   )
 }
 
-/** A round chakra of twelve petals (the patrika's lotus): house 1 at the top, the houses running anticlockwise.
- *  Each petal carries its sign number and the grahas in it. `sun` draws the Surya face at the centre. */
+/** A chakra in the square North Indian shape the owner chose (2026-12-17, from a photo of another app's chart): straight
+ *  diagonals, and the inner diamond's four sides drawn as quarter circles centred on the corners. House 1 is the top
+ *  diamond, the houses running anticlockwise. Each house carries its sign number and the grahas in it. `sun` draws a
+ *  small Surya face at the centre (the Chalit chakra). Colours are the patrika's. */
+const NC = 160, NA = 10, NB = 310
+// house 1, 2, 3 (top diamond, the two top-left triangles); the rest are these turned a quarter at a time
+const NBASE = [
+  { g: [160, 78], n: [160, 128] },
+  { g: [90, 38], n: [106, 84] },
+  { g: [38, 90], n: [84, 106] },
+]
+const nrot = ([x, y], k) => { let p = [x, y]; for (let i = 0; i < k; i++) p = [NC + (p[1] - NC), NC - (p[0] - NC)]; return p }
 function Lotus({ cells, sun = false }) {
-  const C = 160, R0 = 44, R1 = 150
-  const pt = (r, a) => [C + r * Math.cos((a * Math.PI) / 180), C + r * Math.sin((a * Math.PI) / 180)]
+  const R = (NB - NA) / 2
+  const arcs = [0, 1, 2, 3].map((k) => {
+    const [x0, y0] = nrot([NC, NA], k), [x1, y1] = nrot([NA, NC], k)
+    return `M${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1}`
+  })
   return (
     <svg className="jp-lotus" viewBox="0 0 320 320" role="img">
-      <circle cx={C} cy={C} r={156} className="jp-ink" fill="none" strokeWidth="1.2" />
-      <circle cx={C} cy={C} r={152} className="jp-ink" fill="none" strokeWidth="0.8" />
+      <rect x={NA - 5} y={NA - 5} width={NB - NA + 10} height={NB - NA + 10} className="jp-ink" fill="none" strokeWidth="1.2" />
+      <rect x={NA} y={NA} width={NB - NA} height={NB - NA} className="jp-petal" />
+      <line x1={NA} y1={NA} x2={NB} y2={NB} className="jp-petal" />
+      <line x1={NB} y1={NA} x2={NA} y2={NB} className="jp-petal" />
+      {arcs.map((d, k) => <path key={k} d={d} className="jp-petal" />)}
+      {sun ? (
+        <g>
+          {Array.from({ length: 16 }, (_, i) => <line key={i} x1={NC} y1={NC - 11} x2={NC} y2={NC - 17} className="jp-ink" strokeWidth="1" transform={`rotate(${i * 22.5} ${NC} ${NC})`} />)}
+          <circle cx={NC} cy={NC} r={10} className="jp-ink" fill="#fff8ec" strokeWidth="1.2" />
+          <circle cx={NC - 3.5} cy={NC - 2} r="1.2" className="jp-fill" /><circle cx={NC + 3.5} cy={NC - 2} r="1.2" className="jp-fill" />
+          <path d={`M${NC - 4},${NC + 3} Q${NC},${NC + 6.5} ${NC + 4},${NC + 3}`} className="jp-ink" fill="none" strokeWidth="1" />
+        </g>
+      ) : <rect x={NC - 7} y={NC - 7} width="14" height="14" className="jp-ink" fill="#fff8ec" strokeWidth="1" />}
       {cells.map((c, i) => {
-        const a = -90 - i * 30
-        const [x0, y0] = pt(R0, a), [x1, y1] = pt(R1, a)
-        const [l0, l1] = pt(112, a - 15), [r0, r1] = pt(112, a + 15)
-        const [nx, ny] = pt(130, a)
-        const [tx, ty] = pt(92, a)
+        const base = NBASE[i % 3], k = Math.floor(i / 3)
+        const [gx, gy] = nrot(base.g, k), [nx, ny] = nrot(base.n, k)
         const lines = []
-        for (let k = 0; k < c.items.length; k += 2) lines.push(c.items.slice(k, k + 2).join(' '))
+        for (let j = 0; j < c.items.length; j += 2) lines.push(c.items.slice(j, j + 2).join(' '))
         return (
           <g key={i}>
-            <path d={`M${x0},${y0} Q${l0},${l1} ${x1},${y1} Q${r0},${r1} ${x0},${y0}Z`} className="jp-petal" />
             <text x={nx} y={ny + 5} textAnchor="middle" className="jp-cnum">{c.label}</text>
-            {lines.map((ln, k) => (
-              <text key={k} x={tx} y={ty + 4 + (k - (lines.length - 1) / 2) * 13} textAnchor="middle" className="jp-cg">{ln}</text>
+            {lines.map((ln, j) => (
+              <text key={j} x={gx} y={gy + 4 + (j - (lines.length - 1) / 2) * 13} textAnchor="middle" className="jp-cg">{ln}</text>
             ))}
           </g>
         )
       })}
-      <circle cx={C} cy={C} r={R0 - 4} className="jp-ink" fill="#fff8ec" strokeWidth="1.4" />
-      {sun ? (
-        <g>
-          {Array.from({ length: 24 }, (_, i) => <line key={i} x1={C} y1={C - 22} x2={C} y2={C - 34} className="jp-ink" strokeWidth="1.2" transform={`rotate(${i * 15} ${C} ${C})`} />)}
-          <circle cx={C} cy={C} r={20} className="jp-ink" fill="#fff8ec" strokeWidth="1.4" />
-          <circle cx={C - 7} cy={C - 4} r="2" className="jp-fill" /><circle cx={C + 7} cy={C - 4} r="2" className="jp-fill" />
-          <path d={`M${C - 8},${C + 7} Q${C},${C + 13} ${C + 8},${C + 7}`} className="jp-ink" fill="none" strokeWidth="1.3" />
-        </g>
-      ) : <circle cx={C} cy={C} r={14} className="jp-ink" fill="none" strokeWidth="1" />}
     </svg>
   )
 }
@@ -335,7 +346,7 @@ export default function JanmPatrika({ chart, name, date, time, place, namer, ref
         })()}
 
         {/* 4. the varga chakras */}
-        <Page sa="षड्वर्गचक्राणि" sub={W('The divisional charts, round', 'वर्ग कुंडलियाँ, गोल चक्र में')} className="jp-vargas">
+        <Page sa="षड्वर्गचक्राणि" sub={W('The divisional charts', 'वर्ग कुंडलियाँ')} className="jp-vargas">
           <div className="jp-grid">
             {['D2', 'D3', 'D9', 'D12', 'D30'].map((v) => {
               const { by, lagna: vl } = vargaSigns(chart, v)
@@ -352,7 +363,7 @@ export default function JanmPatrika({ chart, name, date, time, place, namer, ref
               )
             })}
           </div>
-          <p className="jp-note">{W('Each petal shows its sign number (1 = Mesh) and the planets in it. The petal at the top is that chart’s Lagn. The Hora has only two signs: 5 Singh (the Sun’s) and 4 Kark (the Moon’s). The line under each chakra is the one printed on traditional patrika forms. What each chart is looked at for: BPHS Vol I ch.7 vv.1-5.', 'हर पंखुड़ी में राशि-संख्या (१ = मेष) और उसमें बैठे ग्रह हैं। सबसे ऊपर की पंखुड़ी उस चक्र का लग्न है। होरा में दो ही राशियाँ हैं: ५ सिंह (सूर्य की) और ४ कर्क (चंद्र की)। हर चक्र के नीचे की पंक्ति पारंपरिक पत्रिका-प्रपत्रों पर छपी पंक्ति है। हर चक्र किस विषय के लिए देखा जाता है: BPHS खंड १ अ.७ श्लो.१-५।')}</p>
+          <p className="jp-note">{W('Each house shows its sign number (1 = Mesh) and the planets in it. The house at the top is that chart’s Lagn. The Hora has only two signs: 5 Singh (the Sun’s) and 4 Kark (the Moon’s). The line under each chakra is the one printed on traditional patrika forms. What each chart is looked at for: BPHS Vol I ch.7 vv.1-5.', 'हर भाव में राशि-संख्या (१ = मेष) और उसमें बैठे ग्रह हैं। सबसे ऊपर का भाव उस चक्र का लग्न है। होरा में दो ही राशियाँ हैं: ५ सिंह (सूर्य की) और ४ कर्क (चंद्र की)। हर चक्र के नीचे की पंक्ति पारंपरिक पत्रिका-प्रपत्रों पर छपी पंक्ति है। हर चक्र किस विषय के लिए देखा जाता है: BPHS खंड १ अ.७ श्लो.१-५।')}</p>
         </Page>
 
         {/* 5. friendship */}

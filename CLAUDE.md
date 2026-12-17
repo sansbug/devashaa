@@ -383,9 +383,8 @@ The FIRST page is the cover image the owner supplied (2026-12-14), in the style 
 `web/public/patrika-cover.jpg` (1086×1448). `PatrikaCover.jsx` writes the NAME only on the cream tile's line (owner:
 "name appears in that yellow tile", "no dob either, all the details are inside"). ⚠ Never a date, place or address
 there. Bump the `?v=` on the image link when the file changes (Cloudflare's edge keeps the old one).
-The pages follow that patrika: birth + calendar page, Lagn and Moon charts + graha spasht, the Chalit lotus
-(Surya face) + the twelve Bhaav middles, the round varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30
-lotuses, each with the line printed on traditional patrika forms and its BPHS ch.7 topic), the three Maitri
+The pages follow that patrika: birth + calendar page, Lagn and Moon charts + graha spasht, the Chalit chakra
+(Surya face) + the twelve Bhaav middles, the varga chakras (Hora as the four-leaf cross; D3, D9, D12, D30, each with the line printed on traditional patrika forms and its BPHS ch.7 topic), the three Maitri
 tables, the seven Ashtakavarg tables (rows from the graha's own sign, giver columns from the graha itself, Lagn
 last) + Sarva, the Vimsottari table and one Antar-Dasha page per Maha-Dasha. Then the readings as RUNNING TEXT (`PatrikaText.jsx`; owner: "like interpretations in p9 software"): a heading per
 item and paragraphs, ONLY what this chart has (owner: "the yogs and rins that are not in the kundli why show?"):
@@ -404,6 +403,9 @@ Patrika" button in both views; printed like the report (`rp` print rules).
   `Logo.jsx LogoMark` draws ॐ in sixteen petals in the patrika vermilion (#d8361b) on its paper (#fff8ec), the same on
   every theme (no Clean coral badge any more). `public/favicon.svg`, the four PNG icons and both og-images are the same
   drawing, rendered with headless Chrome at their exact sizes: change them together.
+- The Chalit and D3-D30 chakras are the SQUARE North Indian shape with curved sides (owner 2026-12-17: "change these
+  circular to 3rd one. keep color as orginal, take only shape"): straight diagonals, the inner diamond's sides quarter
+  circles centred on the corners (`Lotus` in JanmPatrika.jsx). House 1 at the top, anticlockwise. Hora keeps its cross.
 - `patrika.js BENEFIC` copies `api/ashtakavarga.py`; `node web/test_patrika.mjs [port]` checks the two agree on a
   real chart. `api/test_patrika.py` pins the marks.
 

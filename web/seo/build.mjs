@@ -84,7 +84,7 @@ header.topbar{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:
 .logo-mark{color:var(--dim);flex:none;width:34px;height:34px}.logo-text{display:flex;flex-direction:column;line-height:1.05}
 .logo-word{font-family:Georgia,'Iowan Old Style','Times New Roman',serif;font-size:1.35rem;letter-spacing:.06em;color:var(--accent)}.logo-tag{display:none}
 :root[data-theme='clean'] .logo-word,:root:not([data-theme]) .logo-word{font-family:inherit;font-weight:700;letter-spacing:0;color:var(--ink)}
-:root[data-theme='clean'] .logo-mark,:root:not([data-theme]) .logo-mark{background:#fc546c;border-radius:28%;--line:#fff;--dim:#fff;--accent:#fff;--logo-hi:#fff1b8;width:38px;height:38px}
+:root[data-theme='clean'] .logo-mark,:root:not([data-theme]) .logo-mark{width:38px;height:38px}
 nav.site-tabs{display:flex;flex-wrap:wrap;gap:.25rem}nav.site-tabs a{color:var(--dim);text-decoration:none;font-size:.9rem;padding:.42rem .95rem;border-radius:999px}
 nav.site-tabs a:hover{color:var(--ink);background:var(--sunken)}nav.site-tabs a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .lang-switch{display:inline-flex;gap:.2rem;margin-left:auto}.lang-btn{background:var(--sunken);border:1px solid var(--line);color:var(--dim);border-radius:5px;padding:.2rem .5rem;font-size:.74rem;min-width:2rem;text-align:center;text-decoration:none}

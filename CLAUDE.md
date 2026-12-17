@@ -400,6 +400,10 @@ Patrika" button in both views; printed like the report (`rp` print rules).
   Dhundhiraj's Jatakabharanam (unconfirmed); no edition is in `C:\books\astro`. Register an edition (Sanskrit
   checked against a second copy, meaning from its translation) before adding them. Some state harm (सूनुस्थ शनि:
   "पुत्रभयं"): sensitive, shown on request only.
+- **The site's logo is the patrika's top medallion** (owner, 2026-12-17: "take this as logo from janm patrika"):
+  `Logo.jsx LogoMark` draws ॐ in sixteen petals in the patrika vermilion (#d8361b) on its paper (#fff8ec), the same on
+  every theme (no Clean coral badge any more). `public/favicon.svg`, the four PNG icons and both og-images are the same
+  drawing, rendered with headless Chrome at their exact sizes: change them together.
 - `patrika.js BENEFIC` copies `api/ashtakavarga.py`; `node web/test_patrika.mjs [port]` checks the two agree on a
   real chart. `api/test_patrika.py` pins the marks.
 
